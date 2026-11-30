@@ -166,12 +166,12 @@ BASE="${LZRBRWSR_BASE:-https://lzrbrwsr.com}"
 # that differ. lzrprf itself still comes from its public repository at one fixed commit (LZRPRF_BASE), which no cache delays.
 SECOND="${LZRBRWSR_SECOND:-${LZRBRWSR_BASE:-https://lzrbrwsr.vercel.app}}"
 FILE="lzrbrwsr-macos-arm64.tar.gz"
-SHA256="fbd08c31c99bf974bdf289ce3db32209f0e2556d7be9509f12ae2e072f7c83ac"
-RELEASE="184"
-LZRPRF_COMMIT="ddbe009d28f8ac33d87c71c5469f4207778caa66"
+SHA256="6a2d1fd6c964cb3e080bec36b784fc3abd287e71ef5142d05e6c42b87e348f02"
+RELEASE="186"
+LZRPRF_COMMIT="1da9864b100db951f3cc89b5279d1f0780e26b81"
 LZRPRF_BASE="${LZRPRF_BASE:-https://raw.githubusercontent.com/lzrbrwsr/lzrprf/$LZRPRF_COMMIT}"
-LZRPRF_SHA256="9fccb80bddffcf36afab451324618b6a4799d21ef0baeafc4cf3a33b1bb2611a"
-SELFTEST_SHA256="c28242428b2e6e6ee4e34f5dbad53056d0f7de88902ce953a9d1f045b3331940"
+LZRPRF_SHA256="ecad34166f5b3bbbb1c9ce827eb56a9fc15e8acb17c85bec0639ca5097f376a2"
+SELFTEST_SHA256="ef7a98851c56834616ba94575f2a996a5c287c83e953d4d1d3c238061e5d4aa0"
 # BLOCKLIST_SHA256: the list of addresses lzrprf never opens, digests only, read by lzrprf from beside itself
 BLOCKLIST_SHA256="9a2c542c7b59fd9ba88d84a21f363f18599561e7010e319e45bc9a383fc8a092"
 # RELEASE_KEY: the public half of the release key; a release is installed only when its manifest is signed with it
@@ -787,25 +787,25 @@ cmp -s "$tmp/plist" "$tmp/unpacked/LZRBRWSR.app/Contents/Info.plist" || stop "th
 # installer is fetched from, by Terminal, after you chose to install it. "report" is where a report
 # goes, and only when you pressed Send.
 cat >"$tmp/release" <<'RELEASEFILE'
-release 184
+release 186
+new Pages like yle.fi whose scripts change them every frame keep their styles from frame to frame: styling 29 ms down to 5 ms a frame.
+new The installer's self-test no longer fails on a busy Mac where a page's style sheets fetched ahead come late or its two runs finish in the other order.
+new Signing in to Gmail asks you once: the addresses the sign-in needs are allowed together, and nothing is kept after the visit.
 new Pages with pictures like yle.fi update about ten times faster: each change is checked by itself instead of the whole page, 26 ms down to 2 ms a frame.
 new Pages like yle.fi whose scripts change all the time no longer recheck every lazy picture on each frame: 14 ms less work per frame.
 new A window is ready about 18 ms sooner: the list of blocked addresses is read while the security check runs.
-new A new tab opens its home page about twice as fast: 92 ms down to 52 ms on our test machine.
-new Scrolling a long page like yle.fi redraws only the part around the view instead of the whole page: 50 times faster on our test page.
-new LZRDFNDR's panel has an on/off switch at the top of each tab: On Your Computer, and Scripts, Redirects and Sends each on their own; off lets that kind through without asking.
 home local
 newest https://lzrbrwsr.com/latest
 installer https://lzrbrwsr.com/install.sh
 same https://lzrbrwsr.vercel.app/install.sh
 report https://origin.lzrbrwsr.com/report
 file lzrbrwsr 604a5cf1225c06b9beb01f80bd01d81645855dd3d63fc16a78b5e91198966eb1
-file lzrbrwsr-bin f853660de8de6d5a9e1d6ccac1fb1171b92616ed1e1d56cac61a09b4a0e19800
+file lzrbrwsr-bin afead752b91c34b6fa75432ed529da70db478a00f582ab9f8a97d2ed7a78f2ae
 file arti b27695a75064d3a768485b17071e7c58c2281cb93694a554fd379b15a134e444
-file core-lzrbrwsr-trmnl 6a60796b6a9510675c6b509d5fa6dd6b8543aa1afb8bc8411f240c93dc95bf03
-file core-lzrbrwsr-cht 30c360815db8fc7fed396b12f64d96ec4b5d7539a283b0f5c5ad8d8aac9af8d2
+file core-lzrbrwsr-trmnl fbc65cb98b589d5f61bf828fd03aa94e9c50663029fcb1b5ef08f398ab98c2d4
+file core-lzrbrwsr-cht 48969072fdac4102cf335460762167ac948ae8732d69555208e5b557b9d50b00
 file lzrbrwsr-window 6ca18b7da2343ecf8ed4a7cce13c00bc81ef8cf74572940fd0c8d97657257e3a
-lzrprf 9fccb80bddffcf36afab451324618b6a4799d21ef0baeafc4cf3a33b1bb2611a
+lzrprf ecad34166f5b3bbbb1c9ce827eb56a9fc15e8acb17c85bec0639ca5097f376a2
 blocklist 9a2c542c7b59fd9ba88d84a21f363f18599561e7010e319e45bc9a383fc8a092
 RELEASEFILE
 cmp -s "$tmp/release" "$tmp/unpacked/LZRBRWSR.app/Contents/Resources/release" || stop "the app's release file is not the one written out in the installer."
