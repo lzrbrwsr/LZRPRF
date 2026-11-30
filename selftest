@@ -3981,9 +3981,9 @@ run_of('heavy', app => bundle('heavy', 'release 3'), answer => 'ask', keep => un
     print $out 'var GO = [' . join(', ', map { "'site.test/out/$_'" } @heavy) . "];\n$heavy_test";
 });
 # All of them, at most eight at a time, each given at most 90 seconds; the
-# run of the heaviest pages, which is the last to start, 150.
+# run of the heaviest pages, begun with the last 90, 150.
 my (%pid, @waiting, $said_waiting, $ran_count);
-@waiting = @order;
+@waiting = grep { $_ ne "heavy" } @order; splice @waiting, @waiting > 90 ? @waiting - 90 : 0, 0, "heavy";    # the heaviest pages start with the last 90 runs, all light, and end with them rather than alone after them (Ticket #1567)
 print "now    " . @order . " runs of lzrprf, a hostile application in each: all of them are judged below.\n";
 while (@waiting || %pid) {
     while (keys %pid < 8) {

@@ -58,7 +58,7 @@ function linkShot(nonce, which) {    // the window's own drawing of itself, or o
     var png = null;
     if (which == 'page' && canvas && !canvas.hidden) {
         var r = canvas.visibleRect, rep = canvas.bitmapImageRepForCachingDisplayInRect(r);
-        if (rep && !rep.isNil()) { canvas.cacheDisplayInRectToBitmapImageRep(r, rep); png = rep.representationUsingTypeProperties(4, $({})); }    // 4: PNG
+        if (rep && !rep.isNil()) { canvas.cacheDisplayInRectToBitmapImageRep(r, rep); layersDrawnOn(rep, canvas, r); png = rep.representationUsingTypeProperties(4, $({})); }    // 4: PNG
         if (png && (png.isNil() || png.length > SUPPORT_PICTURE_MOST)) png = null;
     }
     if (!png) png = windowPicture();
