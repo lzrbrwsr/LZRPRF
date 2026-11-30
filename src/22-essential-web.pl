@@ -24,6 +24,15 @@ sub website_path {
     return (lc $host, $path // '/');
 }
 
+# Origin boundary for Gmail's built-in Allow Once path.
+sub gmail_signin_once {
+    for my $url (@_) {
+        my ($host) = website_path($url);
+        return 0 unless defined $host && $host =~ /\A(?:gmail[.]com|www[.]gmail[.]com|mail[.]google[.]com|accounts[.]google[.]com)\z/;
+    }
+    return 1;
+}
+
 sub essential_web_redirect {
     my ($from, $to) = @_;
     my ($home, $start) = website_path($from);
@@ -175,5 +184,15 @@ print join(',', map {
     my ($site, $class, $host, $path) = @$_;
     essential_web_script("https://$site", $class, "https://$host", $path) // '-'
 } @scripts), "\n";
+my $accounts = 'https://accounts.google.com/v3/signin/identifier';
+print join(',', map { gmail_signin_once(@$_) } (
+    ['https://gmail.com/', $accounts],
+    ['https://mail.google.com/mail/', $accounts],
+    [$accounts, 'https://www.gmail.com/'],
+    [$accounts, 'https://accounts.google.com.evil.test/'],
+    ['https://accounts.google.com:8443/'],
+    ['https://accounts.google.com@evil.test/'],
+    ['http://accounts.google.com/'],
+)), "\n";
 END
 }

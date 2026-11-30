@@ -2112,7 +2112,7 @@ sub beside_second {                       # the wait for the sheets begun ahead,
     spare_for($url);                      # the second run's process
     my $until = now() + $BESIDE_SECONDS;
     while (my @open = grep { !$_->{done} } @AHEAD{@urls}) {
-        return if now() >= $until || !alive();
+        if (now() >= $until || !alive()) { timed('beside-late') if $TIMED; return }    # late: the page is laid as without them (Ticket #1558)
         my $ready = '';
         vec($ready, fileno $_->{from}, 1) = 1 for @open;
         select($ready, undef, undef, $BESIDE_SECONDS) > 0 or next;
@@ -2266,14 +2266,17 @@ sub visit {
         my $by_rule = $decided ? 0 : $rule eq 'deny' || $rule eq 'deny-once' ? 1 : defined $fit && ($rule eq 'always' || $rule eq 'allow-once') ? 2 : 0;
         essential_web_answer($essential, 1) if $by_rule;
         my $words = "$url redirects to " . ($to // '(no address)') . " ($status)." . (length $why ? " $why" : '');
-        my $press = $decided || $by_rule || web_question('redirect', $words, $essential, defined $fit, defined $fit && defined $mark);
+        my $gmail_once = !$decided && !$by_rule && ($auto // 0) < $SSO_HOPS && gmail_signin_once($url, $fit);
+        my $press = $decided || $by_rule || ($gmail_once ? 2 : 0) || web_question('redirect', $words, $essential, defined $fit, defined $fit && defined $mark);
         my $go = defined $fit && ($press == 2 || $press == 3 || $press == 6);
         redirect_answered($url, $to, $press, $go) unless $decided || $by_rule;
         noted("your kept decision answered the redirect of $url: " . ($go ? 'proceed' : 'cancel')) if $decided || $by_rule;
         if ($go) {
-            push @WAY, "$url answered $status, to $fit (you chose to follow it)";
+            my $decision = $gmail_once ? 'Gmail sign-in Allow Once' : 'you chose to follow it';
+            push @WAY, "$url answered $status, to $fit ($decision)";
             my $moved = $press == 6 ? (mark_moved($mark, $fit) ? ' The bookmark now holds that address.' : ' The bookmark could not be changed.') : '';
-            $NEXT = [$fit, 'you chose to follow a redirect to', undef];
+            $NEXT = $gmail_once ? [$fit, 'Gmail sign-in Allow Once follows a redirect to', undef, ($auto // 0) + 1]
+                : [$fit, 'you chose to follow a redirect to', undef];
             return idle("$url redirects to $fit ($status). lzrprf goes there as a new request.$moved");
         }
         window("page $TAB", '.');
@@ -11870,6 +11873,15 @@ sub website_path {
     return (lc $host, $path // '/');
 }
 
+# Origin boundary for Gmail's built-in Allow Once path.
+sub gmail_signin_once {
+    for my $url (@_) {
+        my ($host) = website_path($url);
+        return 0 unless defined $host && $host =~ /\A(?:gmail[.]com|www[.]gmail[.]com|mail[.]google[.]com|accounts[.]google[.]com)\z/;
+    }
+    return 1;
+}
+
 sub essential_web_redirect {
     my ($from, $to) = @_;
     my ($home, $start) = website_path($from);
@@ -12021,6 +12033,16 @@ print join(',', map {
     my ($site, $class, $host, $path) = @$_;
     essential_web_script("https://$site", $class, "https://$host", $path) // '-'
 } @scripts), "\n";
+my $accounts = 'https://accounts.google.com/v3/signin/identifier';
+print join(',', map { gmail_signin_once(@$_) } (
+    ['https://gmail.com/', $accounts],
+    ['https://mail.google.com/mail/', $accounts],
+    [$accounts, 'https://www.gmail.com/'],
+    [$accounts, 'https://accounts.google.com.evil.test/'],
+    ['https://accounts.google.com:8443/'],
+    ['https://accounts.google.com@evil.test/'],
+    ['http://accounts.google.com/'],
+)), "\n";
 END
 }
 # LZRDFNDR scripts (until release 77 named Script permissions) [C26]. LZRBRWSR runs no script you have not allowed
@@ -12122,7 +12144,9 @@ sub permit_covers {                       # [C26] whether the capabilities a rul
 sub permit_site {                         # [C26] whether a site may run scripts at all ("page allow") on the page at $url: "person", an Always rule of yours for it or your Allow Once of the visit shown; "sandbox", no rule of yours, and E1 is on or a curated rule names the site, on a page that is not for signing in and of a site you did not deny in this window; nothing, "page deny"
     my ($site, $rules, $url) = @_;
     return 'person' if $PERMIT_ONCE{$site} || grep { $_->[0] eq 'always' && $_->[1] eq $site } @$rules;
-    return '' if permit_signin($url) || ($PERMIT_DENIED{$site} && $PERMIT_DENIED{$site}{''});
+    return '' if $PERMIT_DENIED{$site} && $PERMIT_DENIED{$site}{''};
+    return 'gmail-once' if gmail_signin_once($url);
+    return '' if permit_signin($url);
     my $layers = permit_layers();
     return 'sandbox' if $layers->{e1} || essential_web_site($site) || grep { $_->{site} eq $site } curated_on($layers);
     return '';
@@ -12442,6 +12466,7 @@ sub permit_decided {                      # [C26] the policy, in its order, for 
     my $once = $PERMIT_ONCE{$site};
     return $said->('once', 'e3') if $once && grep { my ($k, $o, $s, $c) = split / /; $k eq $kind && $o eq $origin && $s eq $sha && permit_covers($c, $caps) } keys %{ $once->{keys} };    # your Allow Once, of the kind asked
     return $said->('once', 'e3') if $once && $once->{hosts} && $once->{hosts}{"$class $origin"} && permit_covers(join(',', keys %PERMIT_E1), $caps);    # what the scripts you allowed load from the same hosts on this visit, of the class you allowed there (text made code only where you allowed that): yle.fi asked one level of its loading per reload (2026-11-24)
+    return $said->('once', 'gmail') if gmail_signin_once($url);
     return $said->('deny', 'none');
 }
 
@@ -12628,7 +12653,7 @@ sub live_permitted {                      # [C26] "=permit KIND ORIGIN SHA256 CA
     my $what = "$kind script " . ($origin eq 'inline' ? 'in the page' : "from $origin") . ' ' . substr($sha, 0, 12);
     permit_seen($layer, $site, $what, 'ran') if $layer =~ /\Ae[12]\z/;    # [C26] what E1 and E2 decided, for Script permissions
     permit_seen('e1', $site, $what, 'asked') if $said eq 'deny' && $layer eq 'none' && permit_site($site, $rules, $live->{url}) eq 'sandbox';
-    noted("the page $live->{url} asked to run a script ($kind, " . ($origin eq 'inline' ? 'in the page' : "from $origin") . ", capabilities $caps): " . ($said eq 'deny' ? 'not run' : "run ($said, " . { e1 => 'E1, the sandbox', e2 => 'E2, a curated rule', e3 => 'E3, your rule', essential => 'the Essential Allow and deny list' }->{$layer} . ')'));
+    noted("the page $live->{url} asked to run a script ($kind, " . ($origin eq 'inline' ? 'in the page' : "from $origin") . ", capabilities $caps): " . ($said eq 'deny' ? 'not run' : "run ($said, " . { e1 => 'E1, the sandbox', e2 => 'E2, a curated rule', e3 => 'E3, your rule', gmail => 'Gmail sign-in default', essential => 'the Essential Allow and deny list' }->{$layer} . ')'));
     return live_sent($live, "=permitted $said\n");
 }
 
@@ -12851,7 +12876,7 @@ sub send_question {
         delete $SEND_NOTED{$old};
     }
     my $words = "The page $site wants to send something to $to, on another host. No script permission covers that.";
-    my $answer = web_question('send', $words, undef, 1, 0);
+    my $answer = gmail_signin_once($site, $to) ? 2 : web_question('send', $words, undef, 1, 0);
     $SEND_NOTED{$key} = { site => $site, to => $to, n => ++$SEND_SEEN, decision => $WEB_ANSWER_BY_ID[$answer - 1] };
     return $answer == 2 || $answer == 3 ? 2 : 1;
 }
