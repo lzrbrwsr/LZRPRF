@@ -267,25 +267,25 @@ and `blocklist` the release installs. The installer compares the file byte for b
 written in the installer, and `release.txt` holds its SHA-256. The release file of the release on
 record:
 
-    release 186
+    release 188
+    new The picture of the window you can attach to a report shows the page again after you scrolled it, not a white window.
+    new Pages like yle.fi with colour gradients no longer work each gradient out again on every frame: planning 16 ms down to 9 ms a frame.
     new Pages like yle.fi whose scripts change them every frame keep their styles from frame to frame: styling 29 ms down to 5 ms a frame.
     new The installer's self-test no longer fails on a busy Mac where a page's style sheets fetched ahead come late or its two runs finish in the other order.
     new Signing in to Gmail asks you once: the addresses the sign-in needs are allowed together, and nothing is kept after the visit.
     new Pages with pictures like yle.fi update about ten times faster: each change is checked by itself instead of the whole page, 26 ms down to 2 ms a frame.
-    new Pages like yle.fi whose scripts change all the time no longer recheck every lazy picture on each frame: 14 ms less work per frame.
-    new A window is ready about 18 ms sooner: the list of blocked addresses is read while the security check runs.
     home local
     newest https://lzrbrwsr.com/latest
     installer https://lzrbrwsr.com/install.sh
     same https://lzrbrwsr.vercel.app/install.sh
     report https://origin.lzrbrwsr.com/report
     file lzrbrwsr 604a5cf1225c06b9beb01f80bd01d81645855dd3d63fc16a78b5e91198966eb1
-    file lzrbrwsr-bin afead752b91c34b6fa75432ed529da70db478a00f582ab9f8a97d2ed7a78f2ae
+    file lzrbrwsr-bin 648f99092af58bfd9ea68ead71f50f010d09efea3807c1cb29c6c43fa80d0b32
     file arti b27695a75064d3a768485b17071e7c58c2281cb93694a554fd379b15a134e444
     file core-lzrbrwsr-trmnl fbc65cb98b589d5f61bf828fd03aa94e9c50663029fcb1b5ef08f398ab98c2d4
     file core-lzrbrwsr-cht 48969072fdac4102cf335460762167ac948ae8732d69555208e5b557b9d50b00
     file lzrbrwsr-window 6ca18b7da2343ecf8ed4a7cce13c00bc81ef8cf74572940fd0c8d97657257e3a
-    lzrprf ecad34166f5b3bbbb1c9ce827eb56a9fc15e8acb17c85bec0639ca5097f376a2
+    lzrprf 1574994f08df918490755403c62edf7136bb027f7f2d62eb22f39e8c5abe3373
     blocklist 9a2c542c7b59fd9ba88d84a21f363f18599561e7010e319e45bc9a383fc8a092
 
 docs/updates.md says what each line does.

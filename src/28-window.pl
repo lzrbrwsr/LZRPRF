@@ -1839,7 +1839,7 @@ function windowPicture() {    // the window's own drawing of itself, at one pixe
     if (!big || big.isNil()) return null;
     var localPane = inspectUI && inspectUI.pane, locallyHidden = localPane && localPane.hidden;
     if (localPane) localPane.hidden = true;
-    try { root.cacheDisplayInRectToBitmapImageRep(r, big); }
+    try { root.cacheDisplayInRectToBitmapImageRep(r, big); layersDrawnOn(big, root, r); }
     finally { if (localPane) localPane.hidden = locallyHidden; }
     for (var scale = 1; scale >= 0.25; scale /= 2) {
         var w = Math.max(1, Math.round(r.size.width * scale)), h = Math.max(1, Math.round(r.size.height * scale));
@@ -1853,6 +1853,19 @@ function windowPicture() {    // the window's own drawing of itself, at one pixe
         if (png && !png.isNil() && png.length > 0 && png.length <= SUPPORT_PICTURE_MOST) return png;
     }
     return null;
+}
+function layersDrawnOn(rep, view, r) {    // Ticket #1545: a page kept running is drawn by its layers, which cacheDisplay leaves out (it draws views, not layers); they are laid over the picture of view's rect r as the window shows them
+    if (!layerHost || layerHost.hidden || !layerRoot || !canvas || canvas.hidden) return;
+    var v = canvas.visibleRect, d = canvas.convertRectToView(v, view), x = d.origin.x - r.origin.x;
+    var y = view.isFlipped ? r.size.height - (d.origin.y - r.origin.y) - d.size.height : d.origin.y - r.origin.y;    // in the picture's own y, which grows upwards
+    $.NSGraphicsContext.saveGraphicsState;
+    try {
+        $.NSGraphicsContext.currentContext = $.NSGraphicsContext.graphicsContextWithBitmapImageRep(rep);
+        $.NSBezierPath.clipRect($.NSMakeRect(x, y, d.size.width, d.size.height));
+        var move = $.NSAffineTransform.transform;    // AppKit gave the layers a flipped geometry, so Core Animation draws them upright here: only moved to the part shown
+        move.translateXByYBy(x - v.origin.x, y + d.size.height - layerRoot.bounds.size.height + v.origin.y); move.concat;
+        layerRoot.renderInContext($.NSGraphicsContext.currentContext.CGContext);
+    } finally { $.NSGraphicsContext.restoreGraphicsState; }
 }
 function supportOpened() {
     if (!takes()) return;
@@ -2080,7 +2093,7 @@ function homeSceneReady() {
     var b = canvas.bounds, size = homeView.frame.size;
     if (!homePreview || homePreview.size.width != size.width || homePreview.size.height != size.height) {
         var rep = canvas.bitmapImageRepForCachingDisplayInRect(b);
-        canvas.cacheDisplayInRectToBitmapImageRep(b, rep);
+        canvas.cacheDisplayInRectToBitmapImageRep(b, rep); layersDrawnOn(rep, canvas, b);    // the home is drawn by its layers (Ticket #1545)
         homePreview = $.NSImage.alloc.initWithSize(size); homePreview.addRepresentation(rep);
     }
     if (homePendingPress) {
