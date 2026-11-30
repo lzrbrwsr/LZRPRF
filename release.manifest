@@ -1,7 +1,7 @@
 lzrbrwsr release manifest 1
-release 183
-signed 2026-11-27T20:49:13Z
-expires 2027-05-26T20:49:13Z
-file install.sh 7f635a63320f98dd57207da9d4c75554fcc9bd2470d6260b0dd62eb9f651cc3a
-file lzrbrwsr-macos-arm64.tar.gz 29890f77a88846e6300bd4f1d6daaa167489dd69a731115be88a41eba23011dd
-file release.txt 80d58883afd86e40021e1e8e3f8df675bbee0045a5ceb09d84328dfc70d9a85a
+release 184
+signed 2026-11-30T17:27:03Z
+expires 2027-05-29T17:27:03Z
+file install.sh 7302d70a72a42275d28eb7235898b33730a85a055af8d9771ac4fc96ac7fdf2d
+file lzrbrwsr-macos-arm64.tar.gz fbd08c31c99bf974bdf289ce3db32209f0e2556d7be9509f12ae2e072f7c83ac
+file release.txt 21b3bfe5b9708c37db28374da33831247a209642e93ec6251dcc4a475f84038b
