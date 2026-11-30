@@ -166,12 +166,12 @@ BASE="${LZRBRWSR_BASE:-https://lzrbrwsr.com}"
 # that differ. lzrprf itself still comes from its public repository at one fixed commit (LZRPRF_BASE), which no cache delays.
 SECOND="${LZRBRWSR_SECOND:-${LZRBRWSR_BASE:-https://lzrbrwsr.vercel.app}}"
 FILE="lzrbrwsr-macos-arm64.tar.gz"
-SHA256="29890f77a88846e6300bd4f1d6daaa167489dd69a731115be88a41eba23011dd"
-RELEASE="183"
-LZRPRF_COMMIT="3fb9cbe5734bee1be25bc1f16648d6b646be099e"
+SHA256="fbd08c31c99bf974bdf289ce3db32209f0e2556d7be9509f12ae2e072f7c83ac"
+RELEASE="184"
+LZRPRF_COMMIT="ddbe009d28f8ac33d87c71c5469f4207778caa66"
 LZRPRF_BASE="${LZRPRF_BASE:-https://raw.githubusercontent.com/lzrbrwsr/lzrprf/$LZRPRF_COMMIT}"
-LZRPRF_SHA256="5dfe1292d45ff55d236a80613c923f613bcb856d3275d1bbc17bf8420882f2f3"
-SELFTEST_SHA256="f4cb0d905855e0de2b3f950216f3d482cba2b3ff3ea836807a0a7fbf81c59b12"
+LZRPRF_SHA256="9fccb80bddffcf36afab451324618b6a4799d21ef0baeafc4cf3a33b1bb2611a"
+SELFTEST_SHA256="c28242428b2e6e6ee4e34f5dbad53056d0f7de88902ce953a9d1f045b3331940"
 # BLOCKLIST_SHA256: the list of addresses lzrprf never opens, digests only, read by lzrprf from beside itself
 BLOCKLIST_SHA256="9a2c542c7b59fd9ba88d84a21f363f18599561e7010e319e45bc9a383fc8a092"
 # RELEASE_KEY: the public half of the release key; a release is installed only when its manifest is signed with it
@@ -787,13 +787,13 @@ cmp -s "$tmp/plist" "$tmp/unpacked/LZRBRWSR.app/Contents/Info.plist" || stop "th
 # installer is fetched from, by Terminal, after you chose to install it. "report" is where a report
 # goes, and only when you pressed Send.
 cat >"$tmp/release" <<'RELEASEFILE'
-release 183
+release 184
+new Pages with pictures like yle.fi update about ten times faster: each change is checked by itself instead of the whole page, 26 ms down to 2 ms a frame.
 new Pages like yle.fi whose scripts change all the time no longer recheck every lazy picture on each frame: 14 ms less work per frame.
 new A window is ready about 18 ms sooner: the list of blocked addresses is read while the security check runs.
 new A new tab opens its home page about twice as fast: 92 ms down to 52 ms on our test machine.
 new Scrolling a long page like yle.fi redraws only the part around the view instead of the whole page: 50 times faster on our test page.
 new LZRDFNDR's panel has an on/off switch at the top of each tab: On Your Computer, and Scripts, Redirects and Sends each on their own; off lets that kind through without asking.
-new Stopping Tor from a tab asks first and Cancel keeps it on; short notices appear briefly at the top, and the black strip under the bar is gone.
 home local
 newest https://lzrbrwsr.com/latest
 installer https://lzrbrwsr.com/install.sh
@@ -804,8 +804,8 @@ file lzrbrwsr-bin f853660de8de6d5a9e1d6ccac1fb1171b92616ed1e1d56cac61a09b4a0e198
 file arti b27695a75064d3a768485b17071e7c58c2281cb93694a554fd379b15a134e444
 file core-lzrbrwsr-trmnl 6a60796b6a9510675c6b509d5fa6dd6b8543aa1afb8bc8411f240c93dc95bf03
 file core-lzrbrwsr-cht 30c360815db8fc7fed396b12f64d96ec4b5d7539a283b0f5c5ad8d8aac9af8d2
-file lzrbrwsr-window 6472a7855c52851bd8db375b86a7f3b400b77353bcab70a663c39574497867c9
-lzrprf 5dfe1292d45ff55d236a80613c923f613bcb856d3275d1bbc17bf8420882f2f3
+file lzrbrwsr-window 6ca18b7da2343ecf8ed4a7cce13c00bc81ef8cf74572940fd0c8d97657257e3a
+lzrprf 9fccb80bddffcf36afab451324618b6a4799d21ef0baeafc4cf3a33b1bb2611a
 blocklist 9a2c542c7b59fd9ba88d84a21f363f18599561e7010e319e45bc9a383fc8a092
 RELEASEFILE
 cmp -s "$tmp/release" "$tmp/unpacked/LZRBRWSR.app/Contents/Resources/release" || stop "the app's release file is not the one written out in the installer."
