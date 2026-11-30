@@ -166,11 +166,11 @@ BASE="${LZRBRWSR_BASE:-https://lzrbrwsr.com}"
 # that differ. lzrprf itself still comes from its public repository at one fixed commit (LZRPRF_BASE), which no cache delays.
 SECOND="${LZRBRWSR_SECOND:-${LZRBRWSR_BASE:-https://lzrbrwsr.vercel.app}}"
 FILE="lzrbrwsr-macos-arm64.tar.gz"
-SHA256="98fd542abe77f6be0b77a9f77b0c7d94566ea6d5259bc8d364e747f06220afc3"
-RELEASE="188"
-LZRPRF_COMMIT="b779504ba7efcb4387f00e8ddb5601115809b087"
+SHA256="b0e856b01309eb7fd52cbcec8e54ae99769a50cd9dbe5362a81beed798725125"
+RELEASE="190"
+LZRPRF_COMMIT="2a5f2e4e0d89893563462c9c7ea33a1c0679ebdf"
 LZRPRF_BASE="${LZRPRF_BASE:-https://raw.githubusercontent.com/lzrbrwsr/lzrprf/$LZRPRF_COMMIT}"
-LZRPRF_SHA256="1574994f08df918490755403c62edf7136bb027f7f2d62eb22f39e8c5abe3373"
+LZRPRF_SHA256="e4b310474a42a0c7750fbb71b10c6b2ce7cc332ce99bbf5a0246e0396cba956d"
 SELFTEST_SHA256="44a753011313867fad782730dca1b8fc4900244603d9cafdd9cd48567fa36956"
 # BLOCKLIST_SHA256: the list of addresses lzrprf never opens, digests only, read by lzrprf from beside itself
 BLOCKLIST_SHA256="9a2c542c7b59fd9ba88d84a21f363f18599561e7010e319e45bc9a383fc8a092"
@@ -787,25 +787,25 @@ cmp -s "$tmp/plist" "$tmp/unpacked/LZRBRWSR.app/Contents/Info.plist" || stop "th
 # installer is fetched from, by Terminal, after you chose to install it. "report" is where a report
 # goes, and only when you pressed Send.
 cat >"$tmp/release" <<'RELEASEFILE'
-release 188
+release 190
+new Pages no longer show faint lines in a grid across them when the window is wider than the page is laid out for.
+new A short page with a dark background is dark to the bottom of the window, not white under its end, as on lzrbrwsr.com.
+new Pages that draw a picture as a box's background, like a cover photo or an icon, show it instead of an empty box.
 new The picture of the window you can attach to a report shows the page again after you scrolled it, not a white window.
 new Pages like yle.fi with colour gradients no longer work each gradient out again on every frame: planning 16 ms down to 9 ms a frame.
 new Pages like yle.fi whose scripts change them every frame keep their styles from frame to frame: styling 29 ms down to 5 ms a frame.
-new The installer's self-test no longer fails on a busy Mac where a page's style sheets fetched ahead come late or its two runs finish in the other order.
-new Signing in to Gmail asks you once: the addresses the sign-in needs are allowed together, and nothing is kept after the visit.
-new Pages with pictures like yle.fi update about ten times faster: each change is checked by itself instead of the whole page, 26 ms down to 2 ms a frame.
 home local
 newest https://lzrbrwsr.com/latest
 installer https://lzrbrwsr.com/install.sh
 same https://lzrbrwsr.vercel.app/install.sh
 report https://origin.lzrbrwsr.com/report
 file lzrbrwsr 604a5cf1225c06b9beb01f80bd01d81645855dd3d63fc16a78b5e91198966eb1
-file lzrbrwsr-bin 648f99092af58bfd9ea68ead71f50f010d09efea3807c1cb29c6c43fa80d0b32
+file lzrbrwsr-bin a09bdf8f82dbdb06f04a8e97362ed819789e739dbe9ede84684847dbad9cf0f3
 file arti b27695a75064d3a768485b17071e7c58c2281cb93694a554fd379b15a134e444
 file core-lzrbrwsr-trmnl fbc65cb98b589d5f61bf828fd03aa94e9c50663029fcb1b5ef08f398ab98c2d4
 file core-lzrbrwsr-cht 48969072fdac4102cf335460762167ac948ae8732d69555208e5b557b9d50b00
 file lzrbrwsr-window 6ca18b7da2343ecf8ed4a7cce13c00bc81ef8cf74572940fd0c8d97657257e3a
-lzrprf 1574994f08df918490755403c62edf7136bb027f7f2d62eb22f39e8c5abe3373
+lzrprf e4b310474a42a0c7750fbb71b10c6b2ce7cc332ce99bbf5a0246e0396cba956d
 blocklist 9a2c542c7b59fd9ba88d84a21f363f18599561e7010e319e45bc9a383fc8a092
 RELEASEFILE
 cmp -s "$tmp/release" "$tmp/unpacked/LZRBRWSR.app/Contents/Resources/release" || stop "the app's release file is not the one written out in the installer."
