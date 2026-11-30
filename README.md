@@ -267,25 +267,25 @@ and `blocklist` the release installs. The installer compares the file byte for b
 written in the installer, and `release.txt` holds its SHA-256. The release file of the release on
 record:
 
-    release 184
+    release 186
+    new Pages like yle.fi whose scripts change them every frame keep their styles from frame to frame: styling 29 ms down to 5 ms a frame.
+    new The installer's self-test no longer fails on a busy Mac where a page's style sheets fetched ahead come late or its two runs finish in the other order.
+    new Signing in to Gmail asks you once: the addresses the sign-in needs are allowed together, and nothing is kept after the visit.
     new Pages with pictures like yle.fi update about ten times faster: each change is checked by itself instead of the whole page, 26 ms down to 2 ms a frame.
     new Pages like yle.fi whose scripts change all the time no longer recheck every lazy picture on each frame: 14 ms less work per frame.
     new A window is ready about 18 ms sooner: the list of blocked addresses is read while the security check runs.
-    new A new tab opens its home page about twice as fast: 92 ms down to 52 ms on our test machine.
-    new Scrolling a long page like yle.fi redraws only the part around the view instead of the whole page: 50 times faster on our test page.
-    new LZRDFNDR's panel has an on/off switch at the top of each tab: On Your Computer, and Scripts, Redirects and Sends each on their own; off lets that kind through without asking.
     home local
     newest https://lzrbrwsr.com/latest
     installer https://lzrbrwsr.com/install.sh
     same https://lzrbrwsr.vercel.app/install.sh
     report https://origin.lzrbrwsr.com/report
     file lzrbrwsr 604a5cf1225c06b9beb01f80bd01d81645855dd3d63fc16a78b5e91198966eb1
-    file lzrbrwsr-bin f853660de8de6d5a9e1d6ccac1fb1171b92616ed1e1d56cac61a09b4a0e19800
+    file lzrbrwsr-bin afead752b91c34b6fa75432ed529da70db478a00f582ab9f8a97d2ed7a78f2ae
     file arti b27695a75064d3a768485b17071e7c58c2281cb93694a554fd379b15a134e444
-    file core-lzrbrwsr-trmnl 6a60796b6a9510675c6b509d5fa6dd6b8543aa1afb8bc8411f240c93dc95bf03
-    file core-lzrbrwsr-cht 30c360815db8fc7fed396b12f64d96ec4b5d7539a283b0f5c5ad8d8aac9af8d2
+    file core-lzrbrwsr-trmnl fbc65cb98b589d5f61bf828fd03aa94e9c50663029fcb1b5ef08f398ab98c2d4
+    file core-lzrbrwsr-cht 48969072fdac4102cf335460762167ac948ae8732d69555208e5b557b9d50b00
     file lzrbrwsr-window 6ca18b7da2343ecf8ed4a7cce13c00bc81ef8cf74572940fd0c8d97657257e3a
-    lzrprf 9fccb80bddffcf36afab451324618b6a4799d21ef0baeafc4cf3a33b1bb2611a
+    lzrprf ecad34166f5b3bbbb1c9ce827eb56a9fc15e8acb17c85bec0639ca5097f376a2
     blocklist 9a2c542c7b59fd9ba88d84a21f363f18599561e7010e319e45bc9a383fc8a092
 
 docs/updates.md says what each line does.

@@ -97,7 +97,9 @@ sub permit_covers {                       # [C26] whether the capabilities a rul
 sub permit_site {                         # [C26] whether a site may run scripts at all ("page allow") on the page at $url: "person", an Always rule of yours for it or your Allow Once of the visit shown; "sandbox", no rule of yours, and E1 is on or a curated rule names the site, on a page that is not for signing in and of a site you did not deny in this window; nothing, "page deny"
     my ($site, $rules, $url) = @_;
     return 'person' if $PERMIT_ONCE{$site} || grep { $_->[0] eq 'always' && $_->[1] eq $site } @$rules;
-    return '' if permit_signin($url) || ($PERMIT_DENIED{$site} && $PERMIT_DENIED{$site}{''});
+    return '' if $PERMIT_DENIED{$site} && $PERMIT_DENIED{$site}{''};
+    return 'gmail-once' if gmail_signin_once($url);
+    return '' if permit_signin($url);
     my $layers = permit_layers();
     return 'sandbox' if $layers->{e1} || essential_web_site($site) || grep { $_->{site} eq $site } curated_on($layers);
     return '';
@@ -417,6 +419,7 @@ sub permit_decided {                      # [C26] the policy, in its order, for 
     my $once = $PERMIT_ONCE{$site};
     return $said->('once', 'e3') if $once && grep { my ($k, $o, $s, $c) = split / /; $k eq $kind && $o eq $origin && $s eq $sha && permit_covers($c, $caps) } keys %{ $once->{keys} };    # your Allow Once, of the kind asked
     return $said->('once', 'e3') if $once && $once->{hosts} && $once->{hosts}{"$class $origin"} && permit_covers(join(',', keys %PERMIT_E1), $caps);    # what the scripts you allowed load from the same hosts on this visit, of the class you allowed there (text made code only where you allowed that): yle.fi asked one level of its loading per reload (2026-11-24)
+    return $said->('once', 'gmail') if gmail_signin_once($url);
     return $said->('deny', 'none');
 }
 
@@ -603,7 +606,7 @@ sub live_permitted {                      # [C26] "=permit KIND ORIGIN SHA256 CA
     my $what = "$kind script " . ($origin eq 'inline' ? 'in the page' : "from $origin") . ' ' . substr($sha, 0, 12);
     permit_seen($layer, $site, $what, 'ran') if $layer =~ /\Ae[12]\z/;    # [C26] what E1 and E2 decided, for Script permissions
     permit_seen('e1', $site, $what, 'asked') if $said eq 'deny' && $layer eq 'none' && permit_site($site, $rules, $live->{url}) eq 'sandbox';
-    noted("the page $live->{url} asked to run a script ($kind, " . ($origin eq 'inline' ? 'in the page' : "from $origin") . ", capabilities $caps): " . ($said eq 'deny' ? 'not run' : "run ($said, " . { e1 => 'E1, the sandbox', e2 => 'E2, a curated rule', e3 => 'E3, your rule', essential => 'the Essential Allow and deny list' }->{$layer} . ')'));
+    noted("the page $live->{url} asked to run a script ($kind, " . ($origin eq 'inline' ? 'in the page' : "from $origin") . ", capabilities $caps): " . ($said eq 'deny' ? 'not run' : "run ($said, " . { e1 => 'E1, the sandbox', e2 => 'E2, a curated rule', e3 => 'E3, your rule', gmail => 'Gmail sign-in default', essential => 'the Essential Allow and deny list' }->{$layer} . ')'));
     return live_sent($live, "=permitted $said\n");
 }
 

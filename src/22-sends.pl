@@ -45,7 +45,7 @@ sub send_question {
         delete $SEND_NOTED{$old};
     }
     my $words = "The page $site wants to send something to $to, on another host. No script permission covers that.";
-    my $answer = web_question('send', $words, undef, 1, 0);
+    my $answer = gmail_signin_once($site, $to) ? 2 : web_question('send', $words, undef, 1, 0);
     $SEND_NOTED{$key} = { site => $site, to => $to, n => ++$SEND_SEEN, decision => $WEB_ANSWER_BY_ID[$answer - 1] };
     return $answer == 2 || $answer == 3 ? 2 : 1;
 }

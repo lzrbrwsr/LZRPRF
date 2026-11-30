@@ -78,7 +78,7 @@ sub beside_second {                       # the wait for the sheets begun ahead,
     spare_for($url);                      # the second run's process
     my $until = now() + $BESIDE_SECONDS;
     while (my @open = grep { !$_->{done} } @AHEAD{@urls}) {
-        return if now() >= $until || !alive();
+        if (now() >= $until || !alive()) { timed('beside-late') if $TIMED; return }    # late: the page is laid as without them (Ticket #1558)
         my $ready = '';
         vec($ready, fileno $_->{from}, 1) = 1 for @open;
         select($ready, undef, undef, $BESIDE_SECONDS) > 0 or next;

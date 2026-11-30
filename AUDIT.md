@@ -311,28 +311,28 @@ that moves lines of a part is followed by `perl tools/sub-map --write AUDIT.md`.
 07-visit-beside.pl	98	run_read	C19 C26 C28
 07-visit.pl	1	-	-
 07-visit.pl	4	visit	C19 C29 C32 C17 C23 C26 C5 C28 C8 C7 C4 C14 C30
-07-visit.pl	252	laid_out	C28 C9
-07-visit.pl	268	outrun	-
-07-visit.pl	283	faces	C13
-07-visit.pl	319	contained	C28 C20 C13 C14 C26 C7 C3
-07-visit.pl	377	page_started	C1 C3
-07-visit.pl	400	spare_for	-
-07-visit.pl	408	spare_taken	-
-07-visit.pl	420	spare_dropped	-
-07-visit.pl	428	spare_work	-
-07-visit.pl	435	idle_taken	C1
-07-visit.pl	447	run_seal	-
-07-visit.pl	473	keeper	C9
-07-visit.pl	561	unhung	-
-07-visit.pl	569	parted	-
-07-visit.pl	578	checked	C30 C9 C22 C14
-07-visit.pl	681	laid	-
-07-visit.pl	694	laid_run	C4
-07-visit.pl	744	redirect_noted	C4
-07-visit.pl	757	redirect_answered	-
-07-visit.pl	764	redirects_listed	C4
-07-visit.pl	777	redirects_told	C4 C23
-07-visit.pl	779	redirects_decide	C4
+07-visit.pl	255	laid_out	C28 C9
+07-visit.pl	271	outrun	-
+07-visit.pl	286	faces	C13
+07-visit.pl	322	contained	C28 C20 C13 C14 C26 C7 C3
+07-visit.pl	380	page_started	C1 C3
+07-visit.pl	403	spare_for	-
+07-visit.pl	411	spare_taken	-
+07-visit.pl	423	spare_dropped	-
+07-visit.pl	431	spare_work	-
+07-visit.pl	438	idle_taken	C1
+07-visit.pl	450	run_seal	-
+07-visit.pl	476	keeper	C9
+07-visit.pl	564	unhung	-
+07-visit.pl	572	parted	-
+07-visit.pl	581	checked	C30 C9 C22 C14
+07-visit.pl	684	laid	-
+07-visit.pl	697	laid_run	C4
+07-visit.pl	747	redirect_noted	C4
+07-visit.pl	760	redirect_answered	-
+07-visit.pl	767	redirects_listed	C4
+07-visit.pl	780	redirects_told	C4 C23
+07-visit.pl	782	redirects_decide	C4
 08-pictures.pl	1	-	C7 C5 C17 C8 C22
 08-pictures.pl	46	pictures_state	C28
 08-pictures.pl	57	pictures_begun	C23 C28 C27 C4 C5 C8 C6 C7 C1 C3 C21
@@ -838,60 +838,61 @@ that moves lines of a part is followed by `perl tools/sub-map --write AUDIT.md`.
 22-essential-web.pl	17	essential_web_count	-
 22-essential-web.pl	18	essential_web_clear	-
 22-essential-web.pl	20	website_path	-
-22-essential-web.pl	27	essential_web_redirect	-
-22-essential-web.pl	39	essential_web_script	-
-22-essential-web.pl	53	essential_web_settings	-
-22-essential-web.pl	71	essential_web_choice	-
-22-essential-web.pl	77	essential_web_told	-
-22-essential-web.pl	88	essential_web_save	-
-22-essential-web.pl	123	essential_web_site	-
-22-essential-web.pl	129	essential_web_answer	-
-22-essential-web.pl	140	web_question	-
-22-essential-web.pl	153	essential_test_text	-
+22-essential-web.pl	28	gmail_signin_once	-
+22-essential-web.pl	36	essential_web_redirect	-
+22-essential-web.pl	48	essential_web_script	-
+22-essential-web.pl	62	essential_web_settings	-
+22-essential-web.pl	80	essential_web_choice	-
+22-essential-web.pl	86	essential_web_told	-
+22-essential-web.pl	97	essential_web_save	-
+22-essential-web.pl	132	essential_web_site	-
+22-essential-web.pl	138	essential_web_answer	-
+22-essential-web.pl	149	web_question	-
+22-essential-web.pl	162	essential_test_text	-
 22-permits.pl	1	-	C26
 22-permits.pl	43	permit_rules	C26
 22-permits.pl	65	permit_written	C26
 22-permits.pl	76	permit_stored	C26
 22-permits.pl	91	permit_covers	C26
 22-permits.pl	97	permit_site	C26
-22-permits.pl	106	permit_signin	C26
-22-permits.pl	115	permit_password	C26
-22-permits.pl	122	permit_seen	C26
-22-permits.pl	130	permit_info	C26
-22-permits.pl	139	permit_tracker	C26
-22-permits.pl	147	permit_named	C26
-22-permits.pl	156	permit_part	C26
-22-permits.pl	172	permit_decision	C26
-22-permits.pl	186	sites_told	C26
-22-permits.pl	192	sites_listed	C26
-22-permits.pl	217	permit_layers	C26
-22-permits.pl	235	permit_layers_kept	C26
-22-permits.pl	264	curated	C26
-22-permits.pl	295	curated_read	C26
-22-permits.pl	332	curated_rule	C26
-22-permits.pl	369	curated_on	C26
-22-permits.pl	376	permit_curated	C26
-22-permits.pl	387	permit_refused	C26
-22-permits.pl	394	permit_essential_id	-
-22-permits.pl	403	permit_decided	C26
-22-permits.pl	423	permit_queued	C26
-22-permits.pl	440	permit_page	C26
-22-permits.pl	478	permit_parts	C26
-22-permits.pl	494	permit_unread	-
-22-permits.pl	502	permit_read	-
-22-permits.pl	511	permit_stripped	C26
-22-permits.pl	526	permit_body	C26
-22-permits.pl	565	permit_tag	C26
-22-permits.pl	579	permit_scripted	C26
-22-permits.pl	589	live_permitted	C26
-22-permits.pl	610	permit_visited	C26
-22-permits.pl	622	permits_asked	C26
-22-permits.pl	658	permit_button	C26
-22-permits.pl	666	permit_answered	C26
-22-permits.pl	723	permits_later	C26
-22-permits.pl	728	scripts_set	C26 C4
-22-permits.pl	752	scripts_layer	C26 C4
-22-permits.pl	770	scripts_told	C26
+22-permits.pl	108	permit_signin	C26
+22-permits.pl	117	permit_password	C26
+22-permits.pl	124	permit_seen	C26
+22-permits.pl	132	permit_info	C26
+22-permits.pl	141	permit_tracker	C26
+22-permits.pl	149	permit_named	C26
+22-permits.pl	158	permit_part	C26
+22-permits.pl	174	permit_decision	C26
+22-permits.pl	188	sites_told	C26
+22-permits.pl	194	sites_listed	C26
+22-permits.pl	219	permit_layers	C26
+22-permits.pl	237	permit_layers_kept	C26
+22-permits.pl	266	curated	C26
+22-permits.pl	297	curated_read	C26
+22-permits.pl	334	curated_rule	C26
+22-permits.pl	371	curated_on	C26
+22-permits.pl	378	permit_curated	C26
+22-permits.pl	389	permit_refused	C26
+22-permits.pl	396	permit_essential_id	-
+22-permits.pl	405	permit_decided	C26
+22-permits.pl	426	permit_queued	C26
+22-permits.pl	443	permit_page	C26
+22-permits.pl	481	permit_parts	C26
+22-permits.pl	497	permit_unread	-
+22-permits.pl	505	permit_read	-
+22-permits.pl	514	permit_stripped	C26
+22-permits.pl	529	permit_body	C26
+22-permits.pl	568	permit_tag	C26
+22-permits.pl	582	permit_scripted	C26
+22-permits.pl	592	live_permitted	C26
+22-permits.pl	613	permit_visited	C26
+22-permits.pl	625	permits_asked	C26
+22-permits.pl	661	permit_button	C26
+22-permits.pl	669	permit_answered	C26
+22-permits.pl	726	permits_later	C26
+22-permits.pl	731	scripts_set	C26 C4
+22-permits.pl	755	scripts_layer	C26 C4
+22-permits.pl	773	scripts_told	C26
 22-sends.pl	1	-	-
 22-sends.pl	7	send_keys	-
 22-sends.pl	11	sends_told	-

@@ -85,14 +85,17 @@ sub visit {
         my $by_rule = $decided ? 0 : $rule eq 'deny' || $rule eq 'deny-once' ? 1 : defined $fit && ($rule eq 'always' || $rule eq 'allow-once') ? 2 : 0;
         essential_web_answer($essential, 1) if $by_rule;
         my $words = "$url redirects to " . ($to // '(no address)') . " ($status)." . (length $why ? " $why" : '');
-        my $press = $decided || $by_rule || web_question('redirect', $words, $essential, defined $fit, defined $fit && defined $mark);
+        my $gmail_once = !$decided && !$by_rule && ($auto // 0) < $SSO_HOPS && gmail_signin_once($url, $fit);
+        my $press = $decided || $by_rule || ($gmail_once ? 2 : 0) || web_question('redirect', $words, $essential, defined $fit, defined $fit && defined $mark);
         my $go = defined $fit && ($press == 2 || $press == 3 || $press == 6);
         redirect_answered($url, $to, $press, $go) unless $decided || $by_rule;
         noted("your kept decision answered the redirect of $url: " . ($go ? 'proceed' : 'cancel')) if $decided || $by_rule;
         if ($go) {
-            push @WAY, "$url answered $status, to $fit (you chose to follow it)";
+            my $decision = $gmail_once ? 'Gmail sign-in Allow Once' : 'you chose to follow it';
+            push @WAY, "$url answered $status, to $fit ($decision)";
             my $moved = $press == 6 ? (mark_moved($mark, $fit) ? ' The bookmark now holds that address.' : ' The bookmark could not be changed.') : '';
-            $NEXT = [$fit, 'you chose to follow a redirect to', undef];
+            $NEXT = $gmail_once ? [$fit, 'Gmail sign-in Allow Once follows a redirect to', undef, ($auto // 0) + 1]
+                : [$fit, 'you chose to follow a redirect to', undef];
             return idle("$url redirects to $fit ($status). lzrprf goes there as a new request.$moved");
         }
         window("page $TAB", '.');

@@ -3,21 +3,21 @@ This record, the installer and the download each stand in two places: https://lz
 https://github.com/lzrbrwsr/lzrprf. Compare them. A difference means one place does not hold this
 release: a copy that was changed, an older answer from a cache, or a release on its way. Fetch both again
 before you conclude, and install nothing while they differ.
-lzrprf, selftest and blocklist are the files of that repository at commit ddbe009d28f8ac33d87c71c5469f4207778caa66.
+lzrprf, selftest and blocklist are the files of that repository at commit 1da9864b100db951f3cc89b5279d1f0780e26b81.
 Check a file with: shasum -a 256 FILE
 
-7302d70a72a42275d28eb7235898b33730a85a055af8d9771ac4fc96ac7fdf2d  install.sh
-fbd08c31c99bf974bdf289ce3db32209f0e2556d7be9509f12ae2e072f7c83ac  lzrbrwsr-macos-arm64.tar.gz
+35f18cb3fd4e95c446d76e0eac0ec35f7ccd14186feb49f909da73129352f892  install.sh
+6a2d1fd6c964cb3e080bec36b784fc3abd287e71ef5142d05e6c42b87e348f02  lzrbrwsr-macos-arm64.tar.gz
 e90b0a714519f5959185152fa2acfd4cac03662896ab77a86392e988f87d30b4  LZRBRWSR.app/Contents/Info.plist
 b27695a75064d3a768485b17071e7c58c2281cb93694a554fd379b15a134e444  LZRBRWSR.app/Contents/MacOS/arti
-30c360815db8fc7fed396b12f64d96ec4b5d7539a283b0f5c5ad8d8aac9af8d2  LZRBRWSR.app/Contents/MacOS/core-lzrbrwsr-cht
-6a60796b6a9510675c6b509d5fa6dd6b8543aa1afb8bc8411f240c93dc95bf03  LZRBRWSR.app/Contents/MacOS/core-lzrbrwsr-trmnl
+48969072fdac4102cf335460762167ac948ae8732d69555208e5b557b9d50b00  LZRBRWSR.app/Contents/MacOS/core-lzrbrwsr-cht
+fbc65cb98b589d5f61bf828fd03aa94e9c50663029fcb1b5ef08f398ab98c2d4  LZRBRWSR.app/Contents/MacOS/core-lzrbrwsr-trmnl
 604a5cf1225c06b9beb01f80bd01d81645855dd3d63fc16a78b5e91198966eb1  LZRBRWSR.app/Contents/MacOS/lzrbrwsr
-f853660de8de6d5a9e1d6ccac1fb1171b92616ed1e1d56cac61a09b4a0e19800  LZRBRWSR.app/Contents/MacOS/lzrbrwsr-bin
+afead752b91c34b6fa75432ed529da70db478a00f582ab9f8a97d2ed7a78f2ae  LZRBRWSR.app/Contents/MacOS/lzrbrwsr-bin
 6ca18b7da2343ecf8ed4a7cce13c00bc81ef8cf74572940fd0c8d97657257e3a  LZRBRWSR.app/Contents/MacOS/lzrbrwsr-window
 6ac700043a5fdb204381ff0c6fcdde89eea55dbacee977e10674fa5a59b7c4d1  LZRBRWSR.app/Contents/Resources/LICENSE.txt
 7cbea3d9d37e2dbef99a70c56ecda8814a1ee191ba5e4c81e5241a457aaac398  LZRBRWSR.app/Contents/Resources/lzrbrwsr.icns
-573191d33360b71c0efdcd04a90cc2731199316ddf547e78faea2fb6d4986a3f  LZRBRWSR.app/Contents/Resources/release
-9fccb80bddffcf36afab451324618b6a4799d21ef0baeafc4cf3a33b1bb2611a  lzrprf
-c28242428b2e6e6ee4e34f5dbad53056d0f7de88902ce953a9d1f045b3331940  selftest
+b2f8fe1fb242a0535911e4140a47a13dff8fca212e7d0a22147162d987f1d9b9  LZRBRWSR.app/Contents/Resources/release
+ecad34166f5b3bbbb1c9ce827eb56a9fc15e8acb17c85bec0639ca5097f376a2  lzrprf
+ef7a98851c56834616ba94575f2a996a5c287c83e953d4d1d3c238061e5d4aa0  selftest
 9a2c542c7b59fd9ba88d84a21f363f18599561e7010e319e45bc9a383fc8a092  blocklist
