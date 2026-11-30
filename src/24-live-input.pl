@@ -485,12 +485,16 @@ sub live_layers_again {                   # [C18] the page of the tab shown now,
 # the rest of the list holds (sub laid_run), and ending where the list it replaces ended. Only a splice
 # with no tile, placed tile, picture or picture to fetch (K, J, M, I) on either side, of a page with no
 # picture to fetch whose last list was checked whole; else nothing, and the whole list is checked as a
-# first list is. Typing in a field of a long page checked its 8 MB list again on every key, 15 to 20 ms
-# with putting it together (measured 2026-11-23). Gives where the shown list changed, and its new lines.
+# first list is. A page with pictures to fetch is spliced alike when what is shown holds one line for each
+# line checked (sub pictured places each picture in its line's stead and drops one only when its fit leaves
+# nothing): the splice then stands at the same place in both. Typing in a field of a long page checked its
+# 8 MB list again on every key, 15 to 20 ms with putting it together (measured 2026-11-23); yle.fi, whose
+# pictures kept it off this road, checked its 1.5 MB list again on every frame, 19 ms of 26 (Ticket #1554).
+# Gives where the shown list changed, and its new lines.
 sub live_patched {
     my ($live, $start, $drop, $new) = @_;
     my ($old, $tally) = ($live->{raw}, $live->{tally});
-    return unless $tally && $live->{plain} && $old && $start >= 1 && $drop <= @$old - $start && ($old->[0] // '') =~ /^L([0-9]+)x/ && $1 == $live->{wide};
+    return unless $tally && $old && ($live->{plain} || @{ $live->{shown} // [] } == @{ $live->{made} } + @$old) && $start >= 1 && $drop <= @$old - $start && ($old->[0] // '') =~ /^L([0-9]+)x/ && $1 == $live->{wide};
     return if grep { /^[KJMNI=]/ } @$new, @$old[$start .. $start + $drop - 1];
     my $at = sub {                        # where the list stands at the start of its line $p: the rows still to come of the item it is in, a tile row's length, a picture row's bytes, whether a row of its tile stands above
         my ($p) = @_;
@@ -530,7 +534,9 @@ sub live_patched {
     $bytes += length($_) + 1 for @lines;
     return if @raw > $PIECES || $bytes > $PAGE_BYTES;
     @$live{qw(raw raw_bytes tally unsent)} = (\@raw, $bytes, { %$state, rows => 0, row_chars => 0, row_bytes => 0, above => 0 }, 1);
-    $live->{shown} = [@{ $live->{made} }, @raw];
+    my @shown = @{ $live->{shown} };     # with a page's pictures placed as they were: the splice holds none
+    splice @shown, @{ $live->{made} } + $start, $drop, @lines;
+    $live->{shown} = \@shown;
     print STDERR "test splice alone $start $drop\n" if $TRY;    # "lzrprf try" only: the whole list was not checked again, for the test to see
     return [@{ $live->{made} } + $start, $drop, \@lines];
 }
