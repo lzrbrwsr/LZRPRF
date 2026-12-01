@@ -267,20 +267,20 @@ and `blocklist` the release installs. The installer compares the file byte for b
 written in the installer, and `release.txt` holds its SHA-256. The release file of the release on
 record:
 
-    release 190
+    release 191
+    new A page's clip-path inset() cuts the box and its words as browsers do, and a video's poster is fitted into its place instead of stretched.
     new Pages no longer show faint lines in a grid across them when the window is wider than the page is laid out for.
     new A short page with a dark background is dark to the bottom of the window, not white under its end, as on lzrbrwsr.com.
     new Pages that draw a picture as a box's background, like a cover photo or an icon, show it instead of an empty box.
     new The picture of the window you can attach to a report shows the page again after you scrolled it, not a white window.
     new Pages like yle.fi with colour gradients no longer work each gradient out again on every frame: planning 16 ms down to 9 ms a frame.
-    new Pages like yle.fi whose scripts change them every frame keep their styles from frame to frame: styling 29 ms down to 5 ms a frame.
     home local
     newest https://lzrbrwsr.com/latest
     installer https://lzrbrwsr.com/install.sh
     same https://lzrbrwsr.vercel.app/install.sh
     report https://origin.lzrbrwsr.com/report
     file lzrbrwsr 604a5cf1225c06b9beb01f80bd01d81645855dd3d63fc16a78b5e91198966eb1
-    file lzrbrwsr-bin a09bdf8f82dbdb06f04a8e97362ed819789e739dbe9ede84684847dbad9cf0f3
+    file lzrbrwsr-bin 53e218bdaef567e53057f3247aa62b8cf7d44093bda349c5328f1c0a12d5391a
     file arti b27695a75064d3a768485b17071e7c58c2281cb93694a554fd379b15a134e444
     file core-lzrbrwsr-trmnl fbc65cb98b589d5f61bf828fd03aa94e9c50663029fcb1b5ef08f398ab98c2d4
     file core-lzrbrwsr-cht 48969072fdac4102cf335460762167ac948ae8732d69555208e5b557b9d50b00
