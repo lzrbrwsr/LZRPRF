@@ -52,11 +52,11 @@
 #   [C10] The window's process has no network of its own, writes no file, starts no other program, opens nothing through the system, commands no other program, sends no signal to another process, and reads nothing under /Users or on another disk but your settings, fonts, keyboard layouts and input methods. Before the window takes an address or shows a fetched page, lzrprf asks the system about eight operations of that process (connecting out, creating a file, starting a second process, reaching a system service when none is named, opening something through the system, commanding another program, writing your settings, sending a signal), and each must be refused; the rest of that container's text, its list of services among it, is not asked about, and selftest makes its own tries from the real window. Of the system's services it looks up by name only the 42 its container lists, the 41 a window was seen to ask for and the system's video decoder [C22], and one local name, the clipboard's. It reads one kind of a site's bytes itself: a video you clicked, whose MP4 container the system's player reads and whose sound it decodes in this process, with only the pictures decoded by the system's service [C22].
 #   [C11] No page is fetched or shown before selftest held on this build of macOS with this file and the selftest beside it, in its last run there. The window is there earlier, with its bar switched off: it shows lzrprf's own questions and no page. A check the test could not try there is named in its mark, and then no page is fetched or shown before you said yes to starting without exactly those checks.
 #   [C12] Nothing of what you fetched stays on the disk unless you chose a kept log, apart from the one address you made the home page, the bookmarks you made or imported (each a name and an address) and the order of each of their folders (a file .order of their names), whether the bookmarks bar is shown, whether pictures from other sites are blocked, whether LZRDFNDR's satellite plays in the home page's minigame (gamehelper), and an installer you chose to run, with what it printed (install.txt), a licence code you entered (licence), the reference and key of the support request you sent last (support), never its words, and the script permissions you chose to keep (scripts: each a site, where the script came from, its SHA-256, its capabilities and the day; scriptlayers: whether the sandbox is off and which curated rules you switched off) [C26], and the filter lists you switched off and the hosts you let through on a site (filterlayers) [C27], and the notes you wrote to programs in the tool's Show all processes (procnotes) [C20]; a kept log holds hosts only unless you chose full addresses. It is only added to, apart from clearing by your button and the days you chose: in a kept log each of the two says so in its first line, and with nothing kept, clearing removes the log whole and the window's lines say so. The lasting cookies of the sites a window of a profile visited are kept in that profile's file cookies, sealed by the application with the key of 32 random bytes in cookies.key, both readable by you alone, until they expire or clearing the sessions or Clear Cookies of This Site clears them. The cookies of a provider you connected are kept in that profile's file sso/PROVIDER, readable by you alone, from the moment its session cookie appears (looked for by its name, never its value) until you press Remove; no clearing of history, sessions or the log touches them.
-#   [C13] The application opens no file for its fonts: lzrprf hands it eight fonts of the Mac, by fixed paths, in front of a page's answer and never a picture's, each a plain file and no link of at most 2 MiB that begins as a font, or with length 0; and only after the system said that the application is contained.
+#   [C13] The application opens no file for its fonts: lzrprf hands it eight fonts of the Mac, by fixed paths, in front of a page's answer and never a picture's, each a plain file and no link of at most 2 MiB that begins as a font, or with length 0, and after them the Mac's system face, SF Pro upright and italic, each held to the same checks at most 16 MiB, read at run time and never copied anywhere; and only after the system said that the application is contained.
 #   [C14] A page is laid out at most three times: a second time only when its first run named style sheets on the page's own host, at most eight, or named no sheet and web fonts its own <style> names [C30], which lzrprf fetches and hands the second run in front of the answer, after the fonts, each at most 1 MiB or with length 0. A second run that is shown and names web fonts [C30] is followed by a third, handed the same sheets and those fonts, shown when it is a page that names neither again, else the second run's. A second run that names style sheets again is not shown, the first run's page is. A second run whose program or container failed shows that fault, as a first run's would, and no page. A second run that is no page (unfit, ended or late) and asked for no address while it was read is followed by a third, handed each named sheet with length 0, which the application reads with the network it withholds from a first run that names style sheets, so the page's external and module scripts run; its page is shown when it is a page and names no style sheet, else the first run's. A second run that asked for an address, or wrote too much, has no third: the first run's page is shown, and the bar says that none of its external or module scripts ran in it. No run of a visit asks again for what an earlier run of it asked. A run laid again, for a new width or a tab chosen again, asks again. A page kept running asks as [C19] allows. A first run that named only web fonts is read without the network, as one that names sheets; the second is handed those fonts and is shown when it is a page that names neither again; when it is no page (unfit, ended or late) and asked for no address, a third is handed each font with length 0 and read with the network, shown when it is such a page; else the first run's page is. There is never a fourth run, and a picture run is handed no style sheet.
 #   [C16] An incognito window writes nothing that outlives it. Its log, history, tabs, suggestions and everything it fetched are held in its memory or in one folder it makes for itself, readable by you alone, in your own temporary folder (TMPDIR, /private/var/folders/.../T), named lzrprf-i.<its process number>.<12 random hex digits>. Of ~/.lzrprf it reads, and never writes, the self-test's result (proven, untested, selftest.lock), the home page, the search address, whether the bookmarks bar is shown, whether pictures from other sites are blocked, whether LZRDFNDR's satellite plays in the minigame, the bookmarks, the script permissions (scripts, scriptlayers, and the curated rules with the signed manifest they were installed from) and the filter lists with that manifest and your switches of them (filterlayers), and holds in its memory every script permission and switch chosen in it; opened from the window of a profile other than the first, it reads these five of that profile's folder instead, by the id on its command line. The folder is removed when the window ends, however it ends: quit, its last window closed, a signal, its process dying; and a folder left by a run whose processes are all gone is removed at the next start of any lzrprf window. It reads and writes no provider's sign-in; the cookies its sites set are held by a jar of its own in memory alone, never sealed or written, and end with it.
 #   [C17] Tor carries a Tor window alone, never a window that is not one: the onion of such a window opens a Tor window apart from it, a fresh incognito session of its own [C16] that shares no cookie, cache, storage or kept answer with it, either way. In a Tor window lzrprf starts the client that stands beside the program, named by its SHA-256 in the release file, in a container of its own (its own folder and the network, nothing of yours); the window is sealed (no name is looked up on this computer and no connection goes past Tor) before it browses, and every address is then fetched through Tor, the site's host its SOCKS user so each site has its own circuit; nothing is looked up or fetched directly, also while it connects, when it does not, or after Tor went down. Stop Tor, in the Tor window's own modal while it connects or once it is ready, asks first (all its tabs are closed, Tor is disconnected and the window closed) and closes the whole window, in this order: no new navigation, its pages and their processes ended, its data removed from its folder and its tables in memory, that checked, and only then the client is ended. With Tor on, no cookie of a connected provider is read, kept or sent; each Tor identity has a jar of its own, in memory alone, ended with it.
-#   [C15] Another browser's bookmarks are read by lzrprf's reader alone, a system perl in a container that lets it read under your home folder these files and nothing else: Local State and each profile's Bookmarks of Chrome, Edge, Brave and Vivaldi, Firefox's profiles.ini and bookmarkbackups/*.jsonlz4, Safari's Bookmarks.plist; it has no network, writes nothing and starts no program but itself. It looks whether each browser's folder is there when the import wizard opens, and reads a browser's files only after you chose that browser; each a plain file of yours of one name, no link and in no linked folder, of at most 32 MiB; inside a browser's folder it may see no other file. When macOS keeps the reader out of a browser other than Safari, the window's Open panel asks for that browser's own folder, once a browser in an import, and only Allow on that folder has the reader try again; whether macOS then lets it through only a real Mac shows. An HTML bookmarks file you chose is read by lzrprf itself. Nothing in them is fetched, and nothing of them is written but the bookmarks imported [C12].
+#   [C15] Another browser's bookmarks are read by lzrprf's reader alone, a system perl in a container that lets it read under your home folder these files and nothing else: Local State and each profile's Bookmarks of Chrome, Edge, Brave and Vivaldi, Firefox's profiles.ini and bookmarkbackups/*.jsonlz4, Safari's Bookmarks.plist; it has no network, writes nothing and starts no program but itself. It looks whether each browser's folder is there when the import wizard opens, and reads a browser's files only after you chose that browser; each a plain file of yours of one name, no link and in no linked folder, of at most 32 MiB; inside a browser's folder it may see no other file. When macOS keeps the reader out of a browser other than Safari, the window's Open panel asks for that browser's own folder, once a browser in an import, and only Allow on that folder has the reader try again; whether macOS then lets it through only a real Mac shows. An HTML bookmarks file you chose is read by lzrprf itself. What any of these files says is read by LZRBRWSR alone, its bookmarks module started by lzrprf in the page container with no network and no file; lzrprf knows no browser's format and takes its answer line by line in one neutral form, each line checked. Nothing in them is fetched, and nothing of them is written but the bookmarks imported [C12].
 #   [C18] A page kept running with its tab is handed four kinds of line and nothing else: a click, a key, text typed while it says a field of it has the focus, and where the window shows it from (its scroll), each checked in the window and here; what it writes back is checked as a first list is, an address it asks for is a visit like a typed one, and it ends with its tab, at most three at once.
 #   [C19] A page kept running with its tab, from the moment it is read, may ask lzrprf for an address with GET, HEAD or POST, one at a time and at most 600 times in its life: each is checked as an address typed into the bar is, written down first and fetched through the one place that connects, carrying the fixed request of [C7] with nothing added but, for a POST, at most 64 KiB of the page's body and one of three types, and for another host the page's own Origin; the page is handed back the status, six headers and the body, and nothing else. A page lzrprf's sandbox runs has the other scripts its answer names by a script element fetched ahead once it asks for its first external script, at most 64, at most 12 at a time, each judged, filtered, looked up and written down first as the page's own request would be, with that very request: an answer is handed over only when the page then asks for exactly that request, and one it does not ask for is dropped unread with the visit; while the page is read, an answer it was handed is handed again for the very same request of its next layout in that visit (sub prefetch_begin, sub prefetch_go, sub prefetch_keep).
 #   [C21] A picture the application cannot decode, an AVIF, HEIC or HEIF file it hands back whole, is decoded by the system's own sips in the decoder container: a folder of its own that lzrprf makes for each picture and removes after, where it reads one file, the picture, and writes one, a PNG of at most 1024 pixels a side, and a folder within for its own temporary file; no network, no other file of yours, at most 30 seconds of processor time and 10 seconds in all for each of its runs, at most two. It may look up one service of the system by name, its video decoder (com.apple.coremedia.videodecoder), and open one kind of connection to a driver, the graphics surfaces (IOSurfaceRootUserClient), which sips opens itself and without which it decodes nothing (tried on 2026-11-21): the decoding itself is done in that service, by the operating system, outside every container of lzrprf and beyond its limits, in Apple's own sandbox for that service. sips starts only once the system said its process is contained: a perl waits for lzrprf's word and then becomes sips, the one other program that container lets start. Every byte sips is given is the site's: lzrprf hands it the body curl fetched, and only when the application handed back that same file. The PNG goes to the application as a picture's answer, so what the window is given is still pixels lzrprf checked [C9].
@@ -139,7 +139,7 @@ my $LIVE_INPUT = 1040;                      # DECLARED(LONGEST_INPUT of the appl
 my $LIVE_TEXT = 1024;                       # DECLARED(LONGEST_TEXT of the same module: the most bytes of the text of one "=text" line)
 my $LIVE_HELD = 65536;                     # DECLARED(the most input the keeper holds for a page that does not read it: bounded in the keeper; the parent retains at most 1 MiB more and resumes partial writes when the relay is writable)
 my $LIVE_FETCH_KEPT_MOST = 8192;        # MEASURED(LZRCHT's Discord, a kept app: 372 scripts at its first load, then its lazy chunks and API calls for the day its tab stays open; the application's MOST_KEPT_EXTERNAL, engine/bindings/loading.rs)
-my $LIVE_FETCH_MOST = 600;               # DECLARED([C19] the most addresses one page kept running may ask for in its life: one every three seconds for its half hour; a page that asks for more is answered "=fetched 0 0 0")
+my $LIVE_FETCH_MOST = 20_000;            # DECLARED([C19] the most addresses one page kept running may ask for in its life: a bound against a runaway script only, never met by a large page loading all of its news and pictures (600 cut yle.fi short, ticket 1603); a page that asks for more is answered "=fetched 0 0 0")
 my $LIVE_FETCH_UP = 65536;                # DECLARED([C19] LONGEST_BODY_UP of the application's scripted module, src/page/scripted.rs: the most bytes of a body a page's request carries up)
 my $LIVE_FETCH_LINE = 8300;               # DECLARED([C19] the longest "=fetch" line: its words, 65536, the longest type and an address of LONGEST_GO, 8192, as the application writes it)
 my $LAYERS_RATE = 524288;                 # DECLARED([C18] the bytes of "=layers" lines a page kept running may write a second, steadily: a scene of about 79 layers moving at 60 frames a second wrote 19 to 70 kB a second, MEASURED in the layer bench; seven times its most)
@@ -177,7 +177,7 @@ my $JOINER = qr/(?!\x{103a})\p{Ccc=9}/;    # a sign that joins the letter after 
 my $HANGS = qr/[\p{M}\p{GCB=Extend}\p{GCB=SpacingMark}\p{GCB=Prepend}\p{GCB=V}\p{GCB=T}]|(?<=\p{GCB=L})\p{GCB=L}|(?<=\p{GCB=Prepend})[^\x{fffd}]|(?<=$JOINER)[^\x{fffd}]|(?<=$JOINER\p{M})[^\x{fffd}]/;    # a character that hangs on the one before it: see "What the window is spared"
 my $SOLID = qr/[^\x{20}\x{1680}\x{2000}-\x{2006}\x{2008}-\x{200a}\x{205f}\x{3000}\x{200b}]/;    # a character where no line may end: all but the spaces that let one end (a no-break space does not)
 my $MADE = 120;                           # the most lines that say what the page is made of
-my %LAID = (R => 20_000, X => 30_000, G => 1000, M => 64, I => 1000, K => 32, J => 1024, Q => 1000, V => 8);    # a laid page: the most rectangles, runs of text, grey boxes, pictures, places for a fetched picture, tiles (numbered under K), places of a tile, places of a video and rounded edges a fetched picture is cut to
+my %LAID = (R => 20_000, X => 30_000, G => 1000, M => 64, I => 1000, K => 32, J => 1024, Q => 1000, S => 1000, V => 8);    # a laid page: the most rectangles, runs of text, grey boxes, pictures, places for a fetched picture, tiles (numbered under K), places of a tile, scroll snap areas, places of a video and rounded edges a fetched picture is cut to
 my $RUN_TEXT = 2000;                      # the most characters in one run of text of a laid page
 my $ALL_TEXT = 1_000_000;                 # the most characters in all its runs together
 my $PIXELS = 262_144;                     # the most pixels in all its pictures together: one picture of 512 by 512
@@ -222,6 +222,8 @@ my ($NAMED_RUN, $NAMED_OWNER, $NAMED_COUNT) = ('', 0, 0);    # the eight random 
 my $AHEAD_PAGE;                           # the answer being read now, with its host, its addresses and how its lines are kept: what a picture begun ahead is checked against (sub prefetch_begin)
 my $DRAWN_PIXELS = 64 * $PICTURE_PIXELS;  # the most pixels the window is given for fetched pictures on one page, however often one is placed: a place beyond that stays a grey box; 51.2 million (205 MB) is inside the window's NAMED_BYTES of 512 MB and about 600 news thumbnails of 392 by 220; 8 pictures' worth until 2026-11-27
 my @FACES = map { "/System/Library/Fonts/Supplemental/$_.ttf" } 'Arial', 'Arial Bold', 'Arial Italic', 'Arial Bold Italic', 'Courier New', 'Courier New Bold', 'Courier New Italic', 'Courier New Bold Italic';    # the fonts a page is drawn with, in the application's order: plain, bold, italic, both, then the same in fixed width
+my @SYSTEM_FACES = map { "/System/Library/Fonts/$_.ttf" } 'SFNS', 'SFNSItalic';    # [C13] the Mac's own system face, SF Pro, upright then italic: what a page naming system-ui or BlinkMacSystemFont is drawn in; read here at run time and never copied anywhere (Apple's licence)
+my $SYSTEM_FACE_BYTES = 16 * 1024 * 1024;  # [C13] the most of one system face that is handed over: SFNS.ttf, a variable font, is 7,872,432 bytes on macOS 27
 my $FACE_BYTES = 2 * 1024 * 1024;         # the most of one font that is handed over: the largest of the eight is 773,236 bytes on this macOS
 my $ANSWER_SECONDS = 600;                 # a question that is still open then counts as answered with its first button
 my $NAME = qr/(?:[A-Za-z0-9-]{1,63}\.)+[A-Za-z][A-Za-z0-9-]{0,62}/;    # a host name: never a bare number, never one word
@@ -2460,7 +2462,9 @@ sub outrun {
 }
 
 # The fonts a page is drawn with, as one frame in front of its answer:
-# "=fonts", the length of each of the eight, a line end, then their bytes.
+# "=fonts", the length of each of the eight and of the two system faces (SF
+# Pro upright and italic, each at most $SYSTEM_FACE_BYTES), a line end, then
+# their bytes.
 # The application opens no file of its own, so lzrprf reads them here, once
 # in a window. A face that is a link, a pipe or anything but a plain file,
 # is larger than $FACE_BYTES or does not begin as a font goes as length 0.
@@ -2468,11 +2472,12 @@ my $FRAME;
 sub faces {                               # [C13]
     return $FRAME //= do {
         my @got = map {
+            my ($path, $most) = @$_;
             my ($in, $font) = (undef, '');
-            sysopen($in, $_, O_RDONLY | O_NOFOLLOW | O_NONBLOCK) && -f $in && binmode($in)
-                && read($in, $font, $FACE_BYTES + 1) && length($font) <= $FACE_BYTES
+            sysopen($in, $path, O_RDONLY | O_NOFOLLOW | O_NONBLOCK) && -f $in && binmode($in)
+                && read($in, $font, $most + 1) && length($font) <= $most
                 && $font =~ /\A\x00\x01\x00\x00/ ? $font : '';
-        } @FACES;
+        } (map({ [$_, $FACE_BYTES] } @FACES), map({ [$_, $SYSTEM_FACE_BYTES] } @SYSTEM_FACES));
         join(' ', '=fonts', map { length } @got) . "\n" . join('', @got);
     };
 }
@@ -2895,12 +2900,13 @@ sub laid_run {                            # the lines $first to $last of a laid 
             $rows--;
             next;
         }
-        my ($kind) = /^([RXGMIKJVQ])/ or return;
+        my ($kind) = /^([RXGMIKJVQS])/ or return;
         return if $rounded && $kind ne 'I'; $rounded = 0;    # a rounded edge Q is said of the fetched picture on the next line, and of nothing else
         return unless ++$count{$kind} <= $LAID{$kind};
         if ($kind eq 'R') { return unless /^R$N,$N,$N,$N,[0-9a-f]{8}$/ && $inside->($1, $2, $3, $4) }
         elsif ($kind eq 'Q') { return unless /^Q$N,$N,$N,$N((?:,[0-9]{1,5}){8})$/ && $3 >= 1 && $4 >= 1 && $1 + $3 <= 200000 && $2 + $4 <= 200000 && !grep { $_ > 20000 } split /,/, substr($5, 1); $rounded = 1 }    # its rounded edge: a box and the eight radii of its corners, px
         elsif ($kind eq 'G') { return unless /^G$N,$N,$N,$N$/ && $inside->($1, $2, $3, $4) }
+        elsif ($kind eq 'S') { return unless /^S([0-2]),([01]),$N,$N$/ && $4 >= 1 && $3 + $4 <= $high }    # a scroll snap area: its alignment (start, center, end), whether snapping is mandatory, its top and height (the browser's laid_snap.rs)
         elsif ($kind eq 'V') { return unless /^V$N,$N,$N,$N,$N$/ && $inside->($1, $2, $3, $4) && $5 < @$videos }
         elsif ($kind eq 'I') { return unless /^I$N,$N,$N,$N,$N(?:,([1-4]),$N,$N,$N,$N)?$/ && $inside->($1, $2, $3, $4) && $5 < @$paths && (!defined $6 || 4 == grep { $_ >= 1 && $_ <= 199999 } $7, $8, $9, $10) }    # a fit and a position (sub fit_crop)
         elsif ($kind eq 'M') {
@@ -2910,8 +2916,8 @@ sub laid_run {                            # the lines $first to $last of a laid 
         } elsif ($kind eq 'K') { return unless /^K$N,$N,$N,$N,$N(,2)?$/ && $1 < $LAID{K} && !exists $tile{$1} && ($tile{$1} = $cut->($2, $3)) eq "$4,$5"; my $s = $6 ? 2 : 1; ($rows, $row_chars, $above) = ($5 * $s, 1 + 4 * $4 * $s, 0) }    # a tile is not counted in $PIXELS: 32 at most is its bound
         elsif ($kind eq 'J') { return unless /^J$N,$N,$N$/ && defined $tile{$1} && $tile{$1} eq $cut->($2, $3) }
         else {
-            my ($head, $x, $y, $size, $chars) = /^(X$N,$N,$N,[\@-O],[0-9a-f]{6},)(.{1,$RUN_TEXT})\z/s or return;
-            return unless $x < $wide && $y <= $high && $size >= 6 && $size <= 96 && ($text += length $chars) <= $ALL_TEXT;
+            my ($head, $x, $y, $size, $span, $chars) = /^(X$N,$N,$N,[\@-O],[0-9a-f]{6}(?:~$N)?,)(.{1,$RUN_TEXT})\z/s or return;    # ~span: a letter-spaced run, its last character that far right of its first (ticket 1595)
+            return unless $x < $wide && $y <= $high && $size >= 6 && $size <= 96 && (!defined $span || ($span >= 1 && $x + $span < $wide && length $chars >= 2)) && ($text += length $chars) <= $ALL_TEXT;
             $chars =~ s/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}\p{Co}\p{Cs}\p{NChar}]|[^\x{0}-\x{10ffff}]/\x{fffd}/g if $chars =~ /[^\x20-\x7e]/;    # as in T; printable ASCII is never replaced, so it is not searched
             $chars = substr((unhung('', "  $chars"))[0], 2) if $chars =~ /[^\x20-\x7e]/ && $chars =~ /$HANGS/;    # no printable ASCII character hangs
             $_ = $head . $chars;
@@ -4819,6 +4825,9 @@ sub mark_file {                           # the file a bookmark of this name get
 # itself lets through. lzrprf never asks for Full Disk Access and never opens System Settings; an
 # HTML file exported by the browser still works. An HTML file of
 # yours (in Downloads, Desktop or Documents, or a path typed) is read by lzrprf itself.
+# What any of these files says is read by LZRBRWSR alone, its bookmarks module run in the page
+# container with no network and no file (sub import_asked): lzrprf knows no browser's format, and
+# takes its answer only line by line in one neutral form, each line checked (sub import_tree).
 # Firefox's places.sqlite would need a program (sqlite3) and is not read: its own backups hold the
 # same bookmarks. Each bookmark goes through the checks a bookmark you add gets: its name through
 # sub plain_name, its address through sub address (one lzrprf does not fetch is skipped and
@@ -4832,9 +4841,11 @@ sub mark_file {                           # the file a bookmark of this name get
 # disk compares them, without case, and a folder there already keeps the name it has. Nothing imported is fetched [C4]:
 # a bookmark is fetched when you open it, as one you made.
 my $IMPORT_BYTES = 32 * 1024 * 1024;      # DECLARED(the most of one file that is read: Chrome's own file for ten thousand bookmarks is about 3 MB)
-my $IMPORT_OUT = 64 * 1024 * 1024;        # DECLARED(the most a Firefox backup may unpack to: twice the most of a file that is read)
 my $IMPORT_NODES = 100_000;               # DECLARED(the most bookmarks and folders taken from one file: a hundred times $MARKS_MOST; the rest is left out)
 my $IMPORT_DEPTH = 64;                    # DECLARED(the most folders inside folders read from one file: what is deeper is left out; four are kept)
+my $IMPORT_NAME = 1024;                   # DECLARED(the longest name of a bookmark or a profile the application's answer may hold, in bytes) SYNC: LZRBRWSR src/bookmarks/mod.rs NAME_BYTES
+my $IMPORT_ADDRESS = 32768;               # DECLARED(the longest address the application's answer may hold, in bytes: a longer one it sends empty, and it is counted as no address) SYNC: LZRBRWSR src/bookmarks/mod.rs ADDRESS_BYTES
+my $IMPORT_LISTED = 1000;                 # DECLARED(the most profiles, and files asked about, in one answer of the application) SYNC: LZRBRWSR src/bookmarks/mod.rs LISTED
 my $IMPORT_FOUND = 20;                    # DECLARED(the most bookmarks files the HTML step offers: the newest)
 my $IMPORT_SECONDS = 30;                  # DECLARED(the most one step of the reader is given: 32 MiB from a disk takes well under a second)
 my %BROWSERS = (chrome => ['Chrome', 'Library/Application Support/Google/Chrome'], edge => ['Edge', 'Library/Application Support/Microsoft Edge'],
@@ -4842,8 +4853,6 @@ my %BROWSERS = (chrome => ['Chrome', 'Library/Application Support/Google/Chrome'
     firefox => ['Firefox', 'Library/Application Support/Firefox'], safari => ['Safari', 'Library/Safari'], file => ['HTML file', '']);
 my @BROWSERS = qw(chrome edge brave firefox safari vivaldi);    # in the wizard's order; Vivaldi is the owner's pick of a sixth
 my ($IMPORT_KEY, @IMPORT_FROM);           # the browser chosen; its profiles or files: [what the window shows, the file]
-my $IMPORT_CUT = 0;                       # whether the property list being read asked for more work than its budget: what lies past it was not read
-my $IMPORT_SEEN = 0;                      # how many bookmarks and folders the file being read has given so far
 my $IMPORT_PROBE = 255;                   # DECLARED(Chrome names its profiles Default and Profile 1, 2, ... and never uses a number twice: when its Local State cannot be read, Profile 1 to this one are looked for, in one request of the reader, and the log names the bound)
 my $IMPORT_PROFILES = 99;                 # DECLARED(the most profiles of one browser that are looked at and listed: the window takes a profile's number below 100; the rest are left out and said)
 my $IMPORT_MORE = 0;                      # how many profiles of the browser chosen were left out
@@ -4851,7 +4860,7 @@ my $IMPORT_UNNAMED = '';                  # why the browser chosen had its profi
 my $IMPORT_FOLDERS = 1000;                # DECLARED(the most folders one import makes, as many as bookmarks fit: a folder past it is left out with what is in it, counted)
 my %IMPORT_LIFTED;                        # "lzrprf try" alone: each browser whose own folder an Allow chose in this import, for the test's refusals that an Allow lifts
 my ($IMPORT_ASKING, $IMPORT_AGAIN, %IMPORT_ASKED) = ('', '');    # the browser whose folder the Open panel asks for now, what is read again after Allow ("profiles" or a profile's number), and each browser asked for in this import
-my %IMPORT_WHY = (refused => 'macOS kept it out', denied => 'its permissions do not let you read it', home => 'the path of your home folder holds a character the reader does not take', start => 'the reader could not start', missing => 'it is not there', link => 'it is a link, or a folder above it is, and lzrprf follows no link', other => 'it is not a plain file of yours', large => 'it is larger than 32 MiB', unreadable => 'it could not be read');
+my %IMPORT_WHY = (refused => 'macOS kept it out', denied => 'its permissions do not let you read it', home => 'the path of your home folder holds a character the reader does not take', start => 'the reader could not start', missing => 'it is not there', link => 'it is a link, or a folder above it is, and lzrprf follows no link', other => 'it is not a plain file of yours', large => 'it is larger than 32 MiB', unread => 'LZRBRWSR did not read it', unreadable => 'it could not be read');
 
 # The reader's container, on top of $CONTAINER (sub contain): HOME is your home folder, HOME_RE the
 # same as a pattern. The patterns are the files above and no other; a name in them is any name
@@ -4970,227 +4979,41 @@ sub import_read {                         # an HTML file's bytes, read by lzrprf
     return $text;
 }
 
-sub import_node {                         # one bookmark or folder of a file, or nothing once $IMPORT_NODES were taken
-    my ($name, $url, $kids) = @_;
-    return if ++$IMPORT_SEEN > $IMPORT_NODES;
-    $name //= '';
-    utf8::encode($name) if utf8::is_utf8($name);
-    return $kids ? { name => $name, kids => $kids } : { name => $name, url => $url // '' };
+# What another browser wrote is read by the application alone, by LZRBRWSR's bookmarks module
+# (architecture/bookmarks.md in LZRBRWSR): lzrprf hands it a file's bytes in the page container, as
+# a picture is handed over, with no network, no file and no other program [C1] [C3], and checks
+# every line of its answer before anything is written or shown. Nothing here knows what a browser
+# writes: a question names the browser and holds the file, an answer is lines of one form.
+sub import_asked {                        # the application's answer to one question about a file: its lines without "end", or undef and why
+    my ($question, $bytes) = @_;
+    my ($word) = $question =~ /\A(=[a-z]+) / or return (undef, 'no question');
+    my ($wrote, $why) = contained('bookmarks', "$question\n$bytes", undef, 0, 1);    # [C1] [C3] in the page container, as the tool is run
+    return (undef, $why // 'it did not start') unless defined $wrote;
+    return (undef, 'its answer was not in the form lzrprf takes') unless $wrote =~ /\A\Q$word\E\n(?:.*\n)?end\n\z/s;
+    return [split /\n/, substr($wrote, 0, -4)];
 }
 
-sub import_json {                         # a JSON text, decoded by the JSON code that comes with the system's perl, or nothing and why in $@
-    my ($text) = @_;
-    require JSON::PP;
-    my $all = eval { JSON::PP->new->utf8->max_depth(2 * $IMPORT_DEPTH + 8)->decode($text) };
-    return $all if defined $all || $@ !~ /malformed UTF-8|surrogate/;
-    my $first = $@;
-    require Encode;                       # one bad character anywhere would lose the whole file: a byte that is no UTF-8, or half of a pair written as \uD800 to \uDFFF, becomes U+FFFD, as a browser shows it, and the file is read again
-    my $chars = Encode::decode('UTF-8', $text);
-    $chars =~ s/(?<!\\)((?:\\\\)*)\\u(d[89ab][0-9a-f]{2})(?!\\ud[c-f][0-9a-f]{2})/$1\\ufffd/gi;
-    $chars =~ s/(?<!\\)((?:\\\\)*)(\\ud[89ab][0-9a-f]{2})?\\u(d[c-f][0-9a-f]{2})/defined $2 ? "$1$2\\u$3" : "$1\\ufffd"/gie;
-    $all = eval { JSON::PP->new->max_depth(2 * $IMPORT_DEPTH + 8)->decode($chars) };
-    $@ = $first unless defined $all;
-    return $all;
-}
-
-sub import_json_member {                  # the text of one member of a JSON object's top level, found without decoding the rest, or nothing: strings, brackets and words are stepped over and counted
-    my ($text, $name) = @_;
-    my ($depth, $wanted, $from) = (0, 0);
-    pos($text) = 0;
-    while ($text =~ /\G\s*(?:(")|([{\[])|([}\]])|([:,])|(-?[0-9][0-9.eE+-]*+|true|false|null))/gc) {
-        if (defined $1) {                 # a string, stepped over here and not by one pattern, which gives up past some thousands of escapes
-            my $at = pos($text) - 1;
-            while (1) { $text =~ /\G[^"\\]*+/gc; last if $text =~ /\G"/gc; $text =~ /\G\\./gcs or return }    # no end: not JSON
-            if (defined $from) { return substr($text, $from, pos($text) - $from) if $depth == 1; next }    # the member is a string
-            $wanted = $depth == 1 && substr($text, $at, pos($text) - $at) eq qq("$name");
+sub import_tree {                         # a bookmarks answer, each line checked: (its bar, the rest, how many were left out, -1 when the work given one file ran out), or nothing
+    my @lines = @{ $_[0] }[1 .. $#{ $_[0] }];
+    return unless @lines >= 3 && $lines[0] eq 'bar';
+    my ($over) = pop(@lines) =~ /\Aover (-1|0|[1-9][0-9]{0,8})\z/ or return;
+    my (%part, $in, @open) = (bar => [], rest => []);
+    my $nodes = 0;
+    for my $line (@lines) {
+        if ($line eq 'bar' || $line eq 'rest') {    # the bar, then the rest, each once
+            return if ($in // '') eq 'rest' || ($line eq 'bar') == defined $in;
+            ($in, @open) = ($line, $part{$line});
             next;
         }
-        if (defined $2) { $depth++; next }
-        if (defined $3) { $depth--; return substr($text, $from, pos($text) - $from) if defined $from && $depth == 1; return if $depth < 1; next }
-        if (defined $from) { return substr($text, $from, pos($text) - $from) if $depth == 1 && !defined $4; next }    # a value that is no object or array
-        if (defined $4 && $4 eq ':' && $wanted && $depth == 1) { $text =~ /\G\s*/gc; $from = pos($text) }
+        my ($kind, $depth, $name, $url) = $line =~ /\A([FB]) (0|[1-9][0-9]?) ([^\t\x00-\x1f\x7f]*)(?:\t([^\t\x00-\x1f\x7f]*))?\z/ or return;    # [C15] no tab, line break or other control character in a name or an address
+        return if ($kind eq 'B') != defined $url || $depth > $#open || $depth > $IMPORT_DEPTH + 1 || length $name > $IMPORT_NAME || length($url // '') > $IMPORT_ADDRESS || ++$nodes > $IMPORT_NODES;    # inside the last folder one less deep, never deeper than the folders read and the top folder over them
+        $#open = $depth;
+        my $node = $kind eq 'F' ? { name => $name, kids => [] } : { name => $name, url => $url };
+        push @{ $open[$depth] }, $node;
+        push @open, $node->{kids} if $kind eq 'F';
     }
-    return;
-}
-
-sub lz4_block {                           # an LZ4 block (the block format of lz4) unpacked, at most $most bytes; nothing for one that is not well formed
-    my ($in, $most) = @_;
-    my ($at, $end, $out) = (0, length $in, '');
-    my $more = sub { my $n = 0; while (1) { return -1 if $at >= $end; my $byte = ord substr($in, $at++, 1); $n += $byte; return $n if $byte != 255 } };
-    while ($at < $end) {
-        my $token = ord substr($in, $at++, 1);
-        my $literals = $token >> 4;
-        if ($literals == 15) { my $n = $more->(); return if $n < 0; $literals += $n }
-        return if $at + $literals > $end || length($out) + $literals > $most;
-        $out .= substr($in, $at, $literals);
-        $at += $literals;
-        last if $at == $end;              # the last sequence holds literals alone
-        return if $at + 2 > $end;
-        my $back = unpack 'v', substr($in, $at, 2);
-        $at += 2;
-        return if !$back || $back > length $out;
-        my $length = $token & 15;
-        if ($length == 15) { my $n = $more->(); return if $n < 0; $length += $n }
-        $length += 4;
-        return if length($out) + $length > $most;
-        my $from = substr($out, length($out) - $back, $back < $length ? $back : $length);
-        $out .= $back >= $length ? $from : substr($from x (int($length / $back) + 1), 0, $length);    # a copy that overlaps itself repeats what it copies
-    }
-    return $out;
-}
-
-sub plist_binary {                        # a binary property list (bplist00) as Perl data, or nothing: strings, numbers, arrays and dictionaries; what else it holds is undef
-    my ($text) = @_;
-    return unless length $text >= 40 && substr($text, 0, 8) eq 'bplist00';
-    my ($size, $refs, $count, $top, $table) = unpack 'x6 C C Q> Q> Q>', substr($text, -32);
-    return unless $size >= 1 && $size <= 8 && $refs >= 1 && $refs <= 8 && $count <= length($text) && $top < $count && $table + $count * $size <= length($text) - 32;
-    my $int = sub { my ($at, $n) = @_; my $v = 0; $v = $v * 256 + ord substr($text, $at + $_, 1) for 0 .. $n - 1; return $v };
-    my ($steps, %path) = (0);              # %path: the objects being read, from the top to here; one that holds itself is not read again
-    my $object; $object = sub {
-        my ($ref, $deep) = @_;
-        return if ++$steps > 4 * $IMPORT_NODES || $ref >= $count || $deep > $IMPORT_DEPTH * 2 + 8 || $path{$ref};
-        local $path{$ref} = 1;
-        my $at = $int->($table + $ref * $size, $size);
-        return if $at >= length($text) - 32;
-        my $marker = ord substr($text, $at, 1);
-        my ($kind, $n) = ($marker >> 4, $marker & 15);
-        my $body = $at + 1;
-        if ($kind != 0 && $kind != 1 && $kind != 2 && $kind != 3 && $kind != 8 && $n == 15) {    # a length of 15 or more follows as a number of its own
-            my $head = ord substr($text, $body, 1);
-            return unless $head >> 4 == 1;
-            my $bytes = 1 << ($head & 15);
-            return if $bytes > 8;
-            $n = $int->($body + 1, $bytes);
-            $body += 1 + $bytes;
-        }
-        if ($kind == 1) { return $int->($body, 1 << $n) if (1 << $n) <= 8; return }
-        if ($kind == 5) { return if $body + $n > length $text; return substr($text, $body, $n) }
-        if ($kind == 6) {
-            return if $body + 2 * $n > length $text;
-            require Encode;
-            my $chars = eval { Encode::decode('UTF-16BE', substr($text, $body, 2 * $n)) } // return;
-            utf8::encode($chars);
-            return $chars;
-        }
-        if ($kind == 10) {
-            return if $body + $n * $refs > length $text;
-            my @list;
-            for my $k (0 .. $n - 1) { last if $steps > 4 * $IMPORT_NODES; push @list, $object->($int->($body + $k * $refs, $refs), $deep + 1) }    # past the budget nothing more is read
-            return \@list;
-        }
-        if ($kind == 13) {
-            return if $body + 2 * $n * $refs > length $text;
-            my %dict;
-            for my $k (0 .. $n - 1) {
-                last if $steps > 4 * $IMPORT_NODES;
-                my $key = $object->($int->($body + $k * $refs, $refs), $deep + 1);
-                $dict{$key} = $object->($int->($body + ($n + $k) * $refs, $refs), $deep + 1) if defined $key && !ref $key;
-            }
-            return \%dict;
-        }
-        return;
-    };
-    my $all = $object->($top, 0);
-    $IMPORT_CUT = 1 if $steps > 4 * $IMPORT_NODES;    # past the budget: what was read within it stands, and the rest is said not read
-    return $all;
-}
-
-sub html_text {                           # the text of HTML with its entities as characters, in UTF-8
-    my ($text) = @_;
-    my $char = sub { my $n = $_[0]; return '?' if $n > 0x10ffff || $n >= 0xd800 && $n <= 0xdfff; my $c = chr $n; utf8::encode($c); return $c };
-    $text =~ s/&(?:#(\d{1,7})|#[xX]([0-9A-Fa-f]{1,6})|(amp|lt|gt|quot|apos|nbsp));/defined $1 ? $char->($1) : defined $2 ? $char->(hex $2) : { amp => '&', lt => '<', gt => '>', quot => '"', apos => "'", nbsp => ' ' }->{$3}/ge;
-    return $text;
-}
-
-sub import_html {                         # the Netscape bookmarks file every browser exports: (its bar, the rest)
-    my ($text) = @_;
-    return unless $text =~ /NETSCAPE-Bookmark-file-1/i;
-    my (@stack, $waiting) = ([]);
-    my $root = $stack[0];
-    while ($text =~ m{<(/?)(DL|H3|A)\b([^>]*)>(?:([^<]*)</(?:H3|A)\s*>)?}gi) {
-        my ($close, $tag, $attributes, $inner) = ($1, uc $2, $3, $4 // '');
-        if ($tag eq 'DL') {
-            if ($close) { pop @stack if @stack > 1 }
-            else { push @stack, $waiting ? $waiting->{kids} : $stack[-1]; undef $waiting }
-            next;
-        }
-        next if $close;
-        my $name = html_text($inner =~ s/\s+/ /gr);
-        if ($tag eq 'H3') {
-            my $folder = @stack <= $IMPORT_DEPTH ? import_node($name, undef, []) : undef;
-            $waiting = $folder // { kids => [] };    # a folder too deep, or one too many, takes what is in it with it
-            $folder->{bar} = 1 if $folder && $attributes =~ /PERSONAL_TOOLBAR_FOLDER\s*=\s*"true"/i;
-            $folder->{unfiled} = 1 if $folder && $attributes =~ /UNFILED_BOOKMARKS_FOLDER\s*=\s*"true"/i;    # Firefox's Other Bookmarks
-            push @{ $stack[-1] }, $folder if $folder;
-        } else {
-            my ($href) = $attributes =~ /\bHREF\s*=\s*"([^"]*)"/i;
-            my $mark = import_node($name, html_text($href // '')) or next;
-            push @{ $stack[-1] }, $mark;
-        }
-    }
-    my ($bar) = grep { $_->{kids} && $_->{bar} } @$root;
-    ($bar) = grep { $_->{kids} && $_->{name} =~ /^(?:Bookmarks ?bar|Bookmarks Toolbar|Favou?rites|BookmarksBar)$/i } @$root unless $bar;    # Safari's export names its bar Favorites and marks it no other way
-    my @rest = grep { !$bar || $_ != $bar } @$root;
-    my ($unfiled) = grep { $_->{kids} && $_->{unfiled} } @rest;
-    return ($bar ? $bar->{kids} : [], import_tops('Bookmarks menu' => [grep { $_ != $unfiled } @rest], 'Other bookmarks' => $unfiled->{kids})) if $unfiled;    # Firefox's export: what is at its top is its Bookmarks Menu, as in its own backups
-    my @loose = grep { !$_->{kids} } @rest;
-    my ($other) = grep { $_->{kids} && $_->{name} =~ /^Other bookmarks$/i } @rest;
-    push @{ $other->{kids} }, @loose if $other;    # bookmarks at the top of the file go into Other bookmarks, as Chrome keeps them
-    return ($bar ? $bar->{kids} : [], [(grep { $_->{kids} } @rest), $other ? () : @{ import_tops('Other bookmarks' => \@loose) }]);
-}
-
-sub import_chromium {                     # Chrome's Bookmarks file, and that of each browser made from Chromium: (its bar, the rest)
-    my ($text) = @_;
-    my $all = import_json($text);
-    return unless ref $all eq 'HASH' && ref $all->{roots} eq 'HASH';
-    my $nodes; $nodes = sub {
-        my ($list, $deep) = @_;
-        return [] unless ref $list eq 'ARRAY' && $deep <= $IMPORT_DEPTH;
-        return [map { ref $_ ne 'HASH' ? () : ($_->{type} // '') eq 'folder' ? (import_node($_->{name}, undef, $nodes->($_->{children}, $deep + 1)) // ()) : ($_->{type} // '') eq 'url' ? (import_node($_->{name}, $_->{url}) // ()) : () } @$list];
-    };
-    my $roots = $all->{roots};
-    my $top = sub { ref $roots->{$_[0]} eq 'HASH' ? $nodes->($roots->{$_[0]}{children}, 1) : [] };
-    return ($top->('bookmark_bar'), import_tops('Other bookmarks' => $top->('other'), 'Mobile bookmarks' => $top->('synced')));
-}
-
-sub import_tops { my @tops = @_; return [map { my ($name, $kids) = @tops[2 * $_, 2 * $_ + 1]; @$kids ? import_node($name, undef, $kids) // () : () } 0 .. $#tops / 2] }    # a source's top folders but its bar, each under its own name, the empty ones left out
-
-
-sub import_firefox {                      # a Firefox backup, bookmarkbackups/*.jsonlz4: "mozLz40", a zero byte, the size unpacked in 4 bytes, then one LZ4 block
-    my ($text) = @_;
-    return unless length $text > 12 && substr($text, 0, 8) eq "mozLz40\0";
-    my $size = unpack 'V', substr($text, 8, 4);
-    return if $size > $IMPORT_OUT;
-    my $json = lz4_block(substr($text, 12), $size) // return;
-    return unless length $json == $size;
-    my $all = import_json($json);
-    return unless ref $all eq 'HASH' && ref $all->{children} eq 'ARRAY';
-    my $nodes; $nodes = sub {
-        my ($list, $deep) = @_;
-        return [] unless ref $list eq 'ARRAY' && $deep <= $IMPORT_DEPTH;
-        return [map { ref $_ ne 'HASH' ? () : ($_->{type} // '') eq 'text/x-moz-place-container' ? (import_node($_->{title}, undef, $nodes->($_->{children}, $deep + 1)) // ()) : ($_->{type} // '') eq 'text/x-moz-place' ? (import_node($_->{title}, $_->{uri}) // ()) : () } @$list];
-    };
-    my %root = map { ref $_ eq 'HASH' && defined $_->{guid} ? ($_->{guid} => $_->{children}) : () } @{ $all->{children} };
-    return ($nodes->($root{toolbar_____}, 1), import_tops('Bookmarks menu' => $nodes->($root{menu________}, 1), 'Other bookmarks' => $nodes->($root{unfiled_____}, 1), 'Mobile bookmarks' => $nodes->($root{mobile______}, 1)));
-}
-
-sub import_safari {                       # Safari's Bookmarks.plist: (its bar, the rest)
-    my ($text) = @_;
-    my $all = plist_binary($text);
-    return unless ref $all eq 'HASH' && ref $all->{Children} eq 'ARRAY';
-    my $nodes; $nodes = sub {
-        my ($list, $deep) = @_;
-        return [] unless ref $list eq 'ARRAY' && $deep <= $IMPORT_DEPTH;
-        return [map {
-            my $one = $_;
-            my $type = ref $one eq 'HASH' ? $one->{WebBookmarkType} // '' : '';
-            $type eq 'WebBookmarkTypeList' ? (import_node($one->{Title}, undef, $nodes->($one->{Children}, $deep + 1)) // ())
-                : $type eq 'WebBookmarkTypeLeaf' ? (import_node(ref $one->{URIDictionary} eq 'HASH' ? $one->{URIDictionary}{title} : '', $one->{URLString}) // ()) : ()
-        } @$list];
-    };
-    my %root = map { ref $_ eq 'HASH' ? (($_->{Title} // '') => $_) : () } @{ $all->{Children} };
-    my $top = sub { $root{$_[0]} ? $nodes->($root{$_[0]}{Children}, 1) : [] };
-    return ($top->('BookmarksBar'), import_tops('Bookmarks menu' => $top->('BookmarksMenu'), 'Reading List' => $top->('com.apple.ReadingList')));
+    return unless ($in // '') eq 'rest';
+    return ($part{bar}, $part{rest}, $over);
 }
 
 sub import_profiles_of {                  # a browser's profiles that hold bookmarks: why none was found, or undef; then each [the name shown, the file]
@@ -5204,14 +5027,13 @@ sub import_profiles_of {                  # a browser's profiles that hold bookm
     if ($key eq 'firefox') {
         my ($ini) = import_reader("r:$base/profiles.ini");
         return $ini->[1] unless defined $ini->[0];
-        my (@dirs, %one);
-        for my $line (split /\r?\n/, "$ini->[0]\n[end]") {
-            if ($line =~ /^\[/) {
-                my $path = $one{Path} // '';
-                $path = index($path, "$base/") == 0 ? substr($path, length "$base/") : '' if ($one{IsRelative} // '1') ne '1';    # an absolute path is read only in Firefox's own folder
-                push @dirs, [plain_name($one{Name} // $path), "$base/$path"] if $path =~ m{\A[^/.][^/]*(?:/[^/.][^/]*)?\z};
-                %one = ();
-            } elsif ($line =~ /^(Name|Path|IsRelative)=(.{1,500})$/) { $one{$1} = $2 }
+        my ($said, $why) = import_asked('=profiles firefox', $ini->[0]);
+        return import_unread($key, $why // 'its answer holds more profiles than it may') unless $said && @$said <= $IMPORT_LISTED + 1;
+        my @dirs;
+        for (@$said[1 .. $#$said]) {
+            my ($relative, $name, $path) = /\Aprofile ([01])\t([^\t\x00-\x1f\x7f]{0,2000})\t([^\t\x00-\x1f\x7f]{1,2000})\z/ or return import_unread($key, 'its answer was not in the form lzrprf takes');
+            $path = index($path, "$base/") == 0 ? substr($path, length "$base/") : '' unless $relative;    # an absolute path is read only in Firefox's own folder
+            push @dirs, [plain_name(length $name ? $name : $path), "$base/$path"] if $path =~ m{\A[^/.][^/]*(?:/[^/.][^/]*)?\z};
         }
         ($IMPORT_MORE, $#dirs) = (@dirs - $IMPORT_PROFILES, $IMPORT_PROFILES - 1) if @dirs > $IMPORT_PROFILES;
         my @lists = import_reader(map { "l:$_->[1]/bookmarkbackups" } @dirs);
@@ -5219,48 +5041,53 @@ sub import_profiles_of {                  # a browser's profiles that hold bookm
         return (@found ? undef : import_why(@lists), @found);
     }
     my ($state) = import_reader("r:$base/Local State");    # the names of the profiles, as the browser's own profile picker shows them
-    my $part = defined $state->[0] ? import_json_member($state->[0], 'profile') : undef;    # a Local State is often megabytes: the one member read alone takes a thousandth of the time
-    my $all = defined $part ? import_json(qq({"profile":$part})) : undef;
-    $all = import_json($state->[0]) if defined $state->[0] && ref $all ne 'HASH';    # not found so: the whole is read, and why it fails is said
-    my $cache = ref $all eq 'HASH' && ref $all->{profile} eq 'HASH' && ref $all->{profile}{info_cache} eq 'HASH' ? $all->{profile}{info_cache} : undef;
-    if (!$cache && ($state->[1] // '') eq 'refused' && !$IMPORT_ASKED{$key}) {    # macOS lets the reader see the profiles' files and not read the names: the Open panel asks first, so that after Allow the names are read with the rest
+    my ($named, $unnamed) = defined $state->[0] ? import_named($key, $state->[0]) : ();
+    if (!$named && ($state->[1] // '') eq 'refused' && !$IMPORT_ASKED{$key}) {    # macOS lets the reader see the profiles' files and not read the names: the Open panel asks first, so that after Allow the names are read with the rest
         noted("macOS kept lzrprf's reader out of $BROWSERS{$key}[0]'s Local State (EPERM), where the names of its profiles are, so the Open panel asks for $BROWSERS{$key}[0]'s folder before they are listed.");    # the line a real Mac's log shows of it
         return 'refused';
     }
-    $IMPORT_UNNAMED = $cache ? '' : defined $state->[0] ? (defined $all ? 'it holds no list of profiles' : 'it is not JSON lzrprf reads (' . ($@ =~ s/\s+at \S+ line \d+.*//sr =~ s/[^\x20-\x7e]/?/gr) . ')') : $IMPORT_WHY{ $state->[1] };    # why the folders' names are shown, for the log
-    $IMPORT_UNNAMED .= "; the profiles were looked for as Default and Profile 1 to Profile $IMPORT_PROBE" if !$cache;
-    my $probed = !$cache;
-    $cache //= { map { $_ => {} } 'Default', map { "Profile $_" } 1 .. $IMPORT_PROBE };    # no names to read: the profiles are looked for by their usual folders
-    my @dirs = grep { /^[A-Za-z0-9][A-Za-z0-9 ._-]{0,63}\z/ } sort keys %$cache;
-    ($IMPORT_MORE, $#dirs) = (@dirs - $IMPORT_PROFILES, $IMPORT_PROFILES - 1) if !$probed && @dirs > $IMPORT_PROFILES;    # folders looked for are counted once found
+    $IMPORT_UNNAMED = $named ? '' : defined $state->[0] ? $unnamed : $IMPORT_WHY{ $state->[1] };    # why the folders' names are shown, for the log
+    $IMPORT_UNNAMED .= "; the profiles were looked for as Default and Profile 1 to Profile $IMPORT_PROBE" if !$named;
+    my %shown = map { ($_->[0] => $_) } @{ $named // [] };
+    my @dirs = $named ? map { $_->[0] } @$named : sort 'Default', map { "Profile $_" } 1 .. $IMPORT_PROBE;    # no names to read: the profiles are looked for by their usual folders
+    ($IMPORT_MORE, $#dirs) = (@dirs - $IMPORT_PROFILES, $IMPORT_PROFILES - 1) if $named && @dirs > $IMPORT_PROFILES;    # folders looked for are counted once found
     my @there = import_reader(map { "s:$base/$_/Bookmarks" } @dirs);
-    my $bytes = sub { my ($text) = @_; utf8::encode($text) if utf8::is_utf8($text); return $text };
     my $chars = sub { my ($text) = @_; utf8::decode($text); return $text };
     my @found = map {    # each as shown: the name and the address made plain first, so that two alike on the screen are alike here; a Bookmarks that is a link or no plain file is shown, and why it is not read is said when it is chosen
-        my ($name, $address, $dir) = ($there[$_][0] // '') =~ /^(?:file|link|other)$/ ? @{ import_profile_name($dirs[$_], $cache->{ $dirs[$_] }) } : ();
-        defined $dir ? [plain_name($bytes->($name), $dir), "$base/$dir/Bookmarks", length $address ? plain_name($bytes->($address), '') : '', $dir] : ();
+        my ($dir) = $dirs[$_];
+        my ($name, $address) = $shown{$dir} ? @{ $shown{$dir} }[1, 2] : ($dir, '');
+        ($there[$_][0] // '') =~ /^(?:file|link|other)$/ ? [plain_name($name, $dir), "$base/$dir/Bookmarks", length $address ? plain_name($address, '') : '', $dir] : ();
     } 0 .. $#dirs;
     ($IMPORT_MORE, $#found) = (@found - $IMPORT_PROFILES, $IMPORT_PROFILES - 1) if @found > $IMPORT_PROFILES;
     require Unicode::Normalize; my $alike = sub { lc Unicode::Normalize::NFC($chars->($_[0])) };    # composed and lower case: an a with a ring as one character or as two is the same name
-    my %named; $named{ $alike->("$_->[0]\t$_->[2]") }++ for @found;
+    my %twice; $twice{ $alike->("$_->[0]\t$_->[2]") }++ for @found;
     require Unicode::Collate;
     my $order = Unicode::Collate->new(level => 2);    # by name as the browser's picker lists them, Å with A and ö with o
-    @found = map { [$_->[1][0], $_->[1][1], $named{ $alike->("$_->[1][0]\t$_->[1][2]") } > 1 ? $_->[1][3] : $_->[1][2]] }    # the account's address beside a name, and the folder only where two are alike in both
+    @found = map { [$_->[1][0], $_->[1][1], $twice{ $alike->("$_->[1][0]\t$_->[1][2]") } > 1 ? $_->[1][3] : $_->[1][2]] }    # the account's address beside a name, and the folder only where two are alike in both
         sort { $order->cmp($a->[0][0], $b->[0][0]) || $order->cmp($a->[0][1], $b->[0][1]) || $a->[1][3] cmp $b->[1][3] }
         map { [[$chars->($_->[0]), $chars->($_->[2])], $_] } @found;
     return (@found ? undef : import_why($state, @there), @found);
 }
 
-sub import_profile_name {                 # one profile of a browser made from Chromium as its picker shows it: (the name, the account's address or "", the folder), in characters
-    my ($dir, $one) = @_;
-    $one = {} unless ref $one eq 'HASH';
-    my $text = sub { my $v = $one->{ $_[0] }; return defined $v && !ref $v ? $v =~ s/\s+/ /gr =~ s/^ | $//gr : '' };
-    my ($name, $gaia) = ($text->('name'), length $text->('gaia_given_name') ? $text->('gaia_given_name') : $text->('gaia_name'));
-    $name = $gaia if length $gaia && ($one->{is_using_default_name} || !length $name);    # "Person 1" or "Your Chrome" while the name is the default: the picker shows the account's given name
-    $name = $dir unless length $name;    # the folder, as a last resort
-    my $address = $text->('user_name');
-    $address = '' unless $address =~ /\A[^\s\@]{1,200}\@[^\s\@]{1,200}\z/;
-    return [$name, $address, $dir];
+sub import_named {                        # the profiles a Local State names, as the application read them: [[folder, name, address], ...], or undef and why they are not
+    my ($key, $state) = @_;
+    my ($said, $why) = import_asked("=profiles $key", $state);
+    return (undef, "LZRBRWSR did not read it ($why)") unless $said;
+    return (undef, $1) if @$said == 2 && $said->[1] =~ /\Aunnamed ([\x20-\x7e]{1,300})\z/;    # the application's words of why: plain ASCII, one line
+    return (undef, "LZRBRWSR's answer holds more profiles than it may") if @$said > $IMPORT_LISTED + 1;
+    my (@named, %seen);
+    for (@$said[1 .. $#$said]) {
+        my ($dir, $name, $address) = /\Aprofile ([A-Za-z0-9][A-Za-z0-9 ._-]{0,63})\t([^\t\x00-\x1f\x7f]{1,$IMPORT_NAME})\t((?:[^\s\@\x00-\x1f\x7f]{1,800}\@[^\s\@\x00-\x1f\x7f]{1,800})?)\z/ or return (undef, "LZRBRWSR's answer was not in the form lzrprf takes");
+        return (undef, "LZRBRWSR's answer names a folder twice") if $seen{$dir}++;
+        push @named, [$dir, $name, $address];
+    }
+    return \@named;
+}
+
+sub import_unread {                       # the application did not read a browser's list of profiles: said in the log, and why for the wizard
+    my ($key, $why) = @_;
+    noted("LZRBRWSR did not read $BROWSERS{$key}[0]'s list of profiles: $why.");
+    return 'unread';
 }
 
 sub import_why { my %is = map { ($_->[1] // '') => 1 } @_; return (grep { $is{$_} } qw(home start refused denied link other large unreadable))[0] // 'missing' }    # why nothing was found, of the reader's answers: the weightiest
@@ -5275,10 +5102,16 @@ sub import_files {                        # the bookmarks files in Downloads, De
             next unless -f _ && $is[4] == $< && $is[7] <= $IMPORT_BYTES;
             sysopen(my $one, $file, O_RDONLY | O_NOFOLLOW | O_NONBLOCK) or next;
             defined sysread($one, my $head, 512) or next;
-            push @found, [plain_name("$where/$entry"), $file, $is[9]] if $head =~ /NETSCAPE-Bookmark-file-1/i;
+            push @found, [plain_name("$where/$entry"), $file, $is[9], $head];
         }
     }
     @found = sort { $b->[2] <=> $a->[2] || $a->[0] cmp $b->[0] } @found;
+    $#found = $IMPORT_LISTED - 1 if @found > $IMPORT_LISTED;    # the newest are asked about; an older one past them is not offered
+    return unless @found;
+    my ($said, $why) = import_asked('=heads ' . @found, join '', map { length($_->[3]) . "\n$_->[3]" } @found);    # which are bookmarks files the application says: each file's first bytes, its length first
+    my @is = $said && @$said == @found + 1 ? map { $said->[$_ + 1] =~ /\Ahead $_ ([01])\z/ ? $1 : -1 } 0 .. $#found : ();
+    if (!@is || grep { $_ < 0 } @is) { noted('LZRBRWSR did not say which HTML files are bookmarks files (' . ($why // 'its answer was not in the form lzrprf takes') . '), so none is offered.'); return }
+    @found = @found[grep { $is[$_] } 0 .. $#found];
     return @found[0 .. ($#found < $IMPORT_FOUND - 1 ? $#found : $IMPORT_FOUND - 1)];
 }
 
@@ -5414,10 +5247,12 @@ sub import_go {                           # a profile or a file chosen: read, an
     busy("Importing from $source.");
     my ($text, $why) = $key eq 'file' ? import_read($from->[1]) : @{ (import_reader("r:$from->[1]"))[0] };
     return $key ne 'file' && $why eq 'refused' ? import_kept($key, $n) : import_refused("$source could not be read: $IMPORT_WHY{$why}.") unless defined $text;
-    ($IMPORT_SEEN, $IMPORT_CUT) = (0, 0);
-    my ($bar, $rest) = { chrome => \&import_chromium, edge => \&import_chromium, brave => \&import_chromium, vivaldi => \&import_chromium, firefox => \&import_firefox, safari => \&import_safari, file => \&import_html }->{$key}->($text);
-    return import_refused("$source holds no bookmarks lzrprf can read.") unless $bar;
-    my $plan = import_plan($bar, $rest, $IMPORT_SEEN > $IMPORT_NODES ? $IMPORT_SEEN - $IMPORT_NODES : $IMPORT_CUT ? -1 : 0);
+    my ($said, $unasked) = import_asked("=bookmarks $key", $text);    # the browser's file read by the application alone
+    return import_refused("$source was not read: LZRBRWSR did not run ($unasked).") unless $said;
+    return import_refused("$source holds no bookmarks LZRBRWSR can read.") if @$said == 1;
+    my ($bar, $rest, $over) = import_tree($said);
+    return import_refused("Nothing was imported from $source: LZRBRWSR's answer was not in the form lzrprf takes.") unless $bar;
+    my $plan = import_plan($bar, $rest, $over);
     my ($root, %order, @order_of) = (marks_root());
     mkdir $root, 0700 unless -e $root || -l $root;
     return import_refused("Nothing was imported: $root is not a folder of yours.") unless owned_folder($root);
@@ -5840,7 +5675,7 @@ sub tool_file {                           # a launchd property list: its label, 
     my $key = "$is[9] $is[7]";
     return @{$TOOL_FILE{$file}[1]} if $TOOL_FILE{$file} && $TOOL_FILE{$file}[0] eq $key;
     my ($text, $ok) = said(5, '/usr/bin/plutil', '-convert', 'json', '-o', '-', '--', $file);
-    my $list = $ok ? import_json($text) : undef;
+    my $list = $ok ? eval { require JSON::PP; JSON::PP->new->utf8->max_depth(64)->decode($text) } : undef;    # plutil's own JSON of a launchd list, read by the JSON code that comes with the system's perl
     my @got;
     if (ref $list eq 'HASH') {
         my @args = ref $list->{ProgramArguments} eq 'ARRAY' ? grep { defined && !ref } @{$list->{ProgramArguments}} : ();
@@ -8274,6 +8109,7 @@ sub fetch {
     my $up = $sends ? $ask->{body} : $ask && defined $ask->{key} ? "Authorization: Bearer $ask->{key}\n" : undef;    # [C19] the body a page's POST carries, all that is carried besides the request; or the key that reads the answer to a support request, as a line curl adds to its request, so that no list of processes shows it (sub support_read)
     my @asked = !$ask ? () : ($ask->{method} eq 'HEAD' ? ('--head') : (), defined $ask->{key} ? ('-H', '@-') : (), $sends ? ('--data-binary', '@-', '-H', 'Content-Type:' . ($ask->{type} eq '-' ? '' : " $ask->{type}"), '-H', 'Expect:') : (), defined $ask->{origin} ? ('-H', "Origin: $ask->{origin}") : ());    # [C19]
     push @asked, '--request', $ask->{method} if $sends && $ask->{method} ne 'POST';
+    push @asked, '--request', 'OPTIONS', '-H', 'Access-Control-Request-Method: ' . ($ask->{type} =~ /\A([A-Z]+)/)[0], $ask->{type} =~ /:(.+)\z/ ? ('-H', "Access-Control-Request-Headers: $1") : () if $ask && $ask->{method} eq 'OPTIONS';    # ticket 1603: the CORS preflight the engine asks for, with no credentials (Fetch 4.8)
     my $cookie = $page && !($ask && $ask->{kept_app}) ? sso_cookie($url) : $ask ? $ask->{cookie} : undef;    # [C7] the cookies of a provider you connected in this profile, to that provider's own hosts only (sub sso_cookie), carried on curl's input and never on its command line
     my $jarred = ($page || $ask && defined $ask->{top}) && !defined $cookie && !jar_skips($url);    # [C7] or else the jar's, for a page you visit or a page kept running outside the sandbox (sub jar_cookie)
     my $ahead = $ask && exists $ask->{jar};    # a request made ahead: the window asked the jar before this run began, and tells it of the answer when the page takes it (sub prefetch_pump)
@@ -10598,7 +10434,7 @@ my $LINK_COMMAND_SECONDS = 900;           # DECLARED([C31] the latest a command'
 my $LINK_SPOOL_BYTES = 4 * 1024 * 1024;   # DECLARED([C31] the most the spool holds while nothing is sent; lines past it are counted and dropped)
 my $LINK_BATCH_BYTES = 768 * 1024;        # DECLARED([C31] the most one send carries: the ingest takes 1 MiB)
 my $LINK_SHOT_SECONDS = 5;                # DECLARED([C31] the least time between two pictures of the window)
-my $LINK_LOCAL_BYTES = 16 * 1024 * 1024;  # DECLARED([C31] the most link/local.log holds; lines past it are left out of it)
+my $LINK_LOCAL_BYTES = 16 * 1024 * 1024;  # DECLARED([C31] the most link/local.log holds; a line past it first drops the oldest half, so the newest lines are always there)
 my $LINK_LOCAL_WAIT = 0.2;               # DECLARED([C31] seconds between two looks for a command laid on this Mac while the local lane is on)
 my %LINK = (verbosity => 1);              # [C31] this process's view of the link: on, id, key, until, the child sending, when next
 my %LINK_ORIG;                            # [C31] the subs the link wraps while it is on, as they were
@@ -10648,7 +10484,7 @@ sub link_off {                            # [C31] off: its file and its spool re
     my ($why) = @_;
     my $dir = link_folder();
     my $id = $LINK{id} // '';
-    unlink "$dir/on", "$dir/spool", glob("$dir/spool.*"), glob("$dir/shot.*"), "$dir/local.log", glob("$dir/command.*");    # not the file local: it is yours, and while it stays an idle window looks every 5 s (sub link_due), so a link switched on again is heard without a click
+    unlink "$dir/on", "$dir/spool", glob("$dir/spool.*"), glob("$dir/shot.*"), "$dir/local.log", "$dir/local.log.half", glob("$dir/command.*");    # not the file local: it is yours, and while it stays an idle window looks every 5 s (sub link_due), so a link switched on again is heard without a click
     undef $LINK{local};
     @LINK{qw(id key until)} = ();
     undef $LINK{read};
@@ -10683,6 +10519,27 @@ sub link_words {                          # [C31] lzrprf's own words: each addre
 }
 sub link_value { my ($v) = @_; $v = '-' unless defined $v && length $v; $v =~ s/[^A-Za-z0-9_.:\/{}%~+,=\-]/_/g; return length $v > 300 ? substr($v, 0, 300) : $v }
 sub link_stamp { my $t = Time::HiRes::time(); return strftime('%Y-%m-%dT%H:%M:%S', gmtime int $t) . sprintf('.%03dZ', ($t - int $t) * 1000) }
+sub link_local_log {                      # [C31] a line to link/local.log; one that would pass $LINK_LOCAL_BYTES first drops the oldest half of the log at a line's end, so it goes on writing rather than going silent
+    my ($dir, $text) = @_;
+    my $path = "$dir/local.log";
+    sysopen(my $near, $path, O_RDONLY | O_CREAT | O_NOFOLLOW, 0600) or return;
+    my $size = -f $near ? -s _ : return;
+    if ($size + length($text) + 1 > $LINK_LOCAL_BYTES) {
+        my $keep = '';
+        sysseek($near, int($size / 2), 0) or return;
+        1 while (sysread($near, $keep, 1 << 20, length $keep) // 0) > 0;
+        $keep =~ s/\A[^\n]*\n//;           # from the first whole line of the newer half
+        unlink "$path.half";
+        sysopen(my $half, "$path.half", O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW, 0600) or return;
+        syswrite($half, $keep . link_stamp() . " INFO [load-timeline] event=log_halved session=link-$LINK{id} pid=$$ bytes_before=$size bytes_kept=" . length($keep) . " | local.log was full: its oldest half was dropped so the newest lines go on\n");
+        close $half;
+        rename "$path.half", $path or return;
+    }
+    close $near;
+    sysopen(my $out, $path, O_WRONLY | O_APPEND | O_NOFOLLOW) or return;
+    syswrite($out, "$text\n");
+    close $out;
+}
 sub link_line {                           # [C31] one line to the spool: LEVEL, event, words, fields; errors at every verbosity, the timeline at 1 and 2, steps at 2
     my ($level, $event, $words, @fields) = @_;
     return unless $LINK{id} && !$LINK{child};
@@ -10693,7 +10550,7 @@ sub link_line {                           # [C31] one line to the spool: LEVEL, 
     $text .= ' | ' . link_words($words, 400);
     $text = substr($text, 0, 1990) if length $text > 1990;
     my $dir = link_folder();
-    if ($LINK{local} && sysopen(my $near, "$dir/local.log", O_WRONLY | O_APPEND | O_CREAT | O_NOFOLLOW, 0600)) { syswrite($near, "$text\n") if (-s $near // 0) < $LINK_LOCAL_BYTES; close $near }    # the local lane reads the same line here, at once
+    link_local_log($dir, $text) if $LINK{local};    # the local lane reads the same line here, at once
     return 1 if ($LINK{local} // 0) == 2;    # this Mac only: no line leaves it
     sysopen(my $out, "$dir/spool", O_WRONLY | O_APPEND | O_CREAT | O_NOFOLLOW, 0600) or return;
     if ((-s $out // 0) > $LINK_SPOOL_BYTES) { $LINK{dropped}++; close $out; return }
@@ -10729,7 +10586,14 @@ sub link_wrap {
     link_around('fault', sub { link_line('ERROR', 'error', 'the program\'s run ended without a page: ' . link_words($_[0][0] // '', 60), kind => 'fault') }, undef);
     link_around('unheard', sub { link_line('ERROR', 'error', 'an error of lzrprf\'s own, after which the window went on: ' . link_words($_[0][1] // '', 300), kind => 'lzrprf') }, undef);
     link_around('timed', sub { link_line('DEBUG', 'step', 'lzrprf reached a step', step => link_value(($_[0][0] // '') =~ s/ .*//r), t_ms => $t->()) if $LINK{verbosity} >= 2 }, undef);
-    link_around('window', sub { $LINK{drawn} //= $t->() if defined $LINK{go_at} && ($_[0][0] // '') =~ /\A(?:page|layers|laid|relaid)\b/ }, sub { my ($a, $r, $began) = @_; return unless defined $LINK{go_at} && ($a->[0] // '') =~ /\A(page|layers|laid|relaid)\b/; my ($kind, $bytes) = ($1, 0); $bytes += 1 + length for @$a; link_line('INFO', 'list', 'a list was handed to the window', kind => $kind, run => 0, t_ms => $t->(), end_ms => $ms->($began), lines => scalar @$a, bytes => $bytes) });    # how much each list is and how long the window took to take it: a write waits while the window is busy
+    link_around('window', sub { $LINK{drawn} //= $t->() if defined $LINK{go_at} && ($_[0][0] // '') =~ /\A(?:page|layers|laid|relaid)\b/ }, sub { my ($a, $r, $began) = @_; return unless defined $LINK{go_at} && ($a->[0] // '') =~ /\A(page|layers|laid|relaid)\b/; my ($kind, $bytes) = ($1, 0); $bytes += 1 + length for @$a; return if $kind eq 'layers' && link_layers_held(scalar @$a); link_line('INFO', 'list', 'a list was handed to the window', kind => $kind, run => 0, t_ms => $t->(), end_ms => $ms->($began), lines => scalar @$a, bytes => $bytes, held => $kind eq 'layers' ? delete $LINK{layers_held} // 0 : 0) });    # how much each list is and how long the window took to take it: a write waits while the window is busy
+}
+sub link_layers_held {                    # [C31] whether this list of layers goes unlogged: a window draws one a frame, so a line is written at most once a second, or at once when the number of its lines changes; the lines held are counted into the next one (held=N)
+    my ($lines) = @_;
+    my $now = Time::HiRes::time();
+    if (($LINK{layers_lines} // -1) == $lines && $now - ($LINK{layers_at} // 0) < 1) { $LINK{layers_held}++; return 1 }
+    @LINK{qw(layers_lines layers_at)} = ($lines, $now);
+    return 0;
 }
 sub link_around {                         # [C31] the sub $name, wrapped: each call is the same call with the same arguments and context, and the link's own lines never change what it does
     my ($name, $before, $after) = @_;
@@ -10908,6 +10772,7 @@ sub link_command {                        # [C31] one command: checked, written 
     }
     if ($verb eq 'press') {                 # a press and release at X,Y of the page shown (its view's points, as the window sends them), handed straight to the page kept running: it tells a press the page drops from one the window never sent
         my ($x, $y) = split /,/, $arg;
+        if ($WELCOMING) { window('link welcome close'); return link_line('INFO', 'press', "the welcome card of release $WELCOMING was showing: the press was its Got it, as its veil takes a person's press (ticket 1596)", nonce => $nonce, x => $x, y => $y) }
         if ($TABS[$TAB]{cht}) { live_input("click $x $y") }    # LZRCHT's tab takes the click the window sends, never a down or an up (sub cht_input)
         else { live_input("down $x $y"); live_input("up $x $y") }
         noted("the live debug link pressed the page shown at $x,$y");
@@ -10925,7 +10790,7 @@ sub link_command {                        # [C31] one command: checked, written 
         my ($sx, $sy) = split / /, ($live && $live->{scrolled} // '0 0');
         my ($nx, $ny) = (($sx // 0) + $dx, ($sy // 0) + $dy);
         $nx = 0 if $nx < 0; $ny = 0 if $ny < 0;
-        live_input("move $x $y"); live_input("scroll $TAB $nx $ny");
+        live_input("move $x $y"); live_input("scroll $TAB $nx $ny"); window("scroll $TAB $nx $ny");    # the window moved too, as a wheel moves it: told only the page, it stayed at the top, said 0 0 back and the shots showed the top (ticket 1600)
         noted("the live debug link scrolled the page shown by $dx,$dy to $nx,$ny");
         return link_line('INFO', 'scroll', "the page was shown from $nx,$ny (moved by $dx,$dy at $x,$y)", nonce => $nonce, x => $x, y => $y, to => "$nx,$ny", live => ($live ? 1 : 0));
     }
@@ -11076,10 +10941,14 @@ sub live_turn {
 # anything else (src/page/scripted.rs):
 #
 #   =fetch METHOD BODYLEN TYPE [DEST] URL   then exactly BODYLEN bytes of its body
-#       METHOD   GET, HEAD or POST
+#       METHOD   GET, HEAD or POST, or OPTIONS for the engine's CORS preflight
+#                (ticket 1603: yle.fi's news below its first views comes by a
+#                JSON POST to another host, preflighted first)
 #       BODYLEN  0 to $LIVE_FETCH_UP, and 0 for GET and HEAD
 #       TYPE     "-", or for a POST one of text/plain,
-#                application/x-www-form-urlencoded and application/json
+#                application/x-www-form-urlencoded and application/json; for
+#                OPTIONS the method asked for, then ":" and the header names
+#                asked for when there are any (no cookie goes with it)
 #       DEST     what the answer is for: data, script, module, worker,
 #                frame or image; a line without it is data, as before [C26]
 #       URL      printable, at most 8192 bytes
@@ -11230,8 +11099,8 @@ sub live_fetched {                        # [C19]
     if (substr($line, 0, 6) eq '=soon ') { return if $live->{kept_app}; $line =~ m{^=soon (script|image|data) ([\x21-\x7e]{1,8192})$} or return live_end($live, 'it wrote a line of no form'); return prefetch_soon($live, $1, $2) }
     return kept_app_fetched($live, $line, $body, $auth) if $live->{kept_app};
     return live_replied($live, 0, '', '') if $live->{home};    # the local home has no network door, including absolute script requests    # [C26]
-    my ($method, $size, $type, $dest, $as, $to) = $line =~ m{^=fetch (GET|HEAD|POST) (0|[1-9][0-9]{0,5}) (-|text/plain|application/x-www-form-urlencoded|application/json) (?:(data|script|module|worker|frame|image) )?(?:as ([a-z]{1,16}) )?([\x21-\x7e]{1,8192})$} or return live_end($live, 'it wrote a line of no form');
-    return live_end($live, 'it wrote a line of no form') if $method ne 'POST' && ($size || $type ne '-');
+    my ($method, $size, $type, $dest, $as, $to) = $line =~ m{^=fetch (GET|HEAD|POST|OPTIONS) (0|[1-9][0-9]{0,5}) (-|text/plain|application/x-www-form-urlencoded|application/json|[A-Z]{1,16}(?::[a-z0-9!#\$%&'*+.^_\x60|~,-]{1,1024})?) (?:(data|script|module|worker|frame|image) )?(?:as ([a-z]{1,16}) )?([\x21-\x7e]{1,8192})$} or return live_end($live, 'it wrote a line of no form');
+    return live_end($live, 'it wrote a line of no form') if $method eq 'OPTIONS' ? $size || $type !~ /\A[A-Z]/ : $type =~ /\A[A-Z]/ || $method ne 'POST' && ($size || $type ne '-');    # ticket 1603: a CORS preflight names the method and header names it asks for, and nothing else carries that
     $dest //= 'data';                     # [C26] a line of an application from before the destination word
     return live_end($live, 'it wrote a line of no form') if defined $as && !identity_word($as);    # [C7] D19: an identity lzrprf holds no header set for is no request at all
     my ($url, $host) = address($to);
@@ -11289,7 +11158,7 @@ sub live_fetched {                        # [C19]
     }
     if (!$why) { my $shield = shield_said($url); $why = shield_why($shield) if $shield ne 'allow' }    # [C28] before any DNS lookup, including requests while a page is still being read
     my $where;
-    my $sent_ask = { method => $method, type => $type, body => $body, origin => $host eq $live->{host} ? undef : "https://$live->{host}", cookie => scalar(sso_cookie($url, $live->{host})), top => $allowed eq 'sandbox' ? undef : $live->{url}, as => $as, dest => $dest, from => $live->{host} };
+    my $sent_ask = { method => $method, type => $type, body => $body, origin => $host eq $live->{host} ? undef : "https://$live->{host}", cookie => $method eq 'OPTIONS' ? undef : scalar(sso_cookie($url, $live->{host})), top => $allowed eq 'sandbox' || $method eq 'OPTIONS' ? undef : $live->{url}, as => $as, dest => $dest, from => $live->{host} };
     prefetch_go($url, $live->{url}) if !$why && $dest =~ /^(?:script|module)$/;    # [C19] its first external script shows the page runs them: the others it names are fetched ahead now
     my @ahead = $why ? () : prefetch_take($url, $sent_ask, $live->{until});    # [C19] this very request, fetched ahead while the page was read (sub prefetch_begin): judged, looked up and written down before it was made
     timed(join q{ }, "asked $$", @ahead ? "ahead" : "now", $dest // "plain", $host eq $live->{host} ? "own" : "other", $url =~ m{([A-Za-z0-9.-]{1,24})\z}) if $TIMED;    # "lzrprf try" with "times": which of the page's requests were here already (scripts/load-timeline.pl)
@@ -11301,7 +11170,7 @@ sub live_fetched {                        # [C19]
     ($got, $from) = @ahead[0, 2] if @ahead && !$why;
     if (!$why && !@ahead) {
         record("$url -> lzrprf connects " . ($TOR_WANTED ? "through Tor, one circuit for $host" : 'to the first that answers of: ' . join(', ', map { $_->{text} } @$where)), $kept) or return live_replied($live, 0, '', '');    # [C5] written down first, connected second
-        ($got, $why, $from) = fetch($url, $where, { method => $method, type => $type, body => $body, origin => $host eq $live->{host} ? undef : "https://$live->{host}", cookie => scalar(sso_cookie($url, $live->{host})), top => $allowed eq 'sandbox' ? undef : $live->{url}, as => $as, dest => $dest, from => $live->{host} });    # [C6] [C7] cookies only of a provider you connected, and only from a page of that provider's own family (sub sso_cookie)
+        ($got, $why, $from) = fetch($url, $where, { method => $method, type => $type, body => $body, origin => $host eq $live->{host} ? undef : "https://$live->{host}", cookie => $method eq 'OPTIONS' ? undef : scalar(sso_cookie($url, $live->{host})), top => $allowed eq 'sandbox' || $method eq 'OPTIONS' ? undef : $live->{url}, as => $as, dest => $dest, from => $live->{host} });    # [C6] [C7] cookies only of a provider you connected, and only from a page of that provider's own family (sub sso_cookie)
         prefetch_keep($url, $sent_ask, $got, $from) if !$why && $allowed eq 'sandbox' && !$live->{until};    # [C19] kept for the page's next layout in this visit, only while it is read
     }
     sso_heard($url, $got, $live->{host}) unless $why;    # [C7] as in visit, for a page of the provider's own family alone
@@ -13516,6 +13385,8 @@ sub live_scroll_left {                    # [C18] the seconds until a place of t
 #                       page's life. A =play goes to the sound process (sub sound_told) only within
 #                       $SOUND_PRESS_SECONDS of a click or a key lzrprf handed the page, and only for the tab shown
 #                       (sub live_sounded)
+#   =error TEXT         an error the page's script threw and nothing caught, 1 to 300 printable characters, in any
+#                       place before =again: logged at once as event=page_error, its addresses without their queries
 #   =cursor NAME        the shape of the pointer over the page (CSS cursor), one of %CURSORS, in any place before
 #                       =again: the window is told "cursor T NAME" for the tab shown; a name not among them is
 #                       passed over as a line lzrprf does not know
@@ -13585,6 +13456,7 @@ sub live_answered {                       # [C18]
             }
             elsif ($line =~ /^=pressed (a|a-nohref|button|input|none) (click|noclick) (acts|canceled|stopped|throw|nopress|-)$/) { link_line('INFO', 'pressed', "the page met the press: $1, $2, $3", met => $1, click => $2, outcome => $3) }    # [1238] what a released press met, for the live debug link's log alone, before =again in any place
             elsif ($line =~ /^=inspect ([1-9][0-9]{0,8}) (-|(?:[0-9a-f]{2}){1,1000}) (-|(?:[0-9a-f]{2}){1,2400})$/) { inspect_answer($live, $1, $2, $3) }    # [C18] bounded, numbered reply to the current native pane
+            elsif ($line =~ /^=error ([\x20-\x7e]{1,300})$/) { (my $said = $1) =~ s/\?[^\s|)]*/?.../g; link_line('WARN', 'page_error', "the page's script threw and nothing caught it: $said (ticket 1594)", url => link_url($live->{url} // '')) }    # the page's uncaught errors as they happen, address queries left out (the browser's scripted_errors.rs)
             elsif ($line =~ /^=cursor ([a-z-]{1,16})$/ && $CURSORS{$1}) { $cursor = $1 }    # the cursor over the page, before =again, in any place among the lines above
             elsif ($line =~ /^=keep ([^\x00-\x20\x7f]{1,16000})$/) { jar_kept_write($live, $1) }    # [C7] a cookie the page's script set, before =again in any place: judged by the jar against the page's own address (sub jar_kept_write)
             elsif ($line =~ /^=([a-z0-9-]{1,32})(?: [\x20-\x7e]{0,8192})?$/ && !$LIVE_KNOWN{$1}) { live_unknown($live, $1) }    # a line of a later application: passed over
@@ -13863,7 +13735,7 @@ sub live_patched {
         next unless substr($line, 0, 1) eq 'X';
         my $chars = $line;
         utf8::decode($chars) or return;
-        $text += length($chars) - length(($chars =~ /^(X[0-9]+,[0-9]+,[0-9]+,[\@-O],[0-9a-f]{6},)/)[0] // return);
+        $text += length($chars) - length(($chars =~ /^(X[0-9]+,[0-9]+,[0-9]+,[\@-O],[0-9a-f]{6}(?:~[0-9]+)?,)/)[0] // return);
     }
     my @lines = @$new;
     utf8::decode($_) or return for @lines;
@@ -14254,193 +14126,308 @@ sub sound_ended {                         # [C12] the sound process is ended: it
     delete $_->{sound_held} for @LIVE;
     record("the sound process ended: $why; a sound it was playing stopped") if defined $why;
 }
-
-# LZRTRMNL's panes, its tabs and its bar [C29]: the window chrome of a
-# terminal, drawn by lzrprf as lines of a laid page around what each pane's
-# container draws (24-trmnl.pl).
+# LZRTRMNL's panes, its tabs and its bar [C29]: lzrprf's side of them. The
+# design of the window chrome (the tree of splits and how it is laid out, the
+# bar, the strip, the menus, the keys, the dividers, focus, Equalise and the
+# saved file's form) is LZRBRWSR's, in a process of its own: the workspace,
+# a role of core-lzrbrwsr-trmnl (src/trmnl/workspace.rs), started like a
+# pane's drawer, in $TRMNL_CONTAINER under its seal, one for each terminal
+# browser tab. lzrprf keeps what needs your rights and nothing else: the
+# shells and their terminals, each pane's container (24-trmnl.pl), the saved
+# file, and the check of every line the workspace says.
 #
-# A browser tab that is a terminal holds a workspace ($tab->{trmnl}): one or
-# more terminal tabs, shown in a strip under a bar of two menus, File and
-# View. Each terminal tab is a tree of panes. A leaf is one pane, a shell and
-# its drawing container (sub trmnl_started); a split holds two parts, side by
-# side ("right") or one above the other ("down"), and the share of the first
-# in ten-thousandths. Splits nest, and every pane stays in the browser tab it
-# was made in: a terminal's tab does not move to another window.
-#
-# What you do, and how lzrprf hears it:
-#   a press on File or View: lzrprf hands the window that menu ("trmnlmenu X
-#     Y" and its items), which shows it and says the item you chose ("page
-#     menu ID"). An item is taken only when it was offered, and offered as one
-#     that can be done, in the menu shown last, and once (sub trmnl_pressed);
-#   a right press in the terminal ("page context X Y"): the pane under it gets
-#     the focus, and its menu is offered there: the splits, Close pane, Copy
-#     and Paste;
-#   a key of the window's TRMNL_SHORTCUTS ("page tkey ID"), one of %TRMNL_KEYED;
-#   a press on a terminal tab chooses it, on its x closes it, on + adds one;
-#   a press on a divider, then a drag, moves it; a press in a pane gives it the
-#     focus and starts a selection there, which a drag carries on.
-#
-# The keys, the common terminals' wherever the browser does not use the key
-# for itself already (its menus: Cmd-D, Cmd-T, Cmd-W, Shift-Cmd-T, Cmd-[ and
-# Cmd-], Cmd-Option-Left and Right, Ctrl-Tab):
-#   Split right             Cmd-\              VS Code's split terminal
-#   Split down              Shift-Cmd-D        iTerm2's split horizontally
-#   Close pane              Shift-Cmd-W        Windows Terminal's Ctrl-Shift-W, with Cmd as on a Mac
-#   Focus a pane            Shift-Cmd-arrow    iTerm2 and VS Code use Cmd-Option-arrow, which the browser's tabs hold
-#   Move a divider          Ctrl-Cmd-arrow     iTerm2 and VS Code
-#   Equalise sizes          Ctrl-Cmd-=
-#   Add terminal tab        Ctrl-Shift-T       Windows Terminal
-#   Close terminal tab      Ctrl-Shift-W
-#   Next, previous tab      Ctrl-Page Down, Ctrl-Page Up (VS Code, Chrome); with Shift the tab moves
-#   Save tabs and views     Cmd-S
-#
-# Save writes the workspace into the plain file trmnl of this profile's own
-# folder (sub trmnl_saved): the terminal tabs in their order, the one shown,
-# each tab's number, its tree with every split's direction and share, the pane
-# with the focus, and each pane's working folder, which the system says of
-# its shell (sub trmnl_cwd). No title a program set, nothing typed and nothing
-# shown is written. Opening LZRTRMNL again lays out exactly that (sub
-# trmnl_workspace): each pane a new login shell, started in its folder, or in
-# the home folder when that folder is gone. A shell that ended cannot be
-# brought back, and a new one in the same place is what the common terminals
-# restore too.
-my $TRMNL_TABS = 9;                       # the most terminal tabs in one LZRTRMNL
-my $TRMNL_PANES = 16;                     # the most panes in all its tabs together: each is a shell and a container of about 2 MB
-my $TRMNL_BAR = 24;                       # the height of the bar of File and View, in points
-my $TRMNL_STRIP = 26;                     # the height of the strip of terminal tabs under it
-my $TRMNL_EDGE = 2;                       # the frame round each pane: two panes side by side have 4 points between them, and the focused one's frame is in the beam colour
-my @TRMNL_LEAST = (96, 48);               # the smallest pane, in points: 12 columns and 3 rows. A split that would make a pane smaller is not made, and a divider stops there
-my @TRMNL_STEP = (8, 16);                 # how far a key moves a divider: a column, a row
-my $TRMNL_SAVED = 65_536;                 # the most bytes of the saved file
-my $TRMNL_TAB_WIDE = 180;                 # the widest a terminal tab is drawn in the strip
-my %TRMNL_INK = (page => '0c0f12ff', bar => '161b20ff', strip => '101418ff', line => '2a323aff', frame => '1d2329ff', focus => '48ddffff', shade => '0c0f1273', text => 'd6dde3', dim => '7f8b96');
-my @TRMNL_MENUS = (['file', 'File', 4, 44], ['view', 'View', 48, 48]);    # each menu of the bar: its name, its word, where it starts and how wide its press is
+# What lzrprf tells the workspace:
+#   w            its role, the first frame after the seal
+#   s W H        the page's size;  k N and N bytes: the saved file, read and
+#                checked here, each pane's folder as @I (the I-th folder,
+#                kept here), so no path reaches the workspace
+#   c|g|x X Y    your press, drag, right press;  m ID: the item you chose of
+#                the menu shown last, when it was offered as one to do;
+#                t ID: a key of the window's terminal list (%TRMNL_KEYED)
+#   + P / - P    pane P started / is gone;  e P: its shell ended;
+#   n P [TITLE]  the title its program set, checked as text
+# What it says, each line checked here, and a line of any other form ends the
+# terminal as a pane container's does:
+#   start P home | like Q | saved I   P one more than any before, at most
+#                $TRMNL_ID, at most $TRMNL_PANES alive; Q's folder is the one
+#                the system says of Q's shell, and saved folder I is resolved
+#                (abs_path) and must be a folder you can open, else the home
+#                folder (sub trmnl_folder)
+#   close P, size P W H, focus P      P a pane started before
+#   press P X Y, drag P X Y           an answer, once, to the press or drag
+#                you made and lzrprf handed on just now, at that point in
+#                P's placed rectangle: the workspace cannot make one up
+#   menu X Y, item ID 0|1 or -, .     its words are lzrprf's (%TRMNL_SAID)
+#   frame, laid lines and place P X Y W H, .   every line checked as a laid
+#                line is (sub laid_run), each place inside the page; lzrprf
+#                puts pane P's own rows there (sub trmnl_composed)
+#   say CODE     a line for the window, by its name (%TRMNL_SAYS)
+#   save N and N bytes   the file with @P where lzrprf writes pane P's folder,
+#                read again by lzrprf's own reader and refused past
+#                $TRMNL_SAVED bytes (sub trmnl_saved)
+#   end          no pane is left
+# Your keys, pastes, the wheel and copies never pass through the workspace:
+# they go from lzrprf to the shell or the container of the pane it named
+# last with focus (24-trmnl.pl).
+my $TRMNL_PANES = 16;                     # the most panes in all its tabs together: each is a shell and a container of about 2 MB (DECLARED: src/trmnl/workspace.rs PANES)
+my $TRMNL_ID = 65_535;                    # the last pane number (DECLARED: src/trmnl/workspace.rs MOST_ID)
+my $TRMNL_SAVED = 65_536;                 # the most bytes of the saved file (DECLARED: src/trmnl/workspace.rs SAVED)
+my $TRMNL_WS_LINE = 9000;                # the longest line the workspace may write: a laid line of the strip, with titles, is far shorter
+my $TRMNL_FRAME = 600;                    # the most lines of one frame of the workspace's: its bar, strip, frames and places
+my $TRMNL_MENU = 32;                      # the most lines of one menu
 my %TRMNL_SAID = ('tab-new' => 'Add terminal tab', 'tab-close' => 'Close current terminal tab', save => 'Save tabs and views', forget => 'Forget saved tabs and views',
     'tab-next' => 'Next terminal tab', 'tab-prev' => 'Previous terminal tab', 'tab-left' => 'Move terminal tab left', 'tab-right' => 'Move terminal tab right',
     'split-right' => 'Split right', 'split-down' => 'Split down', 'close-pane' => 'Close pane', equalise => 'Equalise sizes', copy => 'Copy', paste => 'Paste',
     'focus-left' => 'Focus pane to the left', 'focus-right' => 'Focus pane to the right', 'focus-up' => 'Focus pane above', 'focus-down' => 'Focus pane below',
     'size-left' => 'Move divider left', 'size-right' => 'Move divider right', 'size-up' => 'Move divider up', 'size-down' => 'Move divider down');
 my %TRMNL_KEYED = map { $_ => 1 } qw(split-right split-down close-pane focus-left focus-right focus-up focus-down size-left size-right size-up size-down equalise tab-new tab-close tab-next tab-prev tab-left tab-right save);    # DECLARED(the window's TRMNL_SHORTCUTS)
+my %TRMNL_SAYS = ('no-split' => "No pane was added: LZRTRMNL holds $TRMNL_PANES panes at most, or this pane has no room for two.", 'no-tab' => "No terminal tab was added: LZRTRMNL holds $TRMNL_PANES panes at most.",
+    'most-tabs' => 'LZRTRMNL holds 9 terminal tabs at most: close one to add another.', 'last-tab' => 'This is the last terminal tab of LZRTRMNL: close the browser tab to end it.');
 
-sub trmnl_leaves { my ($node) = @_; return $node->{split} ? (trmnl_leaves($node->{a}), trmnl_leaves($node->{b})) : ($node) }    # the panes of a tree, left to right and top to bottom
-sub trmnl_panes { my ($w) = @_; return map { trmnl_leaves($_->{tree}) } @{ $w->{tabs} } }    # every pane of a workspace, in all its terminal tabs
-sub trmnl_shown_tab { my ($w) = @_; return $w->{tabs}[$w->{at}] }    # the terminal tab shown
+sub trmnl_panes { my ($w) = @_; return map { $w->{panes}{$_} } sort { $a <=> $b } keys %{ $w->{panes} } }    # every pane of a workspace that is alive, in all its terminal tabs
+sub trmnl_focus { my ($w) = @_; return $w->{panes}{ $w->{focus} // 0 } }    # the pane your keys go to
 
-sub trmnl_path {                          # the splits from the top of a tree down to one of its panes, each with the side the pane is on; nothing when it is not in the tree
-    my ($node, $leaf) = @_;
-    return [] if $node == $leaf;
-    return unless $node->{split};
-    for my $side (qw(a b)) { my $below = trmnl_path($node->{$side}, $leaf) or next; return [[$node, $side], @$below] }
-    return;
-}
-
-sub trmnl_replaced {                      # one part of a terminal tab's tree put in another's place
-    my ($tt, $old, $new) = @_;
-    return $tt->{tree} = $new if $tt->{tree} == $old;
-    my $path = trmnl_path($tt->{tree}, $old) or return;
-    my ($parent, $side) = @{ $path->[-1] };
-    $parent->{$side} = $new;
-}
-
-# Where everything stands. The page is the window's page as it is, as a
-# terminal's always was (@TRMNL_VIEW); the bar and the strip take its top, and
-# each terminal tab's tree is laid in the rest: a split gives its first part
-# its share of the length across, held so both parts keep their least size
-# where there is room for both. A pane's cell is its place with its frame; its
-# rectangle, the cell less the frame, is what its container draws in.
-sub trmnl_page {
+sub trmnl_page {                          # the page of a terminal: the window's page as it is, held to what a terminal is laid in
     my ($wide, $high) = @TRMNL_VIEW ? @TRMNL_VIEW : @VIEW;
     $wide = $wide < 240 ? 240 : $wide > 8192 ? 8192 : $wide;
     $high = $high < 160 ? 160 : $high > 8192 ? 8192 : $high;
     return ($wide, $high);
 }
 
-sub trmnl_least {                         # the least width and height a tree is laid in
-    my ($node) = @_;
-    return ($TRMNL_LEAST[0] + 2 * $TRMNL_EDGE, $TRMNL_LEAST[1] + 2 * $TRMNL_EDGE) unless $node->{split};
-    my ($aw, $ah) = trmnl_least($node->{a});
-    my ($bw, $bh) = trmnl_least($node->{b});
-    return $node->{split} eq 'right' ? ($aw + $bw, $ah > $bh ? $ah : $bh) : ($aw > $bw ? $aw : $bw, $ah + $bh);
-}
-
-sub trmnl_held {                          # where a split's divider may stand in a length $all, from where it would: both parts at least their least size when there is room for both
-    my ($split, $first, $all) = @_;
-    my $i = $split->{split} eq 'right' ? 0 : 1;
-    my ($a, $b) = ((trmnl_least($split->{a}))[$i], (trmnl_least($split->{b}))[$i]);
-    if ($a + $b <= $all) { $first = $a if $first < $a; $first = $all - $b if $first > $all - $b }
-    else { $first = int($all / 2) }
-    return $first < 1 ? 1 : $first;
-}
-
-sub trmnl_place {                         # a tree laid in the cell X Y WIDE HIGH
-    my ($node, $x, $y, $wide, $high) = @_;
-    $node->{cell} = [$x, $y, $wide, $high];
-    if (!$node->{split}) {
-        my @rect = ($x + $TRMNL_EDGE, $y + $TRMNL_EDGE, $wide - 2 * $TRMNL_EDGE, $high - 2 * $TRMNL_EDGE);
-        $_ = $_ < 1 ? 1 : $_ for @rect[2, 3];
-        $node->{rect} = \@rect;
-        return;
-    }
-    my $right = $node->{split} eq 'right';
-    my $all = $right ? $wide : $high;
-    my $first = $node->{at} = trmnl_held($node, int($all * $node->{share} / 10_000 + 0.5), $all);
-    trmnl_place($node->{a}, $x, $y, $right ? ($first, $high) : ($wide, $first));
-    trmnl_place($node->{b}, $right ? ($x + $first, $y, $wide - $first, $high) : ($x, $y + $first, $wide, $high - $first));
-}
-
-sub trmnl_layout {                        # every terminal tab of a workspace laid in the page, and each pane's container told its size (sub trmnl_sized)
-    my ($w) = @_;
+# A new workspace: its process started and told its role, the page's size and
+# the saved file. Gives the workspace, or nothing and why in full. Its panes
+# are started as it asks (sub trmnl_ws_line).
+sub trmnl_workspace {
+    my ($program, $why) = trmnl_program();
+    return (undef, "LZRTRMNL could not be started: $why. No shell was started.") unless $program;
+    my ($ws, $fault) = trmnl_started($program, undef);
+    return (undef, "LZRTRMNL could not be started: $fault. No shell was started.") unless $ws;
+    my $kept = trmnl_kept();
+    my $w = { ws => $ws, panes => {}, next => 0, kept => $kept ? $kept->{folders} : [], list => [] };
     my ($wide, $high) = trmnl_page();
-    trmnl_place($_->{tree}, 0, $TRMNL_BAR + $TRMNL_STRIP, $wide, $high - $TRMNL_BAR - $TRMNL_STRIP) for @{ $w->{tabs} };
-    trmnl_sized($_) for trmnl_panes($w);
+    $w->{page} = "$wide $high";
+    my $text = $kept ? $kept->{handed} : '';
+    trmnl_send($ws, "w\ns $wide $high\nk " . length($text) . "\n$text");
+    noted('LZRTRMNL opened the tabs and views saved for this profile') if $kept;
+    return $w;
 }
 
-sub trmnl_relaid {                        # a workspace laid out again and drawn: after a split, a close, a divider moved, another tab or another size of the window
+sub trmnl_ws_tell { my ($w, $line) = @_; trmnl_send($w->{ws}, "$line\n") if $w->{ws}{to} }    # a line for the workspace
+
+sub trmnl_relaid {                        # the page's size, told to the workspace when it changed: it lays its tabs out again and says the new frame
     my ($tab) = @_;
     my $w = $tab->{trmnl} or return;
-    trmnl_layout($w);
-    trmnl_retitled($tab);
-    trmnl_drawn($tab);
+    my ($wide, $high) = trmnl_page();
+    return if "$wide $high" eq $w->{page};
+    $w->{page} = "$wide $high";
+    trmnl_ws_tell($w, "s $wide $high");
 }
 
-sub trmnl_span {                          # how wide each terminal tab is drawn in the strip, with room for + after them
-    my ($w, $wide) = @_;
-    my $span = int(($wide - 32) / @{ $w->{tabs} });
-    return $span > $TRMNL_TAB_WIDE ? $TRMNL_TAB_WIDE : $span < 48 ? 48 : $span;
-}
-
-sub trmnl_label {                         # what a terminal tab is called: the title its focused pane's program set, or its number
-    my ($tt) = @_;
-    return $tt->{focus}{title} // "Terminal $tt->{number}";
-}
-
-sub trmnl_fitted {                        # text cut to at most $most characters, an ellipsis at its end when it was cut; bytes of UTF-8 in and out
-    my ($text, $most) = @_;
-    my $chars = $text;
-    utf8::decode($chars);
-    $most = 1 if $most < 1;
-    $chars = substr($chars, 0, $most - 1) . "\x{2026}" if length $chars > $most;
-    utf8::encode($chars);
-    return $chars;
-}
-
-sub trmnl_chrome {                        # the lines of the bar, with File and View, and of the strip of terminal tabs, the one shown marked, each with its x and + after them
-    my ($w, $wide) = @_;
-    my @lines = ("R0,0,$wide,$TRMNL_BAR,$TRMNL_INK{bar}", "R0," . ($TRMNL_BAR - 1) . ",$wide,1,$TRMNL_INK{line}");
-    push @lines, 'X' . ($_->[2] + 10) . ",16,12,\@,$TRMNL_INK{text},$_->[1]" for @TRMNL_MENUS;
-    my ($top, $base, $span) = ($TRMNL_BAR, $TRMNL_BAR + 17, trmnl_span($w, $wide));
-    push @lines, "R0,$top,$wide,$TRMNL_STRIP,$TRMNL_INK{strip}";
-    my $x = "\x{d7}";
-    utf8::encode($x);
-    for my $i (0 .. $#{ $w->{tabs} }) {
-        my ($left, $shown) = ($i * $span, $i == $w->{at});
-        push @lines, "R$left,$top,$span,$TRMNL_STRIP,$TRMNL_INK{page}", "R$left,$top,$span,2,$TRMNL_INK{focus}" if $shown;
-        push @lines, 'R' . ($left + $span - 1) . ',' . ($top + 5) . ",1,16,$TRMNL_INK{line}";
-        push @lines, 'X' . ($left + 10) . ",$base,12," . ($shown ? "A,$TRMNL_INK{text}" : "\@,$TRMNL_INK{dim}") . ',' . trmnl_fitted(trmnl_label($w->{tabs}[$i]), int(($span - 34) / 7));
-        push @lines, 'X' . ($left + $span - 18) . ",$base,12,\@,$TRMNL_INK{dim},$x";
+# What the window says of a press, a drag, a right press, an item of a menu
+# and a key of the list, in a terminal's tab, handed to the workspace.
+sub trmnl_pressed {
+    my ($tab, $what) = @_;
+    my $w = $tab->{trmnl} or return;
+    if ($what =~ /^(click|drag|context) ([0-9]{1,5}) ([0-9]{1,5})$/) {
+        my ($kind, $x, $y) = ({ click => 'c', drag => 'g', context => 'x' }->{$1}, 0 + $2, 0 + $3);
+        $w->{pointer} = $kind eq 'x' ? undef : [$kind eq 'c' ? 'press' : 'drag', $x, $y];    # the one press or drag it may answer
+        return trmnl_ws_tell($w, "$kind $x $y");
     }
-    push @lines, 'X' . (@{ $w->{tabs} } * $span + 10) . ",$base,14,\@,$TRMNL_INK{dim},+";
-    return @lines;
+    if ($what =~ /^menu ([a-z-]+)$/) {    # only what the menu shown last offered as one that can be done, and once
+        my ($id, $offered) = ($1, delete $w->{offered});
+        return unless $offered && $offered->{$id};
+        if ($id eq 'forget') { unlink trmnl_file(); return aside('The saved tabs and views were forgotten: LZRTRMNL opens one shell from now on.') }
+        return trmnl_ws_tell($w, "m $id");
+    }
+    if ($what =~ /^tkey ([a-z-]+)$/ && $TRMNL_KEYED{$1}) { return trmnl_ws_tell($w, "t $1") }
+}
+
+sub trmnl_folder {                        # [C29] a folder a pane's shell is to start in, as the system resolves it: an absolute path of no control character that is a folder you can open; nothing (the home folder) else
+    my ($cwd) = @_;
+    return unless defined $cwd && $cwd =~ m{\A/[^\x00-\x1f\x7f]{0,1023}\z};
+    my $real = abs_path($cwd) // return;
+    return unless $real =~ m{\A/[^\x00-\x1f\x7f]{0,1023}\z} && $real !~ m{(?:\A|/)\.\.?(?:/|\z)} && -d $real && opendir(my $dh, $real);
+    return $real;
+}
+
+# What the workspace drew, line by line, each checked; a block (a menu, a
+# frame, the bytes of a file to save) gathered whole first.
+sub trmnl_ws_read {
+    my ($tab, $w) = @_;
+    my $ws = $w->{ws};
+    my $got = sysread($ws->{from}, $ws->{heard}, 262_144, length $ws->{heard});
+    return if !defined $got && ($!{EAGAIN} || $!{EINTR});
+    return trmnl_end($tab, 'its workspace ended') unless $got;
+    trmnl_ws_heard($tab, $w);
+}
+
+sub trmnl_ws_heard {
+    my ($tab, $w) = @_;
+    my $ws = $w->{ws};
+    while ($tab->{trmnl}) {
+        if (my $save = $ws->{save}) {     # the bytes of a file to save, counted
+            return if length $ws->{heard} < $save;
+            delete $ws->{save};
+            trmnl_saved($tab, substr($ws->{heard}, 0, $save, '')) or return trmnl_end($tab, 'its workspace handed a file of no form');
+            next;
+        }
+        my $end = index($ws->{heard}, "\n");
+        if ($end < 0) { return trmnl_end($tab, 'its workspace wrote a line too long') if length $ws->{heard} > $TRMNL_WS_LINE; return }
+        my $line = substr($ws->{heard}, 0, $end + 1, '');
+        chop $line;
+        return trmnl_end($tab, 'its workspace wrote a line too long') if length $line > $TRMNL_WS_LINE;
+        my $why = trmnl_ws_line($tab, $w, $line);
+        return trmnl_end($tab, "its workspace $why") if defined $why;
+    }
+}
+
+sub trmnl_started_before { my ($w, $p) = @_; return $p =~ /^[1-9][0-9]{0,4}$/ && $p <= $w->{next} }    # a pane number the workspace asked for before
+
+sub trmnl_ws_line {                       # [C29] one line of the workspace, checked and done: nothing, or what was wrong with it
+    my ($tab, $w, $line) = @_;
+    my ($wide, $high) = split / /, $w->{page};
+    if (my $block = $w->{block}) {
+        return 'wrote a block too long' if @{ $block->{lines} } >= ($block->{kind} eq 'menu' ? $TRMNL_MENU : $TRMNL_FRAME);
+        if ($line ne '.') { push @{ $block->{lines} }, $line; return }
+        delete $w->{block};
+        return $block->{kind} eq 'menu' ? trmnl_menu_offered($w, $block) : trmnl_framed($tab, $w, $block->{lines});
+    }
+    if ($line =~ /^start ([1-9][0-9]{0,4}) (home|like ([1-9][0-9]{0,4})|saved (0|[1-9][0-9]?))$/) {
+        my ($p, $from, $q, $i) = (0 + $1, $2, $3, $4);
+        return 'asked for a pane of a number used before' unless $p > $w->{next} && $p <= $TRMNL_ID;
+        return 'asked for a pane of another' if defined $q && !trmnl_started_before($w, $q);
+        return 'asked for a folder it was not handed' if defined $i && $i >= @{ $w->{kept} };
+        $w->{next} = $p;
+        if (trmnl_panes($w) >= $TRMNL_PANES) { aside("No pane was added: LZRTRMNL holds $TRMNL_PANES panes at most."); trmnl_ws_tell($w, "- $p"); return }
+        my $cwd = defined $q ? ($w->{panes}{$q} ? trmnl_cwd($w->{panes}{$q}) : undef) : defined $i ? $w->{kept}[$i] : undef;
+        my ($program, $why) = trmnl_program();
+        my ($t, $fault) = $program ? trmnl_started($program, trmnl_folder($cwd)) : (undef, $why);
+        if (!$t) { $w->{why} = $fault; aside("No pane was added: $fault."); trmnl_ws_tell($w, "- $p"); return }
+        $t->{id} = $p;
+        $w->{panes}{$p} = $t;
+        trmnl_ws_tell($w, "+ $p");
+        return;
+    }
+    if ($line =~ /^(close|focus) ([1-9][0-9]{0,4})$/) {
+        my ($what, $p) = ($1, 0 + $2);
+        return "named a pane it never started" unless trmnl_started_before($w, $p);
+        my $t = $w->{panes}{$p} or return;    # gone already: what it said of it on the way is let go
+        if ($what eq 'close') { trmnl_pane_end($t); delete $w->{panes}{$p}; return }
+        $w->{focus} = $p;
+        trmnl_retitled($tab);
+        return;
+    }
+    if ($line =~ /^size ([1-9][0-9]{0,4}) ([1-9][0-9]{0,3}) ([1-9][0-9]{0,3})$/) {
+        my ($p, $pw, $ph) = (0 + $1, 0 + $2, 0 + $3);
+        return 'named a pane it never started' unless trmnl_started_before($w, $p);
+        return 'sized a pane past the page' if $pw > $wide || $ph > $high;
+        my $t = $w->{panes}{$p} or return;
+        $t->{rect} = [0, 0, $pw, $ph];
+        trmnl_sized($t);
+        return;
+    }
+    if ($line =~ /^(press|drag) ([1-9][0-9]{0,4}) (0|[1-9][0-9]{0,3}) (0|[1-9][0-9]{0,3})$/) {    # an answer to the press or drag you made, never one of its own
+        my ($what, $p, $x, $y) = ($1, 0 + $2, 0 + $3, 0 + $4);
+        my $pointer = delete $w->{pointer};
+        return "said a $what that was not yours" unless $pointer && $pointer->[0] eq $what && trmnl_started_before($w, $p);
+        my ($px, $py, $pw, $ph) = @{ $w->{placed}{$p} // return "said a $what in a pane it did not place" };
+        my ($ax, $ay) = ($pointer->[1] - $px, $pointer->[2] - $py);
+        ($ax, $ay) = ($ax < 0 ? 0 : $ax >= $pw ? $pw - 1 : $ax, $ay < 0 ? 0 : $ay >= $ph ? $ph - 1 : $ay);
+        return "said a $what at another point than yours" unless $ax == $x && $ay == $y;
+        return "said a press outside its pane" if $what eq 'press' && ($pointer->[1] < $px - 2 || $pointer->[2] < $py - 2 || $pointer->[1] >= $px + $pw + 2 || $pointer->[2] >= $py + $ph + 2);
+        my $t = $w->{panes}{$p} or return;
+        return if $t->{ended} || !$t->{to};
+        $t->{pressed}++ if $what eq 'press' && $t->{mouse} && $t->{pressed} < 8;    # a press of yours while the shell asked for presses: its container may answer it with =mouse once (sub trmnl_reported)
+        trmnl_send($t, ($what eq 'press' ? 'p' : 'g') . " $x $y\n");
+        return;
+    }
+    if ($line =~ /^menu (0|[1-9][0-9]{0,3}) (0|[1-9][0-9]{0,3})$/) {
+        return 'offered a menu outside the page' unless $1 < $wide && $2 < $high;
+        $w->{block} = { kind => 'menu', x => 0 + $1, y => 0 + $2, lines => [] };
+        return;
+    }
+    if ($line eq 'frame') { $w->{block} = { kind => 'frame', lines => [] }; return }
+    if ($line =~ /^say ([a-z-]+)$/ && $TRMNL_SAYS{$1}) { aside($TRMNL_SAYS{$1}) if $tab == $TABS[$TAB]; return }
+    if ($line =~ /^save (0|[1-9][0-9]{0,5})$/) {
+        return 'handed a file too long' if $1 > $TRMNL_SAVED;
+        $w->{ws}{save} = 0 + $1 or return 'handed an empty file';
+        return;
+    }
+    if ($line eq 'end') { trmnl_end($tab, defined $w->{why} ? "a pane could not be started: $w->{why}" : 'no pane of it was left'); return }
+    return 'wrote a line of no form';
+}
+
+sub trmnl_menu_offered {                  # a menu the workspace offers, handed to the window with lzrprf's words; the items the window may say back kept until the next menu or the item chosen
+    my ($w, $block) = @_;
+    my @items;
+    for (@{ $block->{lines} }) {
+        if ($_ eq '-') { push @items, '-'; next }
+        my ($id, $can) = /^item ([a-z-]+) ([01])$/ or return 'offered an item of no form';
+        return 'offered an item lzrprf does not know' unless $TRMNL_SAID{$id};
+        $can = -e trmnl_file() ? 1 : 0 if $id eq 'forget';    # whether there is a file to forget is lzrprf's to say
+        push @items, [$id, $can];
+    }
+    $w->{offered} = { map { ref && $_->[1] ? ($_->[0] => 1) : () } @items };
+    window("trmnlmenu $block->{x} $block->{y}\t" . join("\t", map { ref ? "$_->[0]|$TRMNL_SAID{$_->[0]}|$_->[1]" : '-' } @items));
+    return;
+}
+
+sub trmnl_framed {                        # [C29] [C9] a frame of the workspace: its laid lines checked as every laid line is, its places inside the page, kept to be drawn with the panes' rows (sub trmnl_composed)
+    my ($tab, $w, $lines) = @_;
+    my ($wide, $high) = split / /, $w->{page};
+    my (@template, @laid, %placed);
+    no warnings 'utf8';
+    for (@$lines) {
+        if (/^place ([1-9][0-9]{0,4}) (0|[1-9][0-9]{0,3}) (0|[1-9][0-9]{0,3}) ([1-9][0-9]{0,3}) ([1-9][0-9]{0,3})$/) {
+            my ($p, @rect) = (0 + $1, 0 + $2, 0 + $3, 0 + $4, 0 + $5);
+            return 'placed a pane it never started' unless trmnl_started_before($w, $p);
+            return 'placed a pane outside the page' unless $rect[0] + $rect[2] <= $wide && $rect[1] + $rect[3] <= $high;
+            return 'placed a pane twice' if $placed{$p}++;
+            push @template, [$p, @rect];
+            next;
+        }
+        my $chars = $_;
+        return 'drew a line that is not text' unless utf8::decode($chars) && $chars =~ /^[RX]/;
+        push @laid, $chars;
+        push @template, \$laid[-1];
+    }
+    my $state = { wide => $wide, high => $high, text => 0, pixels => 0, rows => 0, row_bytes => 0, row_chars => 0, count => {}, tile => {} };
+    return 'drew a line that is not fit' unless !@laid || laid_run(\@laid, 0, $#laid, $state, [], []);
+    utf8::encode($_) for @laid;
+    $w->{template} = [map { ref eq 'SCALAR' ? $$_ : $_ } @template];
+    $w->{placed} = { map { ($_->[0] => [@$_[1 .. 4]]) } grep { ref } @{ $w->{template} } };
+    $w->{tally} = [$state->{count}{R} // 0, $state->{count}{X} // 0, $state->{text}];
+    trmnl_drawn($tab);
+    return;
+}
+
+# The page of a workspace: its frame, with each pane's own rows moved to where
+# it is placed and cut to it. Within a laid page's bounds: a row that would
+# take the page past them is left out, and the window is told so once. Gives
+# the list, and whether a row was left out.
+sub trmnl_composed {
+    my ($w) = @_;
+    my ($wide, $high) = split / /, $w->{page};
+    my @list = ("L${wide}x$high");
+    return (\@list, 0) unless $w->{template};
+    my ($r, $x, $text) = @{ $w->{tally} };
+    ($r, $x, $text) = ($r + 1, $x, $text + length $list[0]);
+    my $cut = 0;
+    for my $line (@{ $w->{template} }) {
+        if (!ref $line) { push @list, $line; next }
+        my ($p, @rect) = @$line;
+        my $t = $w->{panes}{$p} or next;
+        my $at = "@rect";
+        @$t{qw(moved moved_at)} = ([], $at) if ($t->{moved_at} // '') ne $at;
+        for my $n (0 .. $#{ $t->{rows} // [] }) {
+            my ($row, $tally) = ($t->{rows}[$n], $t->{tally}[$n]);
+            next unless $row && $tally;
+            if ($r + $tally->[0] > $LAID{R} || $x + $tally->[1] > $LAID{X} || $text + $tally->[2] > $ALL_TEXT) { $cut = 1; next }
+            ($r, $x, $text) = ($r + $tally->[0], $x + $tally->[1], $text + $tally->[2]);
+            push @list, @{ $t->{moved}[$n] //= trmnl_moved($row, @rect) };
+        }
+    }
+    return (\@list, $cut);
 }
 
 sub trmnl_moved {                         # the lines of a pane's row moved to where its rectangle stands, and cut to it
@@ -14459,332 +14446,16 @@ sub trmnl_moved {                         # the lines of a pane's row moved to w
     return \@moved;
 }
 
-# The page of a workspace: the bar, the strip, and the panes of the terminal
-# tab shown, each in its frame, the focused one's in the beam colour, and the
-# others shaded when there is more than one. Within a laid page's bounds: a
-# row that would take the page past them is left out, and the window is told
-# so once. Gives the list, and whether a row was left out.
-sub trmnl_composed {
-    my ($w) = @_;
-    my ($wide, $high) = trmnl_page();
-    my $tt = trmnl_shown_tab($w);
-    my @leaves = trmnl_leaves($tt->{tree});
-    my @list = ("L${wide}x$high", "R0,0,$wide,$high,$TRMNL_INK{page}", trmnl_chrome($w, $wide));
-    my ($r, $x, $text, $cut) = (scalar(@list) + 3 * @leaves, scalar(@list), 0, 0);
-    $text += length for @list;
-    for my $t (@leaves) {
-        my ($cell, $rect) = @$t{qw(cell rect)};
-        next unless $cell && $rect;
-        push @list, 'R' . join(',', @$cell) . ',' . (@leaves > 1 && $t == $tt->{focus} ? $TRMNL_INK{focus} : $TRMNL_INK{frame}), 'R' . join(',', @$rect) . ",$TRMNL_INK{page}";
-        my $at = "@$rect";
-        @$t{qw(moved moved_at)} = ([], $at) if ($t->{moved_at} // '') ne $at;
-        for my $n (0 .. $#{ $t->{rows} // [] }) {
-            my ($row, $tally) = ($t->{rows}[$n], $t->{tally}[$n]);
-            next unless $row && $tally;
-            if ($r + $tally->[0] > $LAID{R} || $x + $tally->[1] > $LAID{X} || $text + $tally->[2] > $ALL_TEXT) { $cut = 1; next }
-            ($r, $x, $text) = ($r + $tally->[0], $x + $tally->[1], $text + $tally->[2]);
-            push @list, @{ $t->{moved}[$n] //= trmnl_moved($row, @$rect) };
-        }
-    }
-    push @list, map { 'R' . join(',', @{ $_->{rect} }) . ",$TRMNL_INK{shade}" } grep { $_ != $tt->{focus} && $_->{rect} } @leaves if @leaves > 1;
-    return (\@list, $cut);
-}
-
 sub trmnl_retitled {                      # the browser tab's title: the title the focused pane's program set, or LZRTRMNL
     my ($tab) = @_;
     my $w = $tab->{trmnl} or return;
-    my $title = trmnl_shown_tab($w)->{focus}{title} // 'LZRTRMNL';
+    my $focus = trmnl_focus($w);
+    my $title = ($focus && $focus->{title}) // 'LZRTRMNL';
     return if $title eq ($tab->{title} // '');
     $tab->{title} = $title;
     my ($n) = grep { $TABS[$_] == $tab } 0 .. $#TABS;
     window("title $n $title") if defined $n;
 }
-
-# A new workspace: the tabs and views saved for this profile, laid out as they
-# were saved, or one terminal tab of one pane when none was saved or what was
-# saved cannot be read. Gives the workspace, or nothing and why in full.
-sub trmnl_workspace {
-    my $w = { tabs => [], at => 0, started => [] };
-    my $kept = trmnl_kept();
-    if ($kept) {
-        for my $one (@{ $kept->{tabs} }) {
-            my $tree = trmnl_grown($w, $one->{tree});
-            if (!$tree) { trmnl_pane_end($_) for @{ $w->{started} }; return (undef, "LZRTRMNL could not be started: $w->{why}. No shell was started.") }
-            my @leaves = trmnl_leaves($tree);
-            push @{ $w->{tabs} }, { tree => $tree, focus => $leaves[$one->{focus}], number => $one->{number} };
-        }
-        $w->{at} = $kept->{at};
-        delete $w->{started};
-        noted('LZRTRMNL opened the tabs and views saved for this profile');
-        return $w;
-    }
-    my ($t, $why) = trmnl_pane_new($w, undef);
-    return (undef, "LZRTRMNL could not be started: $why. No shell was started.") unless $t;
-    push @{ $w->{tabs} }, { tree => $t, focus => $t, number => 1 };
-    delete $w->{started};
-    return $w;
-}
-
-sub trmnl_grown {                         # a saved tree with each of its panes started; nothing when one could not be, and why in $w->{why}
-    my ($w, $node) = @_;
-    if ($node->{split}) {
-        my $a = trmnl_grown($w, $node->{a}) or return;
-        my $b = trmnl_grown($w, $node->{b}) or return;
-        return { split => $node->{split}, share => $node->{share}, a => $a, b => $b };
-    }
-    my ($t, $why) = trmnl_pane_new($w, $node->{cwd});
-    $w->{why} = $why unless $t;
-    return $t;
-}
-
-sub trmnl_pane_new {                      # a pane: its container started now, its shell once the container says its size, in the folder $cwd (the home folder when that is none or gone)
-    my ($w, $cwd) = @_;
-    my @panes = $w->{started} ? @{ $w->{started} } : trmnl_panes($w);    # while a saved workspace is laid out, the panes started so far
-    return (undef, "LZRTRMNL holds $TRMNL_PANES panes at most") if @panes >= $TRMNL_PANES;
-    my ($program, $why) = trmnl_program();
-    return (undef, $why) unless $program;
-    my ($t, $fault) = trmnl_started($program, defined $cwd && -d $cwd ? $cwd : undef);
-    return (undef, $fault) unless $t;
-    push @{ $w->{started} }, $t if $w->{started};
-    return $t;
-}
-
-# What the window says of a press, a drag, a right press, an item of a menu
-# and a key of the list, in a terminal's tab [C29].
-sub trmnl_pressed {
-    my ($tab, $what) = @_;
-    my $w = $tab->{trmnl} or return;
-    if ($what =~ /^click ([0-9]+) ([0-9]+)$/) { return trmnl_clicked($tab, 0 + $1, 0 + $2) }
-    if ($what =~ /^drag ([0-9]+) ([0-9]+)$/) { return trmnl_dragged($tab, 0 + $1, 0 + $2) }
-    if ($what =~ /^context ([0-9]+) ([0-9]+)$/) {
-        my ($x, $y) = (0 + $1, 0 + $2);
-        my $t = trmnl_pane_at($w, $x, $y) or return;
-        trmnl_focused($tab, $t);
-        return trmnl_menu_offered($w, "pane", $x, $y);
-    }
-    if ($what =~ /^menu ([a-z-]+)$/) { my ($id, $offered) = ($1, delete $w->{offered}); return $offered && $offered->{$id} ? trmnl_act($tab, $id) : undef }    # only what the menu shown last offered as one that can be done, and once
-    if ($what =~ /^tkey ([a-z-]+)$/ && $TRMNL_KEYED{$1}) { return trmnl_act($tab, $1) }
-}
-
-sub trmnl_pane_at { my ($w, $x, $y) = @_; my ($t) = grep { my $c = $_->{cell}; $c && $x >= $c->[0] && $y >= $c->[1] && $x < $c->[0] + $c->[2] && $y < $c->[1] + $c->[3] } trmnl_leaves(trmnl_shown_tab($w)->{tree}); return $t }    # the pane of the tab shown whose cell holds a point
-
-sub trmnl_divider_at {                    # the split whose divider is within 3 points of a point, the deepest first
-    my ($node, $x, $y) = @_;
-    return unless $node->{split};
-    for my $side (qw(a b)) { my $below = trmnl_divider_at($node->{$side}, $x, $y); return $below if $below }
-    my ($cx, $cy, $cw, $ch) = @{ $node->{cell} // return };
-    return $node if $node->{split} eq 'right' ? abs($x - $cx - $node->{at}) <= 3 && $y >= $cy && $y < $cy + $ch : abs($y - $cy - $node->{at}) <= 3 && $x >= $cx && $x < $cx + $cw;
-    return;
-}
-
-sub trmnl_clicked {
-    my ($tab, $x, $y) = @_;
-    my $w = $tab->{trmnl};
-    delete $w->{press};
-    my ($wide) = trmnl_page();
-    if ($y < $TRMNL_BAR) {
-        for (@TRMNL_MENUS) { my ($menu, undef, $left, $span) = @$_; return trmnl_menu_offered($w, $menu, $left, $TRMNL_BAR) if $x >= $left && $x < $left + $span }
-        return;
-    }
-    if ($y < $TRMNL_BAR + $TRMNL_STRIP) {
-        my $span = trmnl_span($w, $wide);
-        my $i = int($x / $span);
-        return trmnl_act($tab, 'tab-new') if $i == @{ $w->{tabs} } && $x - $i * $span < 30;
-        return unless $i < @{ $w->{tabs} };
-        return trmnl_tab_closed($tab, $i) if $x >= ($i + 1) * $span - 24;
-        return trmnl_tab_chosen($tab, $i);
-    }
-    my $tt = trmnl_shown_tab($w);
-    if (my $split = trmnl_divider_at($tt->{tree}, $x, $y)) { $w->{press} = { split => $split }; return }
-    my $t = trmnl_pane_at($w, $x, $y) or return;
-    trmnl_focused($tab, $t) if $t != $tt->{focus};
-    $w->{press} = { pane => $t };
-    $t->{pressed}++ if $t->{mouse} && $t->{pressed} < 8;    # a press of yours while the shell asked for presses: its container may answer it with =mouse once (sub trmnl_reported)
-    trmnl_inside($t, 'p', $x, $y);
-}
-
-sub trmnl_inside { my ($t, $what, $x, $y) = @_; my ($px, $py, $pw, $ph) = @{ $t->{rect} }; ($x, $y) = ($x - $px, $y - $py); $x = $x < 0 ? 0 : $x >= $pw ? $pw - 1 : $x; $y = $y < 0 ? 0 : $y >= $ph ? $ph - 1 : $y; trmnl_send($t, "$what $x $y\n") if $t->{to} }    # a press or a drag to a pane's container, in its own points, held inside it
-
-sub trmnl_dragged {                       # a drag after a press: a divider moved with it, or the pane's selection carried on
-    my ($tab, $x, $y) = @_;
-    my $w = $tab->{trmnl};
-    my $press = $w->{press} or return;
-    return trmnl_inside($press->{pane}, 'g', $x, $y) if $press->{pane} && !$press->{pane}{ended};
-    my $split = $press->{split} or return;
-    my ($cx, $cy, $cw, $ch) = @{ $split->{cell} };
-    trmnl_shared($split, $split->{split} eq 'right' ? $x - $cx : $y - $cy);
-    trmnl_relaid($tab);
-}
-
-sub trmnl_shared {                        # a split's share, from where its divider is to stand
-    my ($split, $first) = @_;
-    my $all = $split->{cell}[$split->{split} eq 'right' ? 2 : 3];
-    return if $all < 2;
-    my $share = int(trmnl_held($split, $first, $all) * 10_000 / $all + 0.5);
-    $split->{share} = $share < 1 ? 1 : $share > 9999 ? 9999 : $share;
-}
-
-sub trmnl_focused {                       # a pane given the focus: its frame drawn in the beam colour, the keys go to its shell
-    my ($tab, $t) = @_;
-    my $tt = trmnl_shown_tab($tab->{trmnl});
-    $tt->{focus} = $t;
-    trmnl_retitled($tab);
-    trmnl_drawn($tab);
-}
-
-sub trmnl_neighbour {                     # the pane beside the focused one in a direction: of those wholly that way that overlap it across, the nearest, then the one that overlaps most
-    my ($tt, $way) = @_;
-    my ($fx, $fy, $fw, $fh) = @{ $tt->{focus}{cell} // return };
-    my ($best, $gap_best, $over_best);
-    for my $t (trmnl_leaves($tt->{tree})) {
-        next if $t == $tt->{focus} || !$t->{cell};
-        my ($x, $y, $w, $h) = @{ $t->{cell} };
-        my ($gap, $low, $high) = $way eq 'left' ? ($fx - $x - $w, $y, $y + $h) : $way eq 'right' ? ($x - $fx - $fw, $y, $y + $h) : $way eq 'up' ? ($fy - $y - $h, $x, $x + $w) : ($y - $fy - $fh, $x, $x + $w);
-        my ($flow, $fhigh) = $way =~ /left|right/ ? ($fy, $fy + $fh) : ($fx, $fx + $fw);
-        my $over = ($high < $fhigh ? $high : $fhigh) - ($low > $flow ? $low : $flow);
-        next if $gap < 0 || $over <= 0;
-        ($best, $gap_best, $over_best) = ($t, $gap, $over) if !$best || $gap < $gap_best || $gap == $gap_best && $over > $over_best;
-    }
-    return $best;
-}
-
-sub trmnl_divider_for {                   # the divider a key in a direction moves: the nearest above the focused pane that runs across that way
-    my ($tt, $way) = @_;
-    my $path = trmnl_path($tt->{tree}, $tt->{focus}) or return;
-    my $dir = $way =~ /left|right/ ? 'right' : 'down';
-    my ($split) = grep { $_->{split} eq $dir } map { $_->[0] } reverse @$path;
-    return $split;
-}
-
-sub trmnl_across { my ($node, $dir) = @_; return 1 unless $node->{split}; my ($a, $b) = (trmnl_across($node->{a}, $dir), trmnl_across($node->{b}, $dir)); return $node->{split} eq $dir ? $a + $b : $a > $b ? $a : $b }    # how many panes stand side by side in a tree, across a direction
-
-sub trmnl_even {                          # Equalise sizes: every split's share set so the panes side by side across it share its length alike
-    my ($node) = @_;
-    return unless $node->{split};
-    my ($a, $b) = (trmnl_across($node->{a}, $node->{split}), trmnl_across($node->{b}, $node->{split}));
-    $node->{share} = int(10_000 * $a / ($a + $b) + 0.5);
-    trmnl_even($_) for @$node{qw(a b)};
-}
-
-sub trmnl_splits {                        # whether the focused pane can be split that way: a pane left to be had, and room for two
-    my ($w, $way) = @_;
-    my @panes = trmnl_panes($w);
-    return 0 if @panes >= $TRMNL_PANES;
-    my $cell = trmnl_shown_tab($w)->{focus}{cell} or return 1;
-    my $i = $way eq 'right' ? 0 : 1;
-    return $cell->[2 + $i] >= 2 * ($TRMNL_LEAST[$i] + 2 * $TRMNL_EDGE) ? 1 : 0;
-}
-
-# The menus: File, View, and a pane's own (its right press). Each item is
-# offered as one that can be done (1) or not (0), with a line ("-") between
-# groups; the window shows each item's key beside it from its own list.
-sub trmnl_items {
-    my ($w, $menu) = @_;
-    my $tt = trmnl_shown_tab($w);
-    my @panes = trmnl_panes($w);
-    my @here = trmnl_leaves($tt->{tree});
-    my $tabs = @{ $w->{tabs} };
-    my %can = ('tab-new' => $tabs < $TRMNL_TABS && @panes < $TRMNL_PANES, 'tab-close' => $tabs > 1, 'tab-next' => $tabs > 1, 'tab-prev' => $tabs > 1, 'tab-left' => $w->{at} > 0, 'tab-right' => $w->{at} < $tabs - 1,
-        save => 1, forget => -e trmnl_file() ? 1 : 0, 'split-right' => trmnl_splits($w, 'right'), 'split-down' => trmnl_splits($w, 'down'), "close-pane" => @here > 1 || $tabs > 1, equalise => @here > 1, copy => 1, paste => 1,
-        map { ("focus-$_" => trmnl_neighbour($tt, $_) ? 1 : 0, "size-$_" => trmnl_divider_for($tt, $_) ? 1 : 0) } qw(left right up down));
-    my @ids = $menu eq 'file' ? qw(tab-new tab-close - tab-next tab-prev tab-left tab-right - save forget)
-        : $menu eq 'view' ? qw(split-right split-down - close-pane - focus-left focus-right focus-up focus-down - size-left size-right size-up size-down - equalise)
-        : qw(split-right split-down - close-pane - copy paste);
-    return map { $_ eq '-' ? '-' : [$_, $can{$_} ? 1 : 0] } @ids;
-}
-
-sub trmnl_menu_offered {                  # a menu handed to the window to show at a point of the page; the items it may say back, kept until the next menu or the item chosen
-    my ($w, $menu, $x, $y) = @_;
-    my @items = trmnl_items($w, $menu);
-    $w->{offered} = { map { ref && $_->[1] ? ($_->[0] => 1) : () } @items };
-    window("trmnlmenu $x $y\t" . join("\t", map { ref ? "$_->[0]|$TRMNL_SAID{$_->[0]}|$_->[1]" : '-' } @items));
-}
-
-sub trmnl_act {                           # [C29] what an item of a menu, or its key, does
-    my ($tab, $id) = @_;
-    my $w = $tab->{trmnl} or return;
-    my $tt = trmnl_shown_tab($w);
-    my @here = trmnl_leaves($tt->{tree});
-    if ($id =~ /^split-(right|down)$/) { return trmnl_split($tab, $1) }
-    if ($id eq 'close-pane') { return trmnl_pane_closed($tab, $tt->{focus}) }    # the last pane of a terminal tab closes the tab, and the last tab stays
-    if ($id =~ /^focus-(left|right|up|down)$/) { my $t = trmnl_neighbour($tt, $1) or return; return trmnl_focused($tab, $t) }
-    if ($id =~ /^size-(left|right|up|down)$/) {
-        my $way = $1;
-        my $split = trmnl_divider_for($tt, $way) or return;
-        my $i = $split->{split} eq "right" ? 0 : 1;
-        trmnl_shared($split, $split->{at} + ($way =~ /left|up/ ? -1 : 1) * $TRMNL_STEP[$i]);
-        return trmnl_relaid($tab);
-    }
-    if ($id eq 'equalise') { trmnl_even($tt->{tree}); return trmnl_relaid($tab) }
-    if ($id eq 'tab-new') { return trmnl_tab_added($tab) }
-    if ($id eq 'tab-close') { return trmnl_tab_closed($tab, $w->{at}) }
-    if ($id =~ /^tab-(next|prev)$/) { return trmnl_tab_chosen($tab, ($w->{at} + ($1 eq 'next' ? 1 : -1)) % @{ $w->{tabs} }) }
-    if ($id =~ /^tab-(left|right)$/) {
-        my $to = $w->{at} + ($1 eq 'left' ? -1 : 1);
-        return unless $to >= 0 && $to < @{ $w->{tabs} };
-        @{ $w->{tabs} }[$w->{at}, $to] = @{ $w->{tabs} }[$to, $w->{at}];
-        $w->{at} = $to;
-        return trmnl_drawn($tab);
-    }
-    if ($id eq 'save') { return trmnl_saved($tab) }
-    if ($id eq 'forget') { unlink trmnl_file(); return aside('The saved tabs and views were forgotten: LZRTRMNL opens one shell from now on.') }
-}
-
-sub trmnl_split {                         # [C29] the focused pane split in two: a new shell beside it or under it, in the folder its shell is in, with the focus
-    my ($tab, $way) = @_;
-    my $w = $tab->{trmnl};
-    my $tt = trmnl_shown_tab($w);
-    my $old = $tt->{focus};
-    return aside("No pane was added: LZRTRMNL holds $TRMNL_PANES panes at most, or this pane has no room for two.") unless trmnl_splits($w, $way);
-    my ($t, $why) = trmnl_pane_new($w, trmnl_cwd($old));
-    return aside("No pane was added: $why.") unless $t;
-    trmnl_replaced($tt, $old, { split => $way, share => 5000, a => $old, b => $t });
-    $tt->{focus} = $t;
-    trmnl_relaid($tab);
-}
-
-sub trmnl_pane_closed {                   # [C29] a pane closed: its shell hung up and its container ended, and the part beside it takes its place and the focus. The last pane of a terminal tab closes the tab
-    my ($tab, $t) = @_;
-    my $w = $tab->{trmnl};
-    my ($i) = grep { my $tt = $w->{tabs}[$_]; grep { $_ == $t } trmnl_leaves($tt->{tree}) } 0 .. $#{ $w->{tabs} };
-    return unless defined $i;
-    my $tt = $w->{tabs}[$i];
-    return trmnl_tab_closed($tab, $i) if $tt->{tree} == $t;
-    my $path = trmnl_path($tt->{tree}, $t);
-    my ($parent, $side) = @{ $path->[-1] };
-    my $other = $parent->{$side eq 'a' ? 'b' : 'a'};
-    trmnl_replaced($tt, $parent, $other);
-    trmnl_pane_end($t);
-    my @near = trmnl_leaves($other);
-    $tt->{focus} = $side eq 'a' ? $near[0] : $near[-1] if $tt->{focus} == $t;
-    trmnl_relaid($tab);
-}
-
-sub trmnl_tab_added {                     # [C29] Add terminal tab: one pane, a new shell in your home folder, after the others and shown
-    my ($tab) = @_;
-    my $w = $tab->{trmnl};
-    return aside("LZRTRMNL holds $TRMNL_TABS terminal tabs at most: close one to add another.") if @{ $w->{tabs} } >= $TRMNL_TABS;
-    my ($t, $why) = trmnl_pane_new($w, undef);
-    return aside("No terminal tab was added: $why.") unless $t;
-    my %used = map { $_->{number} => 1 } @{ $w->{tabs} };
-    my $number = 1;
-    $number++ while $used{$number};
-    push @{ $w->{tabs} }, { tree => $t, focus => $t, number => $number };
-    $w->{at} = $#{ $w->{tabs} };
-    trmnl_relaid($tab);
-}
-
-sub trmnl_tab_closed {                    # [C29] Close current terminal tab, or the x of one: the shells of all its panes hung up. The last one stays: the browser tab is closed instead
-    my ($tab, $i) = @_;
-    my $w = $tab->{trmnl};
-    return aside('This is the last terminal tab of LZRTRMNL: close the browser tab to end it.') if @{ $w->{tabs} } <= 1;
-    my ($tt) = splice @{ $w->{tabs} }, $i, 1;
-    trmnl_pane_end($_) for trmnl_leaves($tt->{tree});
-    $w->{at}-- if $w->{at} > $i || $w->{at} >= @{ $w->{tabs} };
-    trmnl_relaid($tab);
-}
-
-sub trmnl_tab_chosen { my ($tab, $i) = @_; my $w = $tab->{trmnl}; return if $i == $w->{at}; $w->{at} = $i; delete $w->{press}; trmnl_relaid($tab) }    # a terminal tab shown; the shells of the others run on, drawn when shown again
 
 # Saving and reading the tabs and views. The file is lines of one form each:
 #   lzrtrmnl 1
@@ -14793,6 +14464,9 @@ sub trmnl_tab_chosen { my ($tab, $i) = @_; my $w = $tab->{trmnl}; return if $i =
 #   split right|down SHARE    a split, its first part's share in ten-thousandths (1 to 9999), then its two parts
 #   pane FOLDER               a pane: its shell's working folder, its bytes outside A-Z a-z 0-9 / . _ ~ + - as %XX, or - for none
 #   end
+# The workspace writes it with "pane @P" for each pane; lzrprf writes each
+# pane's folder there, as the system says it of its shell, and reads the whole
+# again with its own reader before it is written.
 sub trmnl_file { return "$DIR/trmnl" }    # in this profile's own folder: never in an incognito or Tor window, where no terminal opens
 
 sub trmnl_cwd {                           # the folder a pane's shell works in now, as the system says it (proc_pidinfo, PROC_PIDVNODEPATHINFO, for a process of yours: no question is asked); the folder it was started in when it cannot say
@@ -14804,80 +14478,84 @@ sub trmnl_cwd {                           # the folder a pane's shell works in n
     return $cwd =~ m{\A/[^\x00-\x1f\x7f]{0,1023}\z} && -d $cwd ? $cwd : $t->{cwd};
 }
 
-sub trmnl_tree_lines {                     # the lines of a tree, its splits before their parts
-    my ($node) = @_;
-    return ("split $node->{split} $node->{share}", map { trmnl_tree_lines($_) } @$node{qw(a b)}) if $node->{split};
-    my $cwd = trmnl_cwd($node);
-    return "pane " . (defined $cwd ? $cwd =~ s/([^A-Za-z0-9\/._~+-])/sprintf '%%%02X', ord $1/ger : "-");
-}
-
-sub trmnl_written {                       # the lines a workspace is saved as
-    my ($w) = @_;
-    my @lines = ('lzrtrmnl 1', "at $w->{at}");
-    for my $tt (@{ $w->{tabs} }) {
-        my @leaves = trmnl_leaves($tt->{tree});
-        my ($focus) = grep { $leaves[$_] == $tt->{focus} } 0 .. $#leaves;
-        push @lines, "tab $tt->{number} " . ($focus // 0), trmnl_tree_lines($tt->{tree});
-    }
-    return (@lines, 'end');
-}
-
-sub trmnl_saved {                         # [C29] Save tabs and views: the workspace written into the plain file trmnl of this profile's folder, in place of what was there
-    my ($tab) = @_;
+sub trmnl_saved {                         # [C29] Save tabs and views: the file the workspace handed, each @P its pane's folder, read again and written into the plain file trmnl of this profile's folder in place of what was there. False when it is of no form
+    my ($tab, $text) = @_;
     my $w = $tab->{trmnl};
+    return 0 unless $text =~ /\n\z/;
+    my @lines = split /\n/, $text;
+    for (@lines) {
+        next unless /^pane /;    # every pane line is the workspace's @P, never a folder it wrote: only lzrprf fills the folders
+        my ($p) = /^pane @([1-9][0-9]{0,4})$/ or return 0;
+        return 0 unless trmnl_started_before($w, $p);
+        my $cwd = $w->{panes}{$p} ? trmnl_cwd($w->{panes}{$p}) : undef;
+        $_ = 'pane ' . (defined $cwd ? $cwd =~ s/([^A-Za-z0-9\/._~+-])/sprintf '%%%02X', ord $1/ger : '-');
+    }
+    my $kept = trmnl_read_saved(@lines) or return 0;
+    if (length(join "\n", @lines, '') > $TRMNL_SAVED) { aside("The tabs and views were not saved: their file would be longer than $TRMNL_SAVED bytes. Nothing was changed."); return 1 }
     my $file = trmnl_file();
     unlink "$file.new";
-    return aside('The tabs and views could not be saved: their file could not be written. Nothing was changed.') unless put("$file.new", O_EXCL, trmnl_written($w)) && rename("$file.new", $file);
+    if (!(put("$file.new", O_EXCL, @lines) && rename("$file.new", $file))) { aside('The tabs and views could not be saved: their file could not be written. Nothing was changed.'); return 1 }
     synced();
-    my @panes = trmnl_panes($w);
-    my $tabs = @{ $w->{tabs} };
-    noted("LZRTRMNL saved $tabs terminal tabs and " . @panes . ' panes for this profile');
-    aside('Saved ' . ($tabs == 1 ? '1 terminal tab' : "$tabs terminal tabs") . ' and ' . (@panes == 1 ? '1 pane' : @panes . ' panes') . ', with their folders: LZRTRMNL opens them so the next time.');
+    my $tabs = @{ $kept->{tabs} };
+    my $panes = @{ $kept->{folders} };
+    noted("LZRTRMNL saved $tabs terminal tabs and $panes panes for this profile");
+    aside('Saved ' . ($tabs == 1 ? '1 terminal tab' : "$tabs terminal tabs") . ' and ' . ($panes == 1 ? '1 pane' : "$panes panes") . ', with their folders: LZRTRMNL opens them so the next time.') if $tab == $TABS[$TAB];
+    return 1;
 }
 
-sub trmnl_kept {                          # the tabs and views saved for this profile, read and checked; nothing when there are none or they are not of their one form
+sub trmnl_kept {                          # the tabs and views saved for this profile, read and checked: { at, tabs, folders, handed (the file with each folder as @I) }; nothing when there are none or they are not of their one form
     sysopen(my $in, trmnl_file(), O_RDONLY | O_NOFOLLOW | O_NONBLOCK) or return;
     my @is = stat $in;
     return unless -f _ && $is[4] == $< && $is[7] <= $TRMNL_SAVED;
     my $text = '';
     while (length $text <= $TRMNL_SAVED) { my $got = sysread($in, $text, 16_384, length $text); last unless $got }
-    my $kept = length $text <= $TRMNL_SAVED && $text =~ /\n\z/ ? trmnl_read_saved(split /\n/, $text) : undef;
+    my @lines = split /\n/, $text;
+    my $kept = length $text <= $TRMNL_SAVED && $text =~ /\n\z/ ? trmnl_read_saved(@lines) : undef;
     aside('The saved tabs and views could not be read, so LZRTRMNL opened one shell.') unless $kept;
+    return unless $kept;
+    my $i = 0;
+    my @folders;
+    for (@lines) { next unless /^pane (.*)\z/s; push @folders, $1; $_ = $1 eq '-' ? 'pane -' : 'pane @' . $i++ }
+    $kept->{folders} = [map { my $f = $_; $f =~ s/%([0-9A-F]{2})/chr hex $1/ge; $f } grep { $_ ne '-' } @folders];
+    $kept->{handed} = join "\n", @lines, '';
     return $kept;
 }
 
-sub trmnl_read_saved {                    # the saved lines, checked: { at, tabs => [{ number, focus, tree }] } with each pane's folder, or nothing
+sub trmnl_read_saved {                    # the saved lines, checked: { at, tabs => [{ number, focus, tree }], folders => [every pane's, in order] }, or nothing
     my @lines = @_;
     return unless @lines >= 5 && shift(@lines) eq 'lzrtrmnl 1' && pop(@lines) eq 'end';
     my ($at) = shift(@lines) =~ /^at ([0-8])$/ or return;
-    my ($panes, @tabs, %numbers) = (0);
+    my ($panes, @tabs, %numbers, @folders) = (0);
     while (@lines) {
         my ($number, $focus) = shift(@lines) =~ /^tab ([1-9]) (0|[1-9][0-9]?)$/ or return;
-        return if $numbers{$number}++ || @tabs >= $TRMNL_TABS;
-        my $tree = trmnl_tree_read(\@lines, \$panes, 0) or return;
-        my @leaves = trmnl_leaves($tree);
-        return unless $focus < @leaves;
+        return if $numbers{$number}++ || @tabs >= 9;
+        my $tree = trmnl_tree_read(\@lines, \$panes, 0, \@folders) or return;
+        return unless $focus < trmnl_tree_panes($tree);
         push @tabs, { number => 0 + $number, focus => 0 + $focus, tree => $tree };
     }
     return unless $at < @tabs;
-    return { at => 0 + $at, tabs => \@tabs };
+    return { at => 0 + $at, tabs => \@tabs, folders => \@folders };
 }
 
+sub trmnl_tree_panes { my ($node) = @_; return $node->{split} ? trmnl_tree_panes($node->{a}) + trmnl_tree_panes($node->{b}) : 1 }    # how many panes a saved tree holds
+
 sub trmnl_tree_read {                     # one tree of the saved lines, taken from their front: a split and its two parts, or a pane; nothing past $TRMNL_PANES panes
-    my ($lines, $panes, $depth) = @_;
+    my ($lines, $panes, $depth, $folders) = @_;
     return if $depth >= $TRMNL_PANES || !@$lines;
     my $line = shift @$lines;
     if ($line =~ /^split (right|down) ([1-9][0-9]{0,3})$/) {
         my ($way, $share) = ($1, 0 + $2);
-        my $a = trmnl_tree_read($lines, $panes, $depth + 1) or return;
-        my $b = trmnl_tree_read($lines, $panes, $depth + 1) or return;
+        my $a = trmnl_tree_read($lines, $panes, $depth + 1, $folders) or return;
+        my $b = trmnl_tree_read($lines, $panes, $depth + 1, $folders) or return;
         return { split => $way, share => $share, a => $a, b => $b };
     }
     my ($said) = $line =~ m{^pane (-|/[A-Za-z0-9/._~+%-]{0,3071})$} or return;
     return if ++$$panes > $TRMNL_PANES;
+    push @$folders, undef;
     return { cwd => undef } if $said eq '-';
     (my $cwd = $said) =~ s/%([0-9A-F]{2})/chr hex $1/ge;
     return unless $cwd =~ m{\A/[^\x00-\x1f\x7f]{0,1023}\z};
+    $folders->[-1] = $cwd;
     return { cwd => $cwd };
 }
 
@@ -14918,7 +14596,7 @@ var TRMNL_SHORTCUTS = { 'c \\': 'split-right', 'cs d': 'split-down', 'cs w': 'cl
 var TRMNL_NAMED_KEYS = { 123: 'left', 124: 'right', 125: 'down', 126: 'up', 116: 'pageup', 121: 'pagedown' }, TRMNL_KEY_GLYPHS = { left: 0xF702, right: 0xF703, down: 0xF701, up: 0xF700, pageup: 0xF72C, pagedown: 0xF72D };
 var trmnlOffered = [], trmnlHand = null;
 function trmnlMethods(methods) {    // the methods of LzrprfLaid, with the terminal's own added
-    methods['scrollWheel:'] = { types: ['void', ['id']], implementation: function (event) { if (!trmnlWheeled(event)) { canvas.nextResponder.scrollWheel(event); try { momentumMore(event); } catch (lost) { } } } };    // OBSERVABILITY-EXEMPT(the extra of a momentum move left out is the system's own move alone)    // on any other page the wheel goes where it always went
+    methods['scrollWheel:'] = { types: ['void', ['id']], implementation: function (event) { if (!trmnlWheeled(event)) { canvas.nextResponder.scrollWheel(event); try { momentumMore(event); } catch (lost) { } try { snapScrolled(event); } catch (lost) { } } } };    // OBSERVABILITY-EXEMPT(the extra of a momentum move left out is the system's own move alone)    // on any other page the wheel goes where it always went
     var pressed = methods['mouseDown:'].implementation, typed = methods['keyDown:'].implementation;
     methods['mouseDown:'] = { types: ['void', ['id']], implementation: function (event) { trmnlDragSaid = ''; trmnlPressAt = Date.now(); pressed(event); } };    // a press starts a selection afresh, and is the press a copy of LZRCHT's answers [C32]
     methods['mouseDragged:'] = { types: ['void', ['id']], implementation: function (event) { trmnlDragged(event); } };
@@ -15161,7 +14839,7 @@ sub trmnl_started {                       # a pane's container, started and said
         return (undef, 'the system did not say that its container holds');
     }
     fcntl($_, POSIX::F_SETFL(), O_NONBLOCK) for $to, $from;
-    my $t = { box => $box, to => $to, from => $from, feed => "=seal $seal\n", heard => '', keys => '', size => [0, 0], laid => undef, head => [], rows => [], tally => [], asked => {}, tail => "", ckm => 0, cwd => $cwd, mtail => '', mouse => 0, sgr => 0, pressed => 0 };    # its size is told once it is laid out (sub trmnl_layout)
+    my $t = { box => $box, to => $to, from => $from, feed => "=seal $seal\n", heard => '', keys => '', size => [0, 0], laid => undef, head => [], rows => [], tally => [], asked => {}, tail => "", ckm => 0, cwd => $cwd, mtail => '', mouse => 0, sgr => 0, pressed => 0 };    # its size is told once the workspace lays it out (sub trmnl_ws_line)
     return $t;
 }
 
@@ -15240,7 +14918,7 @@ sub trmnl_input {
     return cht_input($what) if $TABS[$TAB]{cht};    # [C32] the wheel in LZRCHT's tab, which takes the terminal's part of the window
     my $w = $TABS[$TAB]{trmnl} or return;
     return trmnl_pressed($TABS[$TAB], $what) if $what =~ /^(?:click|drag|context|menu|tkey) /;
-    my $t = trmnl_shown_tab($w)->{focus};
+    my $t = trmnl_focus($w) or return;
     return trmnl_viewed($t, $what) if $what =~ /^(?:wheel|copy|paste|pastelong)(?: |\z)/ || $what =~ /^key Page(?:Up|Down) shift$/;
     return unless $t->{master};
     my $bytes;
@@ -15258,7 +14936,7 @@ sub trmnl_input {
     trmnl_keys($t);
 }
 
-sub trmnl_viewed {                        # [C29] looking back, copying, pasting: the container is told, and only a paste reaches the shell (a press and a drag that select: sub trmnl_clicked)
+sub trmnl_viewed {                        # [C29] looking back, copying, pasting: the container is told, and only a paste reaches the shell (a press and a drag that select: the workspace's answer, sub trmnl_ws_line)
     my ($t, $what) = @_;
     return if $t->{ended};
     my $page = ($t->{size}[1] || 2) - 1;
@@ -15312,7 +14990,7 @@ sub trmnl_titled {                        # [C29] a title a program set: its pan
     utf8::encode($title);
     return 1 if $title eq ($t->{title} // '');
     $t->{title} = length $title ? $title : undef;
-    $t->{fresh} = 1;                      # the strip drawn again with it
+    trmnl_ws_tell($tab->{trmnl}, "n $t->{id}" . (length $title ? " $title" : '')) if $tab->{trmnl} && $t->{id};    # the workspace draws the strip again with it
     trmnl_retitled($tab);
     return 1;
 }
@@ -15369,8 +15047,8 @@ sub trmnl_gone {                          # a pane's shell ended: the pane close
     ended($t->{shell}, 1);
     delete @$t{qw(master shell)};
     @$t{qw(keys gone)} = ('', 1);
-    my @panes = trmnl_panes($tab->{trmnl});
-    return trmnl_pane_closed($tab, $t) if @panes > 1;
+    trmnl_ws_tell($tab->{trmnl}, "e $t->{id}") if $t->{id};    # the workspace closes the pane, unless it is the last
+    return if trmnl_panes($tab->{trmnl}) > 1;
     my $note = "\r\n\e[2m[the shell ended]\e[m";
     trmnl_send($t, 'o ' . length($note) . "\n$note");
     $tab->{says} = 'The shell ended. Close this tab, or open LZRTRMNL again from the home page.';
@@ -15455,7 +15133,7 @@ sub trmnl_shown {                         # a terminal's tab chosen: laid out at
     my ($tab) = @_;
     my $w = $tab->{trmnl};
     window('address LZRTRMNL');
-    trmnl_layout($w);
+    trmnl_relaid($tab);
     trmnl_retitled($tab);
     ($w->{list}) = trmnl_composed($w);
     window("page $TAB", @{ $w->{list} }, '.');
@@ -15478,17 +15156,19 @@ sub trmnl_pane_end {                      # one pane ended: its shell's group hu
 
 sub trmnl_lost {                          # a pane's container ended or went wrong: that pane closes, and the terminal with it when it was the last pane
     my ($tab, $t, $why) = @_;
-    my @panes = trmnl_panes($tab->{trmnl});
-    return trmnl_end($tab, $why) if @panes <= 1;
+    my $w = $tab->{trmnl};
+    return trmnl_end($tab, $why) if trmnl_panes($w) <= 1;
     noted("a pane of LZRTRMNL ended: $why");
     aside("A pane of LZRTRMNL ended: $why.") if $tab == $TABS[$TAB];
-    trmnl_pane_closed($tab, $t);
+    trmnl_pane_end($t);
+    delete $w->{panes}{ $t->{id} };
+    trmnl_ws_tell($w, "- $t->{id}");    # the workspace takes it out of its tab
 }
 
 sub trmnl_end {                           # a terminal ended: every pane's shell hung up and its container ended
     my ($tab, $why) = @_;
     my $w = delete $tab->{trmnl} or return;
-    trmnl_pane_end($_) for trmnl_panes($w);
+    trmnl_pane_end($_) for trmnl_panes($w), $w->{ws};
     noted("LZRTRMNL ended: $why");
     $tab->{says} = "LZRTRMNL ended: $why.";
     return unless $tab == $TABS[$TAB];
@@ -15507,11 +15187,21 @@ sub trmnl_select {                        # the panes' descriptors, for the wait
         vec($$writable, fileno $t->{to}, 1) = 1 if length $t->{feed};
         vec($$writable, fileno $t->{master}, 1) = 1 if $t->{master} && length $t->{keys};
     }
+    for my $ws (map { $_->{trmnl}{ws} } grep { $_->{trmnl} } @TABS) {    # each terminal's workspace
+        next if $ws->{ended};
+        vec($$ready, fileno $ws->{from}, 1) = 1;
+        vec($$writable, fileno $ws->{to}, 1) = 1 if length $ws->{feed};
+    }
 }
 
 sub trmnl_heard {                         # what the wait of sub hear found ready, for each pane; each terminal drawn once for all it read
     my ($ready, $writable) = @_;
     for my $tab (grep { $_->{trmnl} } @TABS) {
+        my $ws = $tab->{trmnl}{ws};
+        trmnl_fed($ws) if !$ws->{ended} && vec($writable, fileno $ws->{to}, 1);
+        trmnl_ws_read($tab, $tab->{trmnl}) if !$ws->{ended} && vec($ready, fileno $ws->{from}, 1);
+        trmnl_end($tab, "its workspace ended: $ws->{lost}") if $tab->{trmnl} && $ws->{lost};
+        next unless $tab->{trmnl};
         for my $t (trmnl_panes($tab->{trmnl})) {
             next if $t->{ended} || !$tab->{trmnl};
             trmnl_fed($t) if vec($writable, fileno $t->{to}, 1);
@@ -15524,7 +15214,7 @@ sub trmnl_heard {                         # what the wait of sub hear found read
     }
 }
 
-sub trmnl_fds { return map { grep { defined } @$_{qw(to from master)} } trmnl_all() }    # for a copy of lzrprf that goes on as perl: it lets go of every terminal, so their ends are lzrprf's alone
+sub trmnl_fds { return map { grep { defined } @$_{qw(to from master)} } trmnl_all(), map { $_->{trmnl}{ws} } grep { $_->{trmnl} } @TABS }    # for a copy of lzrprf that goes on as perl: it lets go of every terminal, so their ends are lzrprf's alone
 # A question, in lzrprf's strip of the window, with two buttons, or with one
 # where there is nothing to choose. The first
 # button is always the one that fetches, sends, replaces and keeps nothing, or
@@ -16803,6 +16493,7 @@ function told(word, rest) {    // the one seam each line of lzrprf reaches (hear
     else if (rest == 'off') { linkId = null; linkSaid = ''; }
     else if ((m = /^said (.{1,300})$/.exec(rest))) { linkSaid = m[1]; linkSaidAt = Date.now(); }
     else if ((m = /^shot ([0-9a-f]{16,32}) (page|window)$/.exec(rest))) { linkShot(m[1], m[2]); }
+    else if (rest == 'welcome close' && modalOpen && modalKind == 'big' && /^Welcome to /.test(panelTitle.stringValue.js)) { closeModal(); say('welcomed'); }    // ticket 1596: the studio's press while the welcome card shows is its Got it
     linkPlaced();
     if (cogOpen) cogPlaced();
 }
@@ -16828,8 +16519,7 @@ function linkShot(nonce, which) {    // the window's own drawing of itself, or o
     var png = null;
     if (which == 'page' && canvas && !canvas.hidden) {
         var r = canvas.visibleRect, rep = canvas.bitmapImageRepForCachingDisplayInRect(r);
-        if (rep && !rep.isNil()) { canvas.cacheDisplayInRectToBitmapImageRep(r, rep); layersDrawnOn(rep, canvas, r); png = rep.representationUsingTypeProperties(4, $({})); }    // 4: PNG
-        if (png && (png.isNil() || png.length > SUPPORT_PICTURE_MOST)) png = null;
+        if (rep && !rep.isNil()) { canvas.cacheDisplayInRectToBitmapImageRep(r, rep); layersDrawnOn(rep, canvas, r); png = pictureSmall(rep, r); }    // ticket 1596: shrunk until it is one lzrprf sends, never the window instead
     }
     if (!png) png = windowPicture();
     if (shotGeo) say('link shotgeo ' + shotGeo);    // Ticket #1577: the placing of the layers in this picture
@@ -18046,7 +17736,7 @@ function named(bold, italic, fixed) {
 function laid(lines, first) {
     var previous = again ? sheet : null, old = previous || sheet;    // old: the page drawn until now, whose bitmaps a new page takes where a tile's place and rows are the same (a reload, a step within one site)
     if (!previous || Object.keys(inks).length > 256 || Object.keys(typefaces).length > 256) { inks = {}; typefaces = {}; }    // reuse ordinary pages; a changing page retains at most one checked frame plus 256 cached looks
-    var size = /^L(\d+)x(\d+)$/.exec(lines[first]), next = { wide: +size[1], high: +size[2], ops: [], tiles: Object.create(null), saved: Object.create(null), buckets: {}, spanning: [] }, characters = 0;
+    var size = /^L(\d+)x(\d+)$/.exec(lines[first]), next = { wide: +size[1], high: +size[2], ops: [], tiles: Object.create(null), saved: Object.create(null), buckets: {}, spanning: [], snaps: [] }, characters = 0;
     var grey = $.NSColor.colorWithWhiteAlpha(0.55, 0.4), kept = {}, roundNext = null;    // the tiles of this page, by number: [wide, high, bitmap]
     for (var at = first + 1; at < lines.length; at++) {
         var line = lines[at], kind = line.charAt(0), saved = previous && previous.saved && previous.saved[line], roundFor = roundNext; if (kind != 'Q') roundNext = null;    // a rounded edge is for the very next line alone
@@ -18054,6 +17744,7 @@ function laid(lines, first) {
         var n = kind == 'X' ? line.slice(1).split(',', 3).map(Number) : line.slice(1).split(',').map(Number);
         if (kind == 'R') next.ops.push([n[1], n[3], 'R', n[0], n[2], colour(line.split(',')[4])]);    // [top, height, kind, left, width, what draws it, ...]
         else if (kind == 'G') next.ops.push([n[1], n[3], 'G', n[0], n[2], grey]); else if (kind == 'N') next.ops.push(roundedOp(namedOp(line, grey, next, old), roundFor)); else if (kind == 'Q') roundNext = n;    // a picture placed by its name, cut to the rounded edge a Q line before it gave (28-window-pointer.pl)
+        else if (kind == 'S') next.snaps.push(n);    // a scroll snap area: alignment, mandatory, top, height (snapRested)
         else if (kind == 'V') next.ops.push([n[1], n[3], 'V', n[0], n[2], n[4]]);    // a video's place and its number: a play mark over its poster, drawn by videoMark, and the video once clicked
         else if (kind == 'M' || kind == 'K') {
             var s = kind == 'K' && n[5] == 2 ? 2 : 1, height = kind == 'M' ? n[5] : n[4] * s, rows = lines.slice(at + 1, at + 1 + height), before = old && old.tiles && old.tiles[line];
@@ -18066,7 +17757,7 @@ function laid(lines, first) {
         }
         else if (kind == 'J') next.ops.push([n[2], kept[n[0]][1], 'M', n[1], kept[n[0]][0], kept[n[0]][2]]);    // a placed tile draws the bitmap of its K: 32 bitmaps at most, however often they are placed
         else if (kind == 'X') {
-            var parts = line.slice(1).split(','), text = parts.slice(5).join(','), high = n[2], look = face(parts[3].charCodeAt(0) - 64, high, parts[4]);
+            var parts = line.slice(1).split(','), text = parts.slice(5).join(','), high = n[2], hex = parts[4].split('~'), flags = parts[3].charCodeAt(0) - 64, look = face(flags, high, hex[0], hex[1] ? spacing(flags, high, hex[0], text, Number(hex[1])) : 0);
             characters += text.length;
             next.ops.push([n[1] - high * 1.25, high * 1.75, 'X', n[0], 0, $(text), look[0], n[1] - look[1], text]);    // drawn from its top: its baseline is the font's ascent below that; the text as it is, for Find
         } else throw 'a laid page holds a line of another kind';
@@ -19214,20 +18905,18 @@ function supportAbout() {
         + 'No address of a page besides what that picture shows, no history, no name of this Mac or of you. That host sees your internet address, as every site does.';
 }
 function windowPicture() {    // the window's own drawing of itself, at one pixel a point, made smaller until its PNG is one lzrprf sends; null when none is
-    var r = root.bounds, big = root.bitmapImageRepForCachingDisplayInRect(r);
-    if (!big || big.isNil()) return null;
-    var localPane = inspectUI && inspectUI.pane, locallyHidden = localPane && localPane.hidden;
-    if (localPane) localPane.hidden = true;
+    var r = root.bounds, big = root.bitmapImageRepForCachingDisplayInRect(r); if (!big || big.isNil()) return null;
+    var localPane = inspectUI && inspectUI.pane, locallyHidden = localPane && localPane.hidden; if (localPane) localPane.hidden = true;
     try { root.cacheDisplayInRectToBitmapImageRep(r, big); var c = big.colorAtXY(Math.round(r.size.width / 2), 12), ink = c && !c.isNil() ? [c.redComponent, c.greenComponent, c.blueComponent].map(function (n) { return ('0' + Math.round(n * 255).toString(16)).slice(-2); }).join('') : '-'; layersDrawnOn(big, root, r); shotGeo += ' ' + ink; }    // Ticket #1577: the window's own top, as cacheDisplay drew it, before the layers
     finally { if (localPane) localPane.hidden = locallyHidden; }
+    return pictureSmall(big, r);
+}
+function pictureSmall(big, r) {    // a picture of r drawn at one pixel a point, made smaller until its PNG is one lzrprf sends; null when none is
     for (var scale = 1; scale >= 0.25; scale /= 2) {
         var w = Math.max(1, Math.round(r.size.width * scale)), h = Math.max(1, Math.round(r.size.height * scale));
-        var rep = $.NSBitmapImageRep.alloc.initWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBytesPerRowBitsPerPixel(null, w, h, 8, 4, true, false, $('NSDeviceRGBColorSpace'), 0, 0);
-        if (!rep || rep.isNil()) return null;
-        $.NSGraphicsContext.saveGraphicsState;
-        $.NSGraphicsContext.currentContext = $.NSGraphicsContext.graphicsContextWithBitmapImageRep(rep);
-        big.drawInRect($.NSMakeRect(0, 0, w, h));
-        $.NSGraphicsContext.restoreGraphicsState;
+        var rep = $.NSBitmapImageRep.alloc.initWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBytesPerRowBitsPerPixel(null, w, h, 8, 4, true, false, $('NSDeviceRGBColorSpace'), 0, 0); if (!rep || rep.isNil()) return null;
+        var was = $.NSGraphicsContext.currentContext; $.NSGraphicsContext.setCurrentContext($.NSGraphicsContext.graphicsContextWithBitmapImageRep(rep));    // ticket 1577: the setter, as a class property assigned in JXA is never set, and every picture was drawn into nothing (a clear PNG)
+        try { big.drawInRect($.NSMakeRect(0, 0, w, h)); } finally { $.NSGraphicsContext.currentContext.flushGraphics; $.NSGraphicsContext.setCurrentContext(was); }
         var png = rep.representationUsingTypeProperties(4, $({}));    // 4: PNG
         if (png && !png.isNil() && png.length > 0 && png.length <= SUPPORT_PICTURE_MOST) return png;
     }
@@ -19237,16 +18926,16 @@ var shotGeo = '';    // Ticket #1577: how the last picture placed the layers, sa
 function layersDrawnOn(rep, view, r) {    // Ticket #1545: a page kept running is drawn by its layers, which cacheDisplay leaves out (it draws views, not layers); they are laid over the picture of view's rect r as the window shows them
     if (!layerHost || layerHost.hidden || !layerRoot || !canvas || canvas.hidden) { shotGeo = 'none'; return; }
     var v = canvas.visibleRect, d = canvas.convertRectToView(v, view), h = layerHost.convertRectToView(layerHost.bounds, view), up = function (q) { return view.isFlipped ? r.size.height - (q.origin.y - r.origin.y) - q.size.height : q.origin.y - r.origin.y; };    // a rect's bottom in the picture's own y, which grows upwards
-    var w = function (n) { return Math.round(n); }, H = layerRoot.bounds.size.height;
+    var w = function (n) { return Math.round(n); }, H = layerRoot.bounds.size.height, turn = !layerRoot.geometryFlipped;    // on screen AppKit's flipped view turns the tree; drawn alone it would come out upside down, so it is flipped for the draw and set back
     shotGeo = [view.isFlipped ? 'f' : 'u', layerRoot.geometryFlipped ? 'f' : 'u', w(v.origin.y), w(v.size.height), w(h.origin.y), w(h.size.height), w(H), w(canvas.bounds.size.height), w(r.size.height)].join(' ');
-    $.NSGraphicsContext.saveGraphicsState;
+    var was = $.NSGraphicsContext.currentContext;
     try {
-        $.NSGraphicsContext.currentContext = $.NSGraphicsContext.graphicsContextWithBitmapImageRep(rep);
+        $.NSGraphicsContext.setCurrentContext($.NSGraphicsContext.graphicsContextWithBitmapImageRep(rep)); if (turn) layerRoot.geometryFlipped = true;    // ticket 1577: the setter (see windowPicture)
         $.NSBezierPath.clipRect($.NSMakeRect(d.origin.x - r.origin.x, up(d), d.size.width, d.size.height));
         var move = $.NSAffineTransform.transform;    // the layers' bounds laid on where their own view is, not where the page's view is: the two part when the view was not fitted again
         move.translateXByYBy(h.origin.x - r.origin.x, up(h) + h.size.height - H); move.concat;
         layerRoot.renderInContext($.NSGraphicsContext.currentContext.CGContext);
-    } finally { $.NSGraphicsContext.restoreGraphicsState; }
+    } finally { $.NSGraphicsContext.currentContext.flushGraphics; $.NSGraphicsContext.setCurrentContext(was); if (turn) layerRoot.geometryFlipped = false; }
 }
 function supportOpened() {
     if (!takes()) return;
@@ -20979,8 +20668,18 @@ function colour(hex) {
     return inks[hex];
 }
 
-function face(flags, size, hex) {
-    var key = flags + ' ' + size + ' ' + hex;
+// Ticket 1595: a letter-spaced run is one X line whose last character begins span px right of its first. The
+// kern that puts it there in this face is spread evenly after each character, as letter-spacing is.
+function spacing(flags, size, hex, text, span) {
+    var chars = Array.from(text);
+    if (chars.length < 2) return 0;
+    var natural = $(chars.slice(0, -1).join('')).sizeWithAttributes(face(flags, size, hex, 0)[0]).width;
+    return Math.round((span - natural) / (chars.length - 1) * 100) / 100;
+}
+
+function face(flags, size, hex, kern) {
+    kern = kern || 0;
+    var key = flags + ' ' + size + ' ' + hex + ' ' + kern;
     if (!typefaces[key]) {
         var how = $.NSMutableDictionary.alloc.init, one = $.NSFont.fontWithNameSize($(named(flags & 1, flags & 2, flags & 4)), size);
         if (one.isNil()) one = $.NSFont.systemFontOfSize(size);
@@ -20988,6 +20687,7 @@ function face(flags, size, hex) {
         how.setObjectForKey(colour(hex), $.NSForegroundColorAttributeName);    // a link too: the page chose its colour, and a white link on a blue button stays white
         if (flags & 8) how.setObjectForKey($.NSNumber.numberWithInt(1), $.NSUnderlineStyleAttributeName);
         if (flags & 16) how.setObjectForKey($.NSNumber.numberWithInt(1), $.NSStrikethroughStyleAttributeName);    // line-through (laid.rs looks 16)
+        if (kern) how.setObjectForKey($.NSNumber.numberWithDouble(kern), $.NSKernAttributeName);    // a letter-spaced run (sub spacing)
         typefaces[key] = [how, one.ascender];
     }
     return typefaces[key];
@@ -21394,6 +21094,43 @@ function momentumMore(event) {
     if (y == at.y) return;
     clip.scrollToPoint($.NSMakePoint(at.x, y)); scroll.reflectScrolledClipView(clip);
 }
+// Ticket 1590, CSS Scroll Snap 1: the browser writes the page's snap areas as S lines (alignment 0 start, 1 center,
+// 2 end; mandatory 1 or proximity 0; top and height, page px). When a scroll of the page ends (a fling's momentum
+// ends, or the fingers lift and no fling follows, or a wheel's clicks stop), the page glides to the snap position
+// nearest where it stopped: always when mandatory, within a third of the view when proximity (§6, as the engine's
+// motion/scroll.rs choose_snap). An area taller than the view holds every place inside it. A new scroll stops a glide.
+var SNAP_QUIET = 0.12, SNAP_MS = 220;    // DECLARED(120 ms: past the gap between fingers lifting and a fling's first momentum move, and between a wheel's clicks; 220 ms: a glide short enough to read as the scroll settling)
+var snapTimer = null, snapGlide = null;
+function snapScrolled(event) {
+    if (!sheet || !sheet.snaps || !sheet.snaps.length || !scroll.documentView.isEqual(canvas)) return;
+    if (snapGlide) { snapGlide.timer.invalidate; snapGlide = null; }
+    if (snapTimer) { snapTimer.invalidate; snapTimer = null; }
+    var ended = 8, momentum = event.momentumPhase, phase = event.phase;    // NSEventPhaseEnded
+    if (momentum && momentum != ended) return;    // a fling still moving
+    if (!momentum && phase && phase != ended) return;    // the fingers still on
+    snapTimer = $.NSTimer.scheduledTimerWithTimeIntervalTargetSelectorUserInfoRepeats(momentum == ended ? 0.01 : SNAP_QUIET, hand, 'snapRest:', $(), false);
+}
+function snapRested() {
+    snapTimer = null;
+    if (!sheet || !sheet.snaps || !sheet.snaps.length || !scroll.documentView.isEqual(canvas)) return;
+    var clip = scroll.contentView, at = clip.bounds.origin, scale = canvas.frame.size.height / Math.max(1, sheet.high);
+    var view = clip.bounds.size.height / scale, most = Math.max(0, sheet.high - view), from = at.y / scale, best = null, mandatory = false;
+    sheet.snaps.forEach(function (s) {
+        var p = s[0] == 1 ? s[2] + s[3] / 2 - view / 2 : s[0] == 2 ? s[2] + s[3] - view : s[2];
+        if (s[3] > view && from >= s[2] && from + view <= s[2] + s[3]) p = from;
+        p = Math.max(0, Math.min(most, p)); mandatory = mandatory || s[1] == 1;
+        if (best === null || Math.abs(p - from) < Math.abs(best - from)) best = p;
+    });
+    if (best === null || Math.abs(best - from) < 0.5 || (!mandatory && Math.abs(best - from) > view / 3)) return;
+    snapGlide = { from: at.y, to: best * scale, began: Date.now(), timer: $.NSTimer.scheduledTimerWithTimeIntervalTargetSelectorUserInfoRepeats(1 / 60, hand, 'snapGlided:', $(), true) };
+}
+function snapGlided() {
+    var g = snapGlide, clip = scroll.contentView;
+    if (!g) return;
+    var t = Math.min(1, (Date.now() - g.began) / SNAP_MS), eased = 1 - Math.pow(1 - t, 3);
+    clip.scrollToPoint($.NSMakePoint(clip.bounds.origin.x, g.from + (g.to - g.from) * eased)); scroll.reflectScrolledClipView(clip);
+    if (t >= 1) { g.timer.invalidate; snapGlide = null; }
+}
 busyClass({ name: 'LzrprfLaid', superclass: 'NSView', methods: pointerMethods(trmnlMethods({    // and a terminal's wheel, drag, copy and paste [C29], and the pointer's moves, release and cursor (28-window-pointer.pl)
     // A laid page is measured from its top, as the application laid it out. It has no menu of its own.
     'isFlipped': { implementation: function () { return true; } },
@@ -21603,6 +21340,8 @@ busyClass({ name: 'LzrprfHand', superclass: 'NSObject', methods: {
     'log:': { types: ['void', ['id']], implementation: function (sender) { logPressed(); } },
     'techs:': { types: ['void', ['id']], implementation: function (sender) { flyNext = { icon: secureTech, at: Date.now(), box: boxOf(secureTech.convertRectToView(secureTech.bounds, root)) }; techToggled(); } },
     'flown:': { types: ['void', ['id']], implementation: function (timer) { try { flew(Date.now()); } catch (fault) { flightEnded(); } } },
+    'snapRest:': { types: ['void', ['id']], implementation: function (timer) { snapRested(); } },
+    'snapGlided:': { types: ['void', ['id']], implementation: function (timer) { try { snapGlided(); } catch (fault) { timer.invalidate; snapGlide = null; } } },
     'tor:': { types: ['void', ['id']], implementation: function (sender) { torPressed(); } },
     'tool:': { types: ['void', ['id']], implementation: function (sender) { toolPressed(); } },
     'toolCopy:': { types: ['void', ['id']], implementation: function (sender) { toolCopied(); } },

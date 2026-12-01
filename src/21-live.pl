@@ -120,10 +120,14 @@ sub live_turn {
 # anything else (src/page/scripted.rs):
 #
 #   =fetch METHOD BODYLEN TYPE [DEST] URL   then exactly BODYLEN bytes of its body
-#       METHOD   GET, HEAD or POST
+#       METHOD   GET, HEAD or POST, or OPTIONS for the engine's CORS preflight
+#                (ticket 1603: yle.fi's news below its first views comes by a
+#                JSON POST to another host, preflighted first)
 #       BODYLEN  0 to $LIVE_FETCH_UP, and 0 for GET and HEAD
 #       TYPE     "-", or for a POST one of text/plain,
-#                application/x-www-form-urlencoded and application/json
+#                application/x-www-form-urlencoded and application/json; for
+#                OPTIONS the method asked for, then ":" and the header names
+#                asked for when there are any (no cookie goes with it)
 #       DEST     what the answer is for: data, script, module, worker,
 #                frame or image; a line without it is data, as before [C26]
 #       URL      printable, at most 8192 bytes
@@ -274,8 +278,8 @@ sub live_fetched {                        # [C19]
     if (substr($line, 0, 6) eq '=soon ') { return if $live->{kept_app}; $line =~ m{^=soon (script|image|data) ([\x21-\x7e]{1,8192})$} or return live_end($live, 'it wrote a line of no form'); return prefetch_soon($live, $1, $2) }
     return kept_app_fetched($live, $line, $body, $auth) if $live->{kept_app};
     return live_replied($live, 0, '', '') if $live->{home};    # the local home has no network door, including absolute script requests    # [C26]
-    my ($method, $size, $type, $dest, $as, $to) = $line =~ m{^=fetch (GET|HEAD|POST) (0|[1-9][0-9]{0,5}) (-|text/plain|application/x-www-form-urlencoded|application/json) (?:(data|script|module|worker|frame|image) )?(?:as ([a-z]{1,16}) )?([\x21-\x7e]{1,8192})$} or return live_end($live, 'it wrote a line of no form');
-    return live_end($live, 'it wrote a line of no form') if $method ne 'POST' && ($size || $type ne '-');
+    my ($method, $size, $type, $dest, $as, $to) = $line =~ m{^=fetch (GET|HEAD|POST|OPTIONS) (0|[1-9][0-9]{0,5}) (-|text/plain|application/x-www-form-urlencoded|application/json|[A-Z]{1,16}(?::[a-z0-9!#\$%&'*+.^_\x60|~,-]{1,1024})?) (?:(data|script|module|worker|frame|image) )?(?:as ([a-z]{1,16}) )?([\x21-\x7e]{1,8192})$} or return live_end($live, 'it wrote a line of no form');
+    return live_end($live, 'it wrote a line of no form') if $method eq 'OPTIONS' ? $size || $type !~ /\A[A-Z]/ : $type =~ /\A[A-Z]/ || $method ne 'POST' && ($size || $type ne '-');    # ticket 1603: a CORS preflight names the method and header names it asks for, and nothing else carries that
     $dest //= 'data';                     # [C26] a line of an application from before the destination word
     return live_end($live, 'it wrote a line of no form') if defined $as && !identity_word($as);    # [C7] D19: an identity lzrprf holds no header set for is no request at all
     my ($url, $host) = address($to);
@@ -333,7 +337,7 @@ sub live_fetched {                        # [C19]
     }
     if (!$why) { my $shield = shield_said($url); $why = shield_why($shield) if $shield ne 'allow' }    # [C28] before any DNS lookup, including requests while a page is still being read
     my $where;
-    my $sent_ask = { method => $method, type => $type, body => $body, origin => $host eq $live->{host} ? undef : "https://$live->{host}", cookie => scalar(sso_cookie($url, $live->{host})), top => $allowed eq 'sandbox' ? undef : $live->{url}, as => $as, dest => $dest, from => $live->{host} };
+    my $sent_ask = { method => $method, type => $type, body => $body, origin => $host eq $live->{host} ? undef : "https://$live->{host}", cookie => $method eq 'OPTIONS' ? undef : scalar(sso_cookie($url, $live->{host})), top => $allowed eq 'sandbox' || $method eq 'OPTIONS' ? undef : $live->{url}, as => $as, dest => $dest, from => $live->{host} };
     prefetch_go($url, $live->{url}) if !$why && $dest =~ /^(?:script|module)$/;    # [C19] its first external script shows the page runs them: the others it names are fetched ahead now
     my @ahead = $why ? () : prefetch_take($url, $sent_ask, $live->{until});    # [C19] this very request, fetched ahead while the page was read (sub prefetch_begin): judged, looked up and written down before it was made
     timed(join q{ }, "asked $$", @ahead ? "ahead" : "now", $dest // "plain", $host eq $live->{host} ? "own" : "other", $url =~ m{([A-Za-z0-9.-]{1,24})\z}) if $TIMED;    # "lzrprf try" with "times": which of the page's requests were here already (scripts/load-timeline.pl)
@@ -345,7 +349,7 @@ sub live_fetched {                        # [C19]
     ($got, $from) = @ahead[0, 2] if @ahead && !$why;
     if (!$why && !@ahead) {
         record("$url -> lzrprf connects " . ($TOR_WANTED ? "through Tor, one circuit for $host" : 'to the first that answers of: ' . join(', ', map { $_->{text} } @$where)), $kept) or return live_replied($live, 0, '', '');    # [C5] written down first, connected second
-        ($got, $why, $from) = fetch($url, $where, { method => $method, type => $type, body => $body, origin => $host eq $live->{host} ? undef : "https://$live->{host}", cookie => scalar(sso_cookie($url, $live->{host})), top => $allowed eq 'sandbox' ? undef : $live->{url}, as => $as, dest => $dest, from => $live->{host} });    # [C6] [C7] cookies only of a provider you connected, and only from a page of that provider's own family (sub sso_cookie)
+        ($got, $why, $from) = fetch($url, $where, { method => $method, type => $type, body => $body, origin => $host eq $live->{host} ? undef : "https://$live->{host}", cookie => $method eq 'OPTIONS' ? undef : scalar(sso_cookie($url, $live->{host})), top => $allowed eq 'sandbox' || $method eq 'OPTIONS' ? undef : $live->{url}, as => $as, dest => $dest, from => $live->{host} });    # [C6] [C7] cookies only of a provider you connected, and only from a page of that provider's own family (sub sso_cookie)
         prefetch_keep($url, $sent_ask, $got, $from) if !$why && $allowed eq 'sandbox' && !$live->{until};    # [C19] kept for the page's next layout in this visit, only while it is read
     }
     sso_heard($url, $got, $live->{host}) unless $why;    # [C7] as in visit, for a page of the provider's own family alone

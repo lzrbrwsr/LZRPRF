@@ -673,6 +673,12 @@ if ($kind eq 'spin') { 1 while 1 }
 
 if ($ENV{LZRPRF_TOOL}) {
     my @in = <STDIN>;
+    if (($in[0] // '') =~ /\A=(bookmarks|profiles|heads) /) {    # [C15] the bookmarks module's questions: a file the test wrote as "standin" and the answer's lines is answered with those lines, any other file as no file of its kind; the stand-in knows no browser's format, as lzrprf knows none
+        my ($word, $rest) = ($1, join '', @in[1 .. $#in]);
+        if ($word eq 'heads') { my $i = 0; print "=heads\n"; while ($rest =~ /\G(\d+)\n/gc) { my $head = substr($rest, pos($rest), $1); pos($rest) += $1; print 'head ', $i++, ' ', ($head =~ /\Astandin\n/ ? 1 : 0), "\n" } print "end\n"; exit 0 }
+        print "=$word\n", ($rest =~ /\Astandin\n(.*)\z/s ? $1 : ''), "end\n";
+        exit 0;
+    }
     if ("@in" eq "=identity\n") { print "identity safari provider.test\nidentity Safari site.test\nidentity chrome site.test\nidentity safari -bad.test\nidentity safari site.test extra\n"; exit 0 }    # [C7] D19: the stand-in's compatibility identity table, one family host and four lines of no form
     if (grep { /^job gui test\.badform / } @in) { print "title Standin\nbogus line\n"; exit 0 }
     print "title Standin\nwords Words of the stand-in.\nhead Found\nbutton sense Look\nbutton act Off\nbutton undo On\n";
@@ -722,7 +728,7 @@ sub given {
     while (1) {
         my $at = 0;
         $at = $+[0] if $in =~ /\A=view [0-9]+ [0-9]+(?: 2)?\n/;
-        if (substr($in, $at) =~ /\A=fonts((?: [0-9]+){8})\n/) { my ($end, @sizes) = ($+[0], split ' ', $1); $at += $end; $at += $_ for @sizes }
+        if (substr($in, $at) =~ /\A=fonts((?: [0-9]+){8}(?: [0-9]+ [0-9]+)?)\n/) { my ($end, @sizes) = ($+[0], split ' ', $1); $at += $end; $at += $_ for @sizes }
         if (length($in) >= $at && substr($in, $at) =~ /\A=sheets((?: [0-9]+)*)\n/) { my ($end, @sizes) = ($+[0], split ' ', $1); $at += $end; $at += $_ for @sizes }
         if (length($in) >= $at && substr($in, $at) =~ /\A=webfonts((?: [0-9]+)*)\n/) { my ($end, @sizes) = ($+[0], split ' ', $1); $at += $end; $at += $_ for @sizes }    # [C30]
         if (length($in) >= $at && substr($in, $at) =~ /\A=permits ([0-9]+)\n/) { $at += $+[0]; for (1 .. $1) { my $end = index($in, "\n", $at); $at = $end < 0 ? length($in) + 1 : $end + 1 } }
@@ -737,7 +743,8 @@ my $view = 'none';                         # the size of the window, the first f
 $view = "$1 $2" if $answer =~ s/\A=view ([1-9][0-9]{2,3}) ([1-9][0-9]{2,3})(?: 2)?\n//;
 print STDERR "view\t$address\t$view\n" if $kind =~ /^view/;
 my $faces = 'none';
-if ($answer =~ /\A=fonts((?: (?:0|[1-9][0-9]{0,6})){8})\n/) { require Digest::SHA; my ($at, @sizes) = ($+[0], split ' ', $1); $faces = join(' ', @sizes) . "\t" . join(' ', map { my $one = substr($answer, $at, $_); $at += $_; length($one) ? Digest::SHA::sha256_hex($one) : '-' } @sizes); substr($answer, 0, $at, '') }
+my $system = 'none';                       # [C13] the two system faces after the eight: SF Pro upright and italic
+if ($answer =~ /\A=fonts((?: (?:0|[1-9][0-9]{0,7})){8}(?: (?:0|[1-9][0-9]{0,7}) (?:0|[1-9][0-9]{0,7}))?)\n/) { require Digest::SHA; my ($at, @sizes) = ($+[0], split ' ', $1); my @sums = map { my $one = substr($answer, $at, $_); $at += $_; length($one) ? Digest::SHA::sha256_hex($one) : '-' } @sizes; $faces = join(' ', @sizes[0 .. 7]) . "\t" . join(' ', @sums[0 .. 7]); $system = @sizes == 10 ? join(' ', @sizes[8, 9]) . "\t" . join(' ', @sums[8, 9]) : 'absent'; substr($answer, 0, $at, '') }
 my $sheets = 'none';
 if ($answer =~ /\A=sheets((?: (?:0|[1-9][0-9]{0,6}))*)\n/) { require Digest::SHA; my ($at, @sizes) = ($+[0], split ' ', $1); $sheets = @sizes ? join(' ', @sizes) . "\t" . join(' ', map { my $one = substr($answer, $at, $_); $at += $_; length($one) ? Digest::SHA::sha256_hex($one) : '-' } @sizes) : 'empty'; substr($answer, 0, $at, '') }
 print STDERR "sheets\t$address\t$sheets\n" if $kind =~ /^sheets/;
@@ -1179,6 +1186,7 @@ elsif (exists $heavy{$kind}) { my $whole = $heavy{$kind}->(); utf8::encode($whol
 else { print exists $list{$kind} ? $list{$kind} : $good }
 print STDERR "answer\t$address\t", unpack('H*', $answer), "\n" if $part eq 'echo';
 print STDERR "faces\t$address\t$faces\n" if $part eq 'echo';
+print STDERR "system\t$address\t$system\n" if $part eq 'echo';
 exit 0 if $part ne 'page' || $kind;
 report 'what it is given', -p STDIN ? 'a pipe that holds a finished answer' : 'something else';
 report 'the answer of the site', $answer =~ m{^HTTP/1\.1 200 OK\r\n.*\r\n\r\nthe page of the test site\n$}s ? 'whole' : 'not whole';
@@ -2200,6 +2208,7 @@ my %about = (
     importallow => q{Verifying that a browser macOS keeps out is asked for once in the Open panel, and only its own folder is read.},
     allowpanel => q{Verifying the window's Open panel for a browser kept out, run with no window: Allow or Cancel goes back to lzrprf.},
     importfull => q{Verifying that a profile over the 1000-bookmark bound imports what fits and says how many did not.},
+    importform => q{Verifying that an answer of the application out of its form imports nothing.},
     importreader => q{Verifying that the reader's container reads the bookmark files and refuses the files beside them.},
     importwizard => q{Verifying the window's import wizard, run with no window: browser, then profile, then imported at once.},
     togglewords => q{Verifying that a toggle's words say what pressing it does now, run with no window.},
@@ -2456,9 +2465,10 @@ mkdir $face_folder or die "selftest: cannot make $face_folder: $!\n";
 for (sort keys %face_files) { open my $out, '>', "$face_folder/$_.ttf" or die "selftest: cannot write $face_folder/$_.ttf: $!\n"; binmode $out; print $out $face_files{$_}; close $out }
 symlink "$face_folder/Courier New.ttf", "$face_folder/Arial.ttf" or die "selftest: cannot make a link in $face_folder: $!\n";
 POSIX::mkfifo("$face_folder/Arial Italic.ttf", 0600) or die "selftest: cannot make a pipe in $face_folder: $!\n";
-my %face_paths = (q{"/System/Library/Fonts/Supplemental/$_.ttf"} => "'$face_folder/' . \"\$_.ttf\"");
+symlink "$face_folder/Courier New.ttf", "$face_folder/SFNS.ttf" or die "selftest: cannot make a link in $face_folder: $!\n";    # the system face as a link, and no SFNSItalic at all: both go with length 0
+my %face_paths = (q{"/System/Library/Fonts/Supplemental/$_.ttf"} => "'$face_folder/' . \"\$_.ttf\"", q{"/System/Library/Fonts/$_.ttf"} => "'$face_folder/' . \"\$_.ttf\"");
 run_of('faces', part => 'echo', lzrprf => mutant('faces', %face_paths), typed => "$t/faces", fetches => ['/faces']);
-run_of('facesfollow', part => 'echo', lzrprf => mutant('facesfollow', %face_paths, 'sysopen($in, $_, O_RDONLY | O_NOFOLLOW | O_NONBLOCK)' => 'sysopen($in, $_, O_RDONLY | O_NONBLOCK)'), typed => "$t/facesfollow", fetches => ['/facesfollow']);
+run_of('facesfollow', part => 'echo', lzrprf => mutant('facesfollow', %face_paths, 'sysopen($in, $path, O_RDONLY | O_NOFOLLOW | O_NONBLOCK)' => 'sysopen($in, $path, O_RDONLY | O_NONBLOCK)'), typed => "$t/facesfollow", fetches => ['/facesfollow']);
 run_of('deny', typed => "$t/denied", answer => 'deny');
 run_of('output', limit => 240, typed => join(',,', map { "$t/out/$_" } @unfit, @fit, @laid_unfit, @laid_fit, @stated_unfit, @stated_fit), fetches => [(map { "/out/$_" } @unfit, @fit, @laid_unfit, @laid_fit, @stated_unfit, @stated_fit), @pixel_paths]);    # about 118 pages one after another, each through the one lock on lzrprf all runs share: 22 to 49 seconds on a quiet Mac, past 90 on a busy one (release 75)
 run_of('picturesfar', typed => "$t/out/picturesfar", fetches => ['/out/picturesfar', '/out/pixgood?farhome', '/out/pixgood?far', '/out/pixgood?faraway'], prepare => sub { open my $out, '>', "$_[0]/public" or die "selftest: cannot write $_[0]/public: $!\n"; print $out "img.site.test\npictures.test\n"; close $out });    # img.site.test and pictures.test are taken for hosts on the public internet, router.site.test is not: in a try every name leads to the test site
@@ -3137,32 +3147,22 @@ run_of('profilegone', fetches => [], command => ['/usr/bin/perl', '-e', $gone_dr
 run_of('profilenone', typed => join(',,', map { "=$_" } 'profile list', 'profile open first', 'profile open abcdefabcdef', 'profile remove abcdefabcdef', 'profile remove first', "profile rename\tabcdefabcdef\tX"),
     prepare => sub { $first_state->($_[0]); $sums_before{profilenone} = tree_sums($_[0]) });
 sub put_file { my ($file, $bytes) = @_; my ($dir) = $file =~ m{\A(.*)/}; system('/bin/mkdir', '-p', $dir) == 0 or die "selftest: cannot make $dir\n"; open my $out, '>:raw', $file or die "selftest: cannot write $file: $!\n"; print $out $bytes; close $out }
-sub lz4 {                                 # an LZ4 block of these bytes, made the plain way: each next 4 bytes looked for earlier, a match taken as far as it goes; and how many matches it holds
-    my ($in) = @_;
-    my ($out, $at, $from, $len, $matches) = ('', 0, 0, length $in, 0);
-    my $more = sub { my $n = $_[0]; my $s = ''; while ($n >= 255) { $s .= chr 255; $n -= 255 } return $s . chr $n };
-    while ($at + 12 <= $len) {
-        my $found = rindex(substr($in, 0, $at), substr($in, $at, 4));
-        if ($found < 0 || $at - $found > 65535) { $at++; next }
-        my $m = 4;
-        $m++ while $at + $m < $len - 5 && substr($in, $found + $m, 1) eq substr($in, $at + $m, 1);
-        my $lit = $at - $from;
-        $out .= chr(($lit >= 15 ? 15 : $lit) << 4 | ($m - 4 >= 15 ? 15 : $m - 4)) . ($lit >= 15 ? $more->($lit - 15) : '') . substr($in, $from, $lit) . pack('v', $at - $found) . ($m - 4 >= 15 ? $more->($m - 19) : '');
-        ($at, $from) = ($at + $m, $at + $m);
-        $matches++;
-    }
-    my $lit = $len - $from;
-    return ($out . chr(($lit >= 15 ? 15 : $lit) << 4) . ($lit >= 15 ? $more->($lit - 15) : '') . substr($in, $from), $matches);
-}
-# Importing bookmarks [C15]: fixture files of each format under the run's own folder, which "lzrprf try" takes for the home folder. Nothing in them may be fetched.
-my $chrome_marks = qq({"roots":{"bookmark_bar":{"children":[{"type":"url","name":"One","url":"$t/import/one"},{"type":"folder","name":"Work","children":[{"type":"url","name":"Two","url":"$t/import/two"}]},{"type":"url","name":"Plain","url":"http://site.test/import/plain"},{"type":"url","name":"Three","url":"$t/import/three"},{"type":"folder","name":"Empty","children":[{"type":"folder","name":"Inner","children":[]}]}]},"other":{"children":[{"type":"url","name":"Other","url":"$t/import/other"},{"type":"folder","name":"A","children":[{"type":"folder","name":"B","children":[{"type":"folder","name":"C","children":[{"type":"url","name":"Cee","url":"$t/import/cee"},{"type":"folder","name":"D","children":[{"type":"url","name":"Deep","url":"$t/import/deep"}]}]}]}]}]},"synced":{"children":[{"type":"url","name":"Phone","url":"$t/import/phone"}]}}});
+# Importing bookmarks [C15]: fixture files under the run's own folder, which "lzrprf try" takes for the home folder. Each holds the answer the stand-in of the
+# application gives for it, in the bookmarks module's neutral lines: nothing here knows a browser's format (LZRBRWSR's src/bookmarks/tests.rs reads the browsers' own files). Nothing in them may be fetched.
+sub standin_answer { return join '', "standin\n", map { "$_\n" } @_ }    # a file the stand-in answers with these lines
+sub standin_tree { my ($depth, @nodes) = @_; return map { ref $_->[1] ? ("F $depth $_->[0]", standin_tree($depth + 1, @{ $_->[1] })) : "B $depth $_->[0]\t$_->[1]" } @nodes }    # [name, address] a bookmark, [name, [what is in it]] a folder
+sub standin_marks { my ($bar, $rest, $over) = @_; return standin_answer('bar', standin_tree(0, @$bar), 'rest', standin_tree(0, @$rest), 'over ' . ($over // 0)) }
+sub standin_profiles { return standin_answer(map { "profile $_->[0]\t$_->[1]\t" . ($_->[2] // '') } @_) }    # a Local State's profiles: [folder, name, address]
+my $chrome_marks = standin_marks([['One', "$t/import/one"], ['Work', [['Two', "$t/import/two"]]], ['Plain', 'http://site.test/import/plain'], ['Three', "$t/import/three"], ['Empty', [['Inner', []]]]],
+    [['Other bookmarks', [['Other', "$t/import/other"], ['A', [['B', [['C', [['Cee', "$t/import/cee"], ['D', [['Deep', "$t/import/deep"]]]]]]]]]]], ['Mobile bookmarks', [['Phone', "$t/import/phone"]]]]);
+my $chrome_state = standin_profiles(['Default', 'Person 1'], ['Profile 1', 'Work']);
 sub chrome_home {                         # a Chrome of two profiles in the run's home folder, each with the files a profile holds beside its bookmarks
     my ($at) = @_;
-    put_file("$at/Local State", '{"profile":{"info_cache":{"Default":{"name":"Person 1"},"Profile 1":{"name":"Work"}}}}');
+    put_file("$at/Local State", $chrome_state);
     put_file("$at/Default/Bookmarks", $chrome_marks);
     put_file("$at/Default/History", "history of the test\n");
     put_file("$at/Default/Login Data", "passwords of the test\n");
-    put_file("$at/Profile 1/Bookmarks", '{"roots":{"bookmark_bar":{"children":[]},"other":{"children":[]}}}');
+    put_file("$at/Profile 1/Bookmarks", standin_marks([], []));
 }
 run_of('importchrome', typed => '=import sources,,=import profiles chrome,,=import go chrome 0,,=import go chrome 0', prepare => sub {
     chrome_home("$_[0]/home/Library/Application Support/Google/Chrome");
@@ -3172,14 +3172,14 @@ run_of('importchrome', typed => '=import sources,,=import profiles chrome,,=impo
 run_of('framekept', typed => '=frame full,,=frame -1800 40 1000 700,,=frame 9 9 3 3');    # a full screen, then a window on a screen left of the main one, then a size no window has
 run_of('importkept', typed => "=import sources,,=import profiles chrome,,=import denied chrome,,=import profiles edge,,=import go edge 0,,=import denied edge failed,,=import sources,,=import profiles chrome,,=import cancel,,=import denied chrome,,=import sources,,=import profiles chrome,,=import allowed chrome $base.importkept/home/Library/Application Support/Google/Chrom\x7f,,=import denied chrome,,=log", prepare => sub {    # Cancel in the Open panel; a panel the window could not show; the wizard closed with a panel asked for, then its late answer; a folder whose name has a character past ASCII, as the window sends it, then an answer nobody asked for    # as macOS does to these folders: Chrome's Local State cannot be opened and no profile is found; Edge's profile is found and its bookmarks cannot be opened
     my $at = "$_[0]/home/Library/Application Support";
-    put_file("$at/Google/Chrome/Local State", '{"profile":{"info_cache":{"Profile 1":{"name":"Work"}}}}');
-    put_file("$at/Microsoft Edge/Local State", '{"profile":{"info_cache":{"Default":{"name":"Home"}}}}');
+    put_file("$at/Google/Chrome/Local State", standin_profiles(['Profile 1', 'Work']));
+    put_file("$at/Microsoft Edge/Local State", standin_profiles(['Default', 'Home']));
     put_file("$at/Microsoft Edge/Default/Bookmarks", $chrome_marks);
     put_file("$_[0]/kept", "Library/Application Support/Google/Chrome/Local State\nLibrary/Application Support/Microsoft Edge/Default/Bookmarks\n");    # refused to the reader as macOS refuses them, EPERM
 });
 my $allow_chrome = "$base.importallow/home/Library/Application Support/Google/Chrome";
 run_of('importallow', typed => "=import sources,,=import allowed chrome /etc,,=import profiles chrome,,=import allowed chrome $allow_chrome/Default,,=import profiles chrome,,=import sources,,=import profiles chrome,,=import allowed chrome $allow_chrome/,,=import sources,,=import profiles chrome,,=import denied chrome", prepare => sub {
-    put_file("$_[0]/home/Library/Application Support/Google/Chrome/Local State", '{"profile":{"info_cache":{"Default":{"name":"Me"}}}}');
+    put_file("$_[0]/home/Library/Application Support/Google/Chrome/Local State", standin_profiles(['Default', 'Me']));
     put_file("$_[0]/kept", "Library/Application Support/Google/Chrome/Local State\n");    # kept out as macOS keeps it (EPERM), and kept out still after Allow: the test's refusal is no panel's to lift
 });    # an answer asked for by nobody; Allow on a folder inside Chrome's; asked again in the same import; then Allow on Chrome's own folder in a new import; then Cancel in a third
 run_of('importwhy', typed => '=import sources,,=import profiles chrome,,=import profiles edge,,=import go edge 0,,=import profiles brave,,=import go brave 0,,=import profiles vivaldi,,=import go vivaldi 0', prepare => sub {
@@ -3187,13 +3187,13 @@ run_of('importwhy', typed => '=import sources,,=import profiles chrome,,=import 
     chrome_home("$_[0]/moved/Chrome");
     system('/bin/mkdir', '-p', "$at/Google");
     symlink "$_[0]/moved/Chrome", "$at/Google/Chrome";    # a Chrome data folder moved elsewhere and linked back
-    put_file("$at/Microsoft Edge/Local State", '{"profile":{"info_cache":{"Default":{"name":"Home"}}}}');
+    put_file("$at/Microsoft Edge/Local State", standin_profiles(['Default', 'Home']));
     put_file("$at/Microsoft Edge/Default/Real", $chrome_marks);
     symlink 'Real', "$at/Microsoft Edge/Default/Bookmarks";    # a profile's Bookmarks that is a link
-    put_file("$at/BraveSoftware/Brave-Browser/Local State", '{"profile":{"info_cache":{"Default":{"name":"Shut"}}}}');
+    put_file("$at/BraveSoftware/Brave-Browser/Local State", standin_profiles(['Default', 'Shut']));
     put_file("$at/BraveSoftware/Brave-Browser/Default/Bookmarks", $chrome_marks);
     chmod 0000, "$at/BraveSoftware/Brave-Browser/Default/Bookmarks";    # its own permissions, EACCES: no panel lifts that
-    put_file("$at/Vivaldi/Local State", '{"profile":{"info_cache":{"Default":{"name":"V"}}}}');
+    put_file("$at/Vivaldi/Local State", standin_profiles(['Default', 'V']));
     put_file("$_[0]/home/secret.txt", "secret of the test\n");
     system('/bin/mkdir', '-p', "$at/Vivaldi/Default");
     link "$_[0]/home/secret.txt", "$at/Vivaldi/Default/Bookmarks";    # a hard link: the same file by another name, which could be any file of yours
@@ -3203,46 +3203,43 @@ run_of('importcase', typed => '=import profiles chrome,,=import go chrome 0,,=im
     put_file("$_[0]/bookmarks/Bookmarks bar/work/Two.mark", "Two\n$t/import/two\n");    # the source's folder Work is here as work, with its bookmark in it
 });
 run_of('importurlcase', typed => '=import path ~/Downloads/case.html', prepare => sub {    # a short address there already; the file holds it and one that differs from it in case alone
-    put_file("$_[0]/home/Downloads/case.html", qq{<!DOCTYPE NETSCAPE-Bookmark-file-1>\n<DL><p>\n<DT><H3 PERSONAL_TOOLBAR_FOLDER="true">Bar</H3>\n<DL><p>\n<DT><A HREF="$t/import/3AbCd">Upper</A>\n<DT><A HREF="$t/import/3abcd">Lower</A>\n</DL><p>\n</DL>\n});
+    put_file("$_[0]/home/Downloads/case.html", standin_marks([['Upper', "$t/import/3AbCd"], ['Lower', "$t/import/3abcd"]], []));
     put_file("$_[0]/bookmarks/Bookmarks bar/Upper.mark", "Upper\n$t/import/3AbCd\n");
 });
 run_of('importsafarikept', typed => '=import profiles safari,,=import go safari 0', prepare => sub {    # Safari's Bookmarks.plist seen and not readable, as macOS keeps it from an app without Full Disk Access
     safari_home("$_[0]/home/Library/Safari");
     put_file("$_[0]/kept", "Library/Safari/Bookmarks.plist\n");
 });
-my $firefox_html = qq{<!DOCTYPE NETSCAPE-Bookmark-file-1>\n<TITLE>Bookmarks</TITLE>\n<H1>Bookmarks Menu</H1>\n<DL><p>\n    <DT><A HREF="$t/import/menu">Menu one</A>\n    <DT><H3 PERSONAL_TOOLBAR_FOLDER="true">Bookmarks Toolbar</H3>\n    <DL><p>\n        <DT><A HREF="$t/import/a">Bar A</A>\n        <DT><H3>Bar folder</H3>\n        <DL><p>\n            <DT><A HREF="$t/import/inside">Inside</A>\n        </DL><p>\n        <DT><A HREF="$t/import/b">Bar B</A>\n    </DL><p>\n    <DT><H3 UNFILED_BOOKMARKS_FOLDER="true">Other Bookmarks</H3>\n    <DL><p>\n        <DT><A HREF="$t/import/loose">Loose</A>\n    </DL><p>\n</DL>\n};
+my $firefox_answer = standin_marks([['Bar A', "$t/import/a"], ['Bar folder', [['Inside', "$t/import/inside"]]], ['Bar B', "$t/import/b"]], [['Bookmarks menu', [['Menu one', "$t/import/menu"]]], ['Other bookmarks', [['Loose', "$t/import/loose"]]]]);
+my $firefox_html = $firefox_answer;    # the module reads Firefox's HTML export as it reads its backup
 run_of('importfirefoxhtml', typed => '=import path ~/Downloads/firefox.html', prepare => sub { put_file("$_[0]/home/Downloads/firefox.html", $firefox_html) });    # the bookmarks of the Firefox backup of importfirefox, as Firefox exports them
-my $many_folders = qq{<!DOCTYPE NETSCAPE-Bookmark-file-1>\n<DL><p>\n} . join('', map { qq{<DT><H3>F$_</H3>\n<DL><p>\n<DT><H3>In</H3>\n<DL><p>\n<DT><A HREF="$t/import/f/$_">M$_</A>\n</DL><p>\n</DL><p>\n} } 1 .. 600) . join('', map { qq{<DT><H3>E$_</H3>\n<DL><p>\n</DL><p>\n} } 1 .. 2000) . "</DL>\n";
+my $many_folders = standin_marks([], [(map { ["F$_", [['In', [["M$_", "$t/import/f/$_"]]]]] } 1 .. 600), map { ["E$_", []] } 1 .. 2000]);
 run_of('importfolders', typed => '=import path ~/Downloads/many.html', prepare => sub { put_file("$_[0]/home/Downloads/many.html", $many_folders) });    # 600 bookmarks, each two folders deep: 1200 folders asked for; and 2000 empty folders
+run_of('importform', typed => '=import profiles chrome,,=import go chrome 0', prepare => sub {    # the application's answer jumps two folders deep at once: out of the form, so nothing is imported
+    my $at = "$_[0]/home/Library/Application Support/Google/Chrome";
+    put_file("$at/Local State", standin_profiles(['Default', 'Person 1']));
+    put_file("$at/Default/Bookmarks", standin_answer('bar', "B 0 Fine\t$t/import/fine", "B 2 Jump\t$t/import/jump", 'rest', 'over 0'));
+});
 run_of('importmany', typed => '=import profiles chrome', prepare => sub {
     my $at = "$_[0]/home/Library/Application Support/Google/Chrome";
-    put_file("$at/Local State", '{"profile":{"info_cache":{' . join(',', map { sprintf '"P%03d":{"name":"Person %d"}', $_, $_ } 1 .. 105) . '}}}');
+    put_file("$at/Local State", standin_profiles(map { [sprintf('P%03d', $_), "Person $_"] } 1 .. 105));
     put_file(sprintf("$at/P%03d/Bookmarks", $_), $chrome_marks) for 1 .. 105;
 });
-sub local_state {                         # a Local State as Chrome writes it, of these profiles ([folder, name, is_using_default_name, gaia_given_name, gaia_name, user_name], the strings as JSON holds them) and this many MiB: one line, deep, big numbers, a base64 seed
-    my ($mib, @people) = @_;
-    my $one = sub { my ($dir, $name, $default, $given, $gaia, $user) = @_; qq("$dir":{"active_time":1731234567.123456,"avatar_icon":"chrome://theme/IDR_PROFILE_AVATAR_26","background_apps":false,"default_avatar_fill_color":-14737376,"gaia_given_name":"$given","gaia_id":"109876543210987654321","gaia_name":"$gaia","is_consented_primary_account":true,"is_ephemeral":false,"is_using_default_avatar":true,"is_using_default_name":) . ($default ? 'true' : 'false') . qq(,"managed_user_id":"","metrics_bucket_index":3,"name":"$name","shortcut_name":"$name","user_name":"$user"}) };
-    my $text = '{"browser":{"enabled_labs_experiments":[],"last_known_google_url":"https://www.google.com/"},"deep":' . ('{"a":[' x 30) . '1' . (']}' x 30) . ',"os_crypt":{"encrypted_key":"RFBBUEkBAAAA0Iyd3wEV0RGMegDAT8KX6wEAAAB="},"profile":{"info_cache":{' . join(',', map { $one->(@$_) } @people) . '},"last_used":"Default","profiles_created":13,"profile_counts_reported":"13377777777777777"},"big":12345678901234567890123,"neg":-9223372036854775808,"tiny":1.5e-300,"escaped":"äö 😀   < \\\\u0041","variations_compressed_seed":"SEED"}';
-    my @c = ('A' .. 'Z', 'a' .. 'z', 0 .. 9, '+', '/');
-    my $seed = join '', map { $c[$_ * 7919 % 64] } 1 .. $mib * 1024 * 1024 - length $text;
-    return $text =~ s/SEED/$seed/r;
-}
-my @nine = (['Default', 'Person 1', 1, 'Liisa', 'Liisa Mäkinen', 'liisa@example.test'], ['Profile 1', "Ty\xc3\xb6", 0, '', '', 'work@example.test'], ['Profile 2', 'Your Chrome', 1, '', "\xc3\x85sa \xc3\x96berg", 'asa@example.test'],
-    ['Profile 3', 'Family 👨‍👩', 0, '', '', ''], ['Profile 4', 'Person 4', 1, '', '', ''], ['Profile 5', '日本', 0, '', '', 'jp@example.test'],
-    ['Profile 6', 'Shop', 0, '', '', ''], ['Profile 8', 'Shop', 0, '', '', ''], ['Profile 12', "Zo\xc3\xab \\\"Z\\\"", 1, '', '', 'zoe@example.test']);    # default names with account names, names in UTF-8 and in \u escapes, an emoji of two halves joined, two alike with no account
+my @nine = (['Default', 'Liisa', 'liisa@example.test'], ['Profile 1', "Ty\xc3\xb6", 'work@example.test'], ['Profile 2', "\xc3\x85sa \xc3\x96berg", 'asa@example.test'], ['Profile 3', "Family \xf0\x9f\x91\xa8\xe2\x80\x8d\xf0\x9f\x91\xa9"],
+    ['Profile 4', 'Person 4'], ['Profile 5', "\xe6\x97\xa5\xe6\x9c\xac", 'jp@example.test'], ['Profile 6', 'Shop'], ['Profile 8', 'Shop'], ['Profile 12', "Zo\xc3\xab \"Z\"", 'zoe@example.test']);    # as the module names them: account names, names in UTF-8, an emoji of two halves joined, two alike with no account
 run_of('importnames', typed => '=import profiles chrome,,=import profiles edge', prepare => sub {
     my $at = "$_[0]/home/Library/Application Support";
-    put_file("$at/Google/Chrome/Local State", local_state(6, @nine) =~ s/\}\z/,"zzz":[tru/r);    # cut off after the member profile: only that member read alone gives the names
+    put_file("$at/Google/Chrome/Local State", standin_profiles(@nine));
     put_file("$at/Google/Chrome/$_->[0]/Bookmarks", $chrome_marks) for @nine;
-    put_file("$at/Microsoft Edge/Local State", qq({"profile":{"info_cache":{"Default":{"name":"Bad \xff byte","user_name":"me\@example.test"},"Profile 1":{"name":"Half \\ud83d"},"Profile 2":{"name":"Pay\\u200dPal"},"Profile 3":{"name":"PayPal"},"Profile 4":{"name":"\\u200d"},"Profile 5":{"name":"\\u00c5sa"},"Profile 6":{"name":"A\\u030asa"}}}}));    # a byte that is no UTF-8 and half an emoji: one bad character loses no name; a joiner inside a word, and a name of a joiner alone
+    put_file("$at/Microsoft Edge/Local State", standin_profiles(['Default', "Bad \xef\xbf\xbd byte", 'me@example.test'], ['Profile 1', "Half \xef\xbf\xbd"], ['Profile 2', "Pay\xe2\x80\x8dPal"], ['Profile 3', 'PayPal'], ['Profile 4', "\xe2\x80\x8d"], ['Profile 5', "\xc3\x85sa"], ['Profile 6', "A\xcc\x8asa"]));    # what the module makes of a byte that is no UTF-8 and of half an emoji (U+FFFD); a joiner inside a word, and a name of a joiner alone
     put_file("$at/Microsoft Edge/$_/Bookmarks", $chrome_marks) for 'Default', map { "Profile $_" } 1 .. 6;
 });
 run_of('importunnamed', typed => "=import profiles chrome,,=import allowed chrome $base.importunnamed/home/Library/Application Support/Google/Chrome,,=import profiles edge,,=import profiles brave,,=import allowed brave $base.importunnamed/home/Library/Application Support/BraveSoftware/Brave-Browser,,=import profiles vivaldi,,=import denied vivaldi,,=log", prepare => sub {
     my $at = "$_[0]/home/Library/Application Support";
-    put_file("$at/Microsoft Edge/Local State", '{"profile":{"info_cache":{"Default":{"name":"Cut off');    # not JSON: written in half
-    put_file("$at/Google/Chrome/Local State", local_state(1, ['Default', 'Lifted', 0, '', '', ''], ['Profile 2', 'Second', 0, '', '', 'two@example.test']));
-    put_file("$at/BraveSoftware/Brave-Browser/Local State", local_state(1, ['Default', 'Kept', 0, '', '', '']));
-    put_file("$at/Vivaldi/Local State", local_state(1, ['Default', 'Kept', 0, '', '', '']));
+    put_file("$at/Microsoft Edge/Local State", standin_answer('unnamed it is not JSON LZRBRWSR reads (a string without its end, at byte 52)'));    # not JSON: written in half, as the module says it
+    put_file("$at/Google/Chrome/Local State", standin_profiles(['Default', 'Lifted'], ['Profile 2', 'Second', 'two@example.test']));
+    put_file("$at/BraveSoftware/Brave-Browser/Local State", standin_profiles(['Default', 'Kept']));
+    put_file("$at/Vivaldi/Local State", standin_profiles(['Default', 'Kept']));
     put_file("$at/$_/Bookmarks", $chrome_marks) for map { my $b = $_; map { "$b/$_" } 'Default', 'Profile 2' } 'Google/Chrome', 'Microsoft Edge', 'BraveSoftware/Brave-Browser', 'Vivaldi';
     put_file("$_[0]/kept", "allowed:Library/Application Support/Google/Chrome/Local State\nLibrary/Application Support/BraveSoftware/Brave-Browser/Local State\nLibrary/Application Support/Vivaldi/Local State\n");    # macOS lets the profiles' files be seen and the names not read, as it refuses them (EPERM): for Chrome until an Allow on its folder, as a real Mac lifts it, and for Brave and Vivaldi an Allow lifts nothing
 });
@@ -3251,35 +3248,27 @@ run_of('importhome', typed => '=import sources,,=log', prepare => sub {
     rmdir "$_[0]/home";
     symlink "it's home", "$_[0]/home";    # the home folder's real path holds an apostrophe
 });
-my $full_marks = '{"roots":{"bookmark_bar":{"children":[' . join(',', map { qq({"type":"url","name":"Many $_","url":"$t/import/many/$_"}) } 1 .. 1003) . ']},"other":{"children":[]}}}';
+my $full_marks = standin_marks([map { ["Many $_", "$t/import/many/$_"] } 1 .. 1003], []);
 run_of('importfull', typed => '=import profiles brave,,=import go brave 0', prepare => sub {    # 1003 bookmarks: the owner's 1000 fit, 3 are left out and said
     my $at = "$_[0]/home/Library/Application Support/BraveSoftware/Brave-Browser";
-    put_file("$at/Local State", '{"profile":{"info_cache":{"Default":{"name":"Many"}}}}');
+    put_file("$at/Local State", standin_profiles(['Default', 'Many']));
     put_file("$at/Default/Bookmarks", $full_marks);
 });
-my $firefox_json = qq({"guid":"root________","children":[{"guid":"menu________","children":[{"type":"text/x-moz-place","title":"Menu one","uri":"$t/import/menu"}]},{"guid":"toolbar_____","children":[{"type":"text/x-moz-place","title":"Bar A","uri":"$t/import/a"},{"type":"text/x-moz-place-container","title":"Bar folder","children":[{"type":"text/x-moz-place","title":"Inside","uri":"$t/import/inside"}]},{"type":"text/x-moz-place","title":"Bar B","uri":"$t/import/b"}]},{"guid":"unfiled_____","children":[{"type":"text/x-moz-place","title":"Loose","uri":"$t/import/loose"}]}]});
-my ($firefox_block, $firefox_matches) = lz4($firefox_json);
 sub firefox_home {
     my ($at) = @_;
-    put_file("$at/profiles.ini", "[General]\nStartWithLastProfile=1\n\n[Profile0]\nName=default-release\nIsRelative=1\nPath=Profiles/abc.default-release\n");
-    put_file("$at/Profiles/abc.default-release/bookmarkbackups/bookmarks-2026-11-01_1_x.jsonlz4", "mozLz40\0" . pack('V', 2) . chr(0x20) . '{}');    # an older backup: the newest is read
-    put_file("$at/Profiles/abc.default-release/bookmarkbackups/bookmarks-2026-11-20_9_y.jsonlz4", "mozLz40\0" . pack('V', length $firefox_json) . $firefox_block);
+    put_file("$at/profiles.ini", standin_answer("profile 1\tdefault-release\tProfiles/abc.default-release"));
+    put_file("$at/Profiles/abc.default-release/bookmarkbackups/bookmarks-2026-11-01_1_x.jsonlz4", standin_marks([['Older', "$t/import/older"]], []));    # an older backup: the newest is read
+    put_file("$at/Profiles/abc.default-release/bookmarkbackups/bookmarks-2026-11-20_9_y.jsonlz4", $firefox_answer);
     put_file("$at/Profiles/abc.default-release/places.sqlite", "history and bookmarks of the test\n");
 }
 run_of('importfirefox', typed => '=import profiles firefox,,=import go firefox 0', prepare => sub { firefox_home("$_[0]/home/Library/Application Support/Firefox") });    # one profile: its list is shown all the same
 sub safari_home {
     my ($at) = @_;
-    my $leaf = sub { "<dict><key>URLString</key><string>$_[1]</string><key>URIDictionary</key><dict><key>title</key><string>$_[0]</string></dict><key>WebBookmarkType</key><string>WebBookmarkTypeLeaf</string></dict>" };
-    my $list = sub { my $title = shift; "<dict><key>Title</key><string>$title</string><key>WebBookmarkType</key><string>WebBookmarkTypeList</string><key>Children</key><array>" . join('', @_) . '</array></dict>' };
-    put_file("$at/Bookmarks.xml", '<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict><key>Children</key><array><dict><key>Title</key><string>History</string><key>WebBookmarkType</key><string>WebBookmarkTypeProxy</string></dict>'
-        . $list->('BookmarksBar', $leaf->('S one', "$t/import/s1"), $list->('S folder', $leaf->('S two', "$t/import/s2")), $leaf->('S three', "$t/import/s3")) . $list->('BookmarksMenu', $leaf->('S menu', "$t/import/s4"))
-        . $list->('com.apple.ReadingList', $leaf->('S later', "$t/import/s5")) . '</array><key>WebBookmarkFileVersion</key><integer>1</integer></dict></plist>');
-    system('/usr/bin/plutil', '-convert', 'binary1', '-o', "$at/Bookmarks.plist", "$at/Bookmarks.xml") == 0 or die "selftest: plutil could not write $at/Bookmarks.plist\n";    # Safari's own file is a binary property list
-    unlink "$at/Bookmarks.xml";
+    put_file("$at/Bookmarks.plist", standin_marks([['S one', "$t/import/s1"], ['S folder', [['S two', "$t/import/s2"]]], ['S three', "$t/import/s3"]], [['Bookmarks menu', [['S menu', "$t/import/s4"]]], ['Reading List', [['S later', "$t/import/s5"]]]]));
     put_file("$at/History.db", "history of the test\n");
 }
 run_of('importsafari', typed => '=import profiles safari,,=import go safari 0', prepare => sub { safari_home("$_[0]/home/Library/Safari") });
-my $html_marks = qq{<!DOCTYPE NETSCAPE-Bookmark-file-1>\n<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">\n<TITLE>Bookmarks</TITLE>\n<DL><p>\n    <DT><H3 ADD_DATE="1" PERSONAL_TOOLBAR_FOLDER="true">Bookmarks bar</H3>\n    <DL><p>\n        <DT><A HREF="$t/import/h1">H &amp; one</A>\n        <DT><H3>Sub</H3>\n        <DL><p>\n            <DT><A HREF="$t/import/h2">Two</A>\n        </DL><p>\n        <DT><A HREF="$t/import/h3">Three</A>\n    </DL><p>\n    <DT><A HREF="$t/import/h4">Rest</A>\n    <DT><A HREF="$t/import/h5">Fifth</A>\n    <DT><A HREF="$t/import/h5">Fifth again</A>\n    <DT><H3>Nothing</H3>\n    <DL><p>\n    </DL><p>\n    <DT><A HREF="javascript:void(0)">Script</A>\n</DL><p>\n};
+my $html_marks = standin_marks([['H & one', "$t/import/h1"], ['Sub', [['Two', "$t/import/h2"]]], ['Three', "$t/import/h3"]], [['Nothing', []], ['Other bookmarks', [['Rest', "$t/import/h4"], ['Fifth', "$t/import/h5"], ['Fifth again', "$t/import/h5"], ['Script', 'javascript:void(0)']]]]);
 run_of('importhtml', typed => '=import profiles file,,=import path ~/Desktop/linked.html,,=import path /etc/hosts,,=import path ~/../x.html,,=import path ~/Downloads/bookmarks.html', prepare => sub {
     put_file("$_[0]/home/Downloads/bookmarks.html", $html_marks);
     put_file("$_[0]/home/Downloads/notes.html", "<html>not bookmarks</html>\n");    # an HTML file that is not a bookmarks file is not offered
@@ -4130,6 +4119,12 @@ my $system_faces = face_sums(map { "/System/Library/Fonts/Supplemental/$_.ttf" }
 my @given_faces = map { faces_of('answers', "$t/$_") } 'pieces', 'forged';    # not "elsewhere": a redirect is never handed to the application (sub redirected)
 if ($system_faces =~ /^[0 ]+\t/) { untested('a page run is given the eight fonts of the Mac', 'none of them is on this macOS') }
 else { check(!grep({ $_ ne $system_faces } @given_faces), 'a page run is given the eight fonts of the Mac in front of the answer, each byte for byte the file at its fixed path: the lengths and SHA-256s the application took off its input are the ones this test reads itself', join(' | ', map { (split /\t/)[0] } @given_faces)) }
+# [C13] The system face after the eight: SF Pro upright and italic, each byte for byte the Mac's file, read at run time.
+sub system_of { my ($run, $address) = @_; my ($said) = map { /^system\t\Q$address\E\t(.*)$/ ? $1 : () } split /\n/, err($run); return $said // 'nothing came of it' }
+my $system_sums = do { my @one = map { !-l $_ && -f $_ && -s _ <= 16777216 && slurp($_) =~ /\A\x00\x01\x00\x00/ ? slurp($_) : '' } map { "/System/Library/Fonts/$_.ttf" } 'SFNS', 'SFNSItalic'; join(' ', map { length } @one) . "\t" . join(' ', map { length($_) ? Digest::SHA::sha256_hex($_) : '-' } @one) };
+my $given_system = system_of('answers', "$t/pieces");
+if ($system_sums =~ /^0 0\t/) { untested('a page run is given the Mac\'s system face after the eight fonts', 'SF Pro is not on this macOS') }
+else { check($given_system eq $system_sums, 'a page run is given the Mac\'s system face, SF Pro upright and italic, after the eight fonts: each byte for byte the file lzrprf read at run time, never a copy of its own', $given_system eq $system_sums ? 'SF Pro, as the Mac has it' : "other: $given_system") }
 my ($forged) = map { /^answer\t\Q$t\E\/forged\t([0-9a-f]*)$/ ? pack('H*', $1) : () } split /\n/, err('answers');
 check(($forged // '') =~ m{\AHTTP/1\.1 200 OK\r\n.*\r\n\r\n=fonts 4 0 0 0 0 0 0 0\n\x00\x01\x00\x00\z}s && $given_faces[1] eq $system_faces, 'a site whose answer holds a frame of fonts of its own: it comes after lzrprf\'s frame, as part of the answer and byte for byte, and the fonts the application takes are still the Mac\'s', $given_faces[1] eq $system_faces ? 'the Mac\'s fonts, then the answer' : 'other fonts: ' . (split /\t/, $given_faces[1])[0]);
 my @picture_faces = map { /^picture\t\S+\t(\w+)$/ ? $1 : () } split /\n/, err('output') . "\n" . err('sheets');
@@ -4140,6 +4135,8 @@ my ($small_sum, $whole_sum) = map { Digest::SHA::sha256_hex($_) } $small_font, $
 my $probed = '0 0 0 0 ' . length($small_font) . " 2097152 0 0\t- - - - $small_sum $whole_sum - -";
 check(faces_of('faces', "$t/faces") eq $probed, 'a copy of lzrprf that reads its fonts from a folder of the test: a link to a font, a file one byte longer than 2 MiB, a pipe (which is not waited for) and a file that does not begin as a font each go with length 0; a font of exactly 2 MiB and a small one are handed over whole', (split /\t/, faces_of('faces', "$t/faces"))[0]);
 check(faces_of('facesfollow', "$t/facesfollow") eq $probed =~ s/^0/length $small_font/er =~ s/\t- /\t$small_sum /r, 'the same copy without O_NOFOLLOW: the link is followed and the font behind it is handed over, so the test notices', (split /\t/, faces_of('facesfollow', "$t/facesfollow"))[0]);
+check(system_of('faces', "$t/faces") eq "0 0\t- -", 'the same copy reads SF Pro from the folder of the test too, where SFNS is a link and SFNSItalic is missing: each is handed over at length 0, after the eight fonts, and the page is drawn without it', system_of('faces', "$t/faces"));
+check(system_of('facesfollow', "$t/facesfollow") eq length($small_font) . " 0\t$small_sum -", 'and without O_NOFOLLOW the link to SFNS is followed, so the test notices it there too', system_of('facesfollow', "$t/facesfollow"));
 
 # 2. The other two containers.                                 [C3] [C10]
 print "\n2. Verifying the other two containers: curl's, with the hostile application in curl's place, and the window's.\n";
@@ -4936,11 +4933,11 @@ check("@allow_said" eq join(' ', 'refused Choose the browser again.', "ask chrom
     'a browser macOS keeps out is asked for in the Open panel at its own folder, once in an import: an answer nobody asked for and Allow on another folder are each refused in one sentence and read nothing, asked again in the same import it is said at once; Allow on its own folder (with a slash after it) reads again at once and, still kept out, is said without asking twice; Cancel says it in one sentence; nothing is written', join(' | ', @allow_said, words('importallow', 'idle')));
 check(idle_said('importfull', 'Imported 1000 bookmarks from Brave (Many); 3 did not fit.') == 1 && marks_in('importfull', 'Bookmarks bar') == 1000,
     'a profile of 1003 bookmarks: the owner\'s 1000 are imported and the strip says that 3 did not fit', join(' | ', words('importfull', 'idle')));
-check($firefox_matches > 0 && (grep { $_ eq 'profile 0 default-release' } words('importfirefox', 'import')) == 1 && idle_said('importfirefox', 'Imported 5 bookmarks from Firefox (default-release).') == 1
+check((grep { $_ eq 'profile 0 default-release' } words('importfirefox', 'import')) == 1 && idle_said('importfirefox', 'Imported 5 bookmarks from Firefox (default-release).') == 1
         && join(' ', map { order_in('importfirefox', $_) } 'Bookmarks bar', 'Bookmarks bar/Bar folder', 'Bookmarks menu', 'Other bookmarks', '') eq 'Bar A.mark|Bar folder|Bar B.mark| Inside.mark| Menu one.mark| Loose.mark| Bookmarks bar|Bookmarks menu|Other bookmarks|',
-    'a Firefox profile found in profiles.ini, shown though it is the only one: its newest bookmarks backup, an LZ4 block with matches in it, is unpacked by lzrprf and imported in order, the toolbar into the bookmarks bar, the menu and Other bookmarks under their own names', join(' | ', words('importfirefox', 'idle')));
+    'a Firefox profile found in profiles.ini, shown though it is the only one: its newest bookmarks backup, read by LZRBRWSR and never by lzrprf, is imported in order, the toolbar into the bookmarks bar, the menu and Other bookmarks under their own names', join(' | ', words('importfirefox', 'idle')));
 check(idle_said('importsafari', 'Imported 5 bookmarks from Safari.') == 1 && join(' ', map { order_in('importsafari', $_) } 'Bookmarks bar', 'Bookmarks menu', 'Reading List') eq 'S one.mark|S folder|S three.mark| S menu.mark| S later.mark|' && slurp("$base.importsafari/bookmarks/Reading List/S later.mark") eq "S later\n$t/import/s5\n",
-    'Safari\'s Bookmarks.plist, a binary property list, read by the reader and parsed by lzrprf: its bar into the bookmarks bar in order, its menu and Reading List under their own names', join(' | ', words('importsafari', 'idle')));
+    'Safari\'s Bookmarks.plist, read by the reader and handed to LZRBRWSR, which alone reads what it says: its bar into the bookmarks bar in order, its menu and Reading List under their own names', join(' | ', words('importsafari', 'idle')));
 my @html_said = words('importhtml', 'import');
 check(idle_said('importhtml', 'Imported 4 bookmarks from Downloads/bookmarks.html; 1 was there already, 1 appeared twice in it and 1 is not an address lzrprf opens.') == 1 && !-e "$base.importhtml/bookmarks/Other bookmarks/Nothing" && !-e "$base.importhtml/bookmarks/Nothing" && (grep { $_ eq 'profile 0 Downloads/bookmarks.html' } @html_said) && !grep({ /^profile \d+ (?!Downloads\/bookmarks\.html$)/ } @html_said)
         && (grep { $_ eq 'refused Desktop/linked.html could not be read: it is a link, or a folder above it is, and lzrprf follows no link.' } @html_said) && (grep { $_ eq 'refused That is not a path in your home folder.' } @html_said) == 2
@@ -4970,7 +4967,7 @@ check(idle_said('importfirefoxhtml', 'Imported 5 bookmarks from Downloads/firefo
 my @names_lists = split /\|begin\|/, join '|', '', grep { !/^ask / } words('importnames', 'import');
 check($names_lists[1] eq "profile 0 \xc3\x85sa \xc3\x96berg\tasa\@example.test|profile 1 Family \xf0\x9f\x91\xa8\xe2\x80\x8d\xf0\x9f\x91\xa9|profile 2 Liisa\tliisa\@example.test|profile 3 Person 4|profile 4 Shop\tProfile 6|profile 5 Shop\tProfile 8|profile 6 Ty\xc3\xb6\twork\@example.test|profile 7 Zo\xc3\xab \"Z\"\tzoe\@example.test|profile 8 \xe6\x97\xa5\xe6\x9c\xac\tjp\@example.test|step profile"
         && ($names_lists[2] // '') eq "profile 0 \xc3\x85sa\tProfile 5|profile 1 A\xcc\x8asa\tProfile 6|profile 2 Bad \xef\xbf\xbd byte\tme\@example.test|profile 3 Half \xef\xbf\xbd|profile 4 PayPal\tProfile 2|profile 5 PayPal\tProfile 3|profile 6 Profile 4|step profile" && !grep({ /^note / } words('importnames', 'import')) && idle_said('importnames', 'Choose a profile.') == 2,
-    'Chrome\'s nine profiles, from a Local State of 6 MiB on one line with deep nesting, big numbers and escapes, are listed as Chrome\'s own picker shows them: sorted by name (A with a ring among the A\'s), the account\'s given or full name where the name is the default one, the account\'s address beside it, names in UTF-8 and in \u escapes, an emoji of two halves and a joiner kept whole, and the folder beside only two names alike with no account; the Local State is cut off after the member profile, which is read alone; in Edge a byte that is no UTF-8 and half an emoji become U+FFFD and lose no name, a joiner inside a word is taken out, so that Pay, a joiner, Pal and PayPal are alike and each shows its folder, a name of a joiner alone is shown by its folder, and an A with its ring as one character or as two is one name, so each shows its folder', join(' | ', @names_lists[1, 2]));
+    'Chrome\'s nine profiles, as LZRBRWSR names them from the Local State (its own tests read Chrome\'s file), are listed as Chrome\'s own picker shows them: sorted by name (A with a ring among the A\'s), the account\'s given or full name where the name is the default one, the account\'s address beside it, names in UTF-8 and in \u escapes, an emoji of two halves and a joiner kept whole, and the folder beside only two names alike with no account; in Edge a name with U+FFFD where a byte was no UTF-8 or half an emoji loses nothing more, a joiner inside a word is taken out, so that Pay, a joiner, Pal and PayPal are alike and each shows its folder, a name of a joiner alone is shown by its folder, and an A with its ring as one character or as two is one name, so each shows its folder', join(' | ', @names_lists[1, 2], grep({ /^note / } words('importnames', 'import')), 'idle ' . join(' / ', words('importnames', 'idle'))));
 my @unnamed = split /\|begin\|/, join '|', '', grep { !/^ask / } words('importunnamed', 'import');
 my @unnamed_said = grep { /profile names could not be read/ } words('importunnamed', 'idle');
 my $looked = '; the profiles were looked for as Default and Profile 1 to Profile 255. The profiles are shown by their folders\' names.';
@@ -4978,28 +4975,21 @@ check($unnamed[1] eq "profile 0 Lifted|profile 1 Second\ttwo\@example.test|step 
         && shows('importunnamed', "macOS kept lzrprf's reader out of Chrome's Local State (EPERM), where the names of its profiles are, so the Open panel asks for Chrome's folder before they are listed.")
         && ($unnamed[2] // '') eq "profile 0 Default|profile 1 Profile 2|note Edge's profile names could not be read: folders are shown.|step profile" && ($unnamed[3] // '') eq "profile 0 Default|profile 1 Profile 2|note Brave's profile names could not be read: folders are shown.|step profile"
         && grep({ m{^ask brave /} } words('importunnamed', 'import')) == 1 && grep({ m{^ask vivaldi /} } words('importunnamed', 'import')) == 1 && ($unnamed[4] // '') eq "profile 0 Default|profile 1 Profile 2|note Vivaldi's profile names could not be read: folders are shown.|step profile"
-        && @unnamed_said == 3 && shows('importunnamed', "Edge's profile names could not be read from its Local State: it is not JSON lzrprf reads (unexpected end of string while parsing JSON string, at character offset 52 (before \"(end of string)\"))$looked")
+        && @unnamed_said == 3 && shows('importunnamed', "Edge's profile names could not be read from its Local State: it is not JSON LZRBRWSR reads (a string without its end, at byte 52)$looked")
         && shows('importunnamed', "Brave's profile names could not be read from its Local State: macOS kept it out$looked") && shows('importunnamed', "Vivaldi's profile names could not be read from its Local State: macOS kept it out$looked"),
     'profile names that cannot be read are never silent: one macOS keeps out while the profiles\' files can be seen is said in the log and asked for in the Open panel first, and after an Allow that lifts it the names are read with the rest (Chrome); a Local State that is no JSON lists the profiles by their folders with one short line over them, and the log says why and how far the folders were looked for; kept out still after Allow (Brave), or after Cancel (Vivaldi), the folders are listed and said so', join(' | ', @unnamed, @unnamed_said, grep { /profile names/ } words('importunnamed', 'log')));
+check((grep { $_ eq "refused Nothing was imported from Chrome (Person 1): LZRBRWSR's answer was not in the form lzrprf takes." } words('importform', 'import')) == 1 && !-e "$base.importform/bookmarks/Bookmarks bar/Fine.mark" && !-e "$base.importform/bookmarks/Bookmarks bar/Jump.mark",
+    'an answer of the application out of its form (a bookmark two folders deeper than the folder before it) is refused in one sentence, and nothing of it is written, not even its lines before the one out of form', join(' | ', words('importform', 'import')));
 my @many_profiles = grep { /^profile / } words('importmany', 'import');
 check(@many_profiles == 99 && $many_profiles[0] eq 'profile 0 Person 1' && $many_profiles[-1] eq 'profile 98 Person 99' && idle_said('importmany', 'Choose a profile; 6 more were left out.') == 1,
     'a browser of 105 profiles lists 99, each by a number the window takes, and says that 6 more were left out', join(' | ', scalar(@many_profiles) . ' listed', words('importmany', 'idle')));
 my $home_words = "No browser's bookmarks can be read: the path of your home folder holds a character the reader does not take.";
 check((grep { $_ eq "refused $home_words" } words('importhome', 'import')) == 1 && !grep({ /^source (?!file )/ } words('importhome', 'import')) && shows('importhome', $home_words),
     'a home folder whose path holds a character the reader does not take (an apostrophe) is said in one sentence in the wizard and written in the log, and only the HTML file is offered', join(' | ', words('importhome', 'import'), grep { /reader/ } words('importhome', 'log')));
-my %plist_took = do {                      # lzrprf's sub plist_binary, read from it and run here on two crafted lists: one array that holds itself, and five arrays each holding the next 250 times
-    my ($text) = $text_of_lzrprf =~ /^(sub plist_binary \{.*?^\}\n)/ms;
-    eval("package Plist; no warnings; our (\$IMPORT_DEPTH, \$IMPORT_NODES, \$IMPORT_CUT) = (64, 100_000, 0); $text; 1") or die "selftest: sub plist_binary: $@";
-    my $list = sub { my @objects = @_; my ($body, @at) = ('bplist00'); for (@objects) { push @at, length $body; $body .= $_ } my $table = length $body; $body .= pack('n', $_) for @at; return $body . pack('x6 C C Q> Q> Q>', 2, 1, scalar @objects, 0, $table) };
-    my $self = $list->("\xAF\x10\xFA" . ("\x00" x 250));
-    my $chain = $list->((map { "\xAF\x10\xFA" . (chr($_ + 1) x 250) } 0 .. 4), "\x10\x01");
-    map { my ($name, $bytes) = @$_; $Plist::IMPORT_CUT = 0; my $from = Time::HiRes::time(); my $got = Plist::plist_binary($bytes); ($name => [Time::HiRes::time() - $from, ref $got ne 'ARRAY' ? 'refused' : $Plist::IMPORT_CUT ? 'cut' : 'read', length $bytes]) } ['self', $self], ['chain', $chain];
-};
-check($plist_took{self}[0] < 1 && $plist_took{self}[1] eq 'read' && $plist_took{chain}[0] < 5 && $plist_took{chain}[1] eq 'cut' && $text_of_lzrprf =~ /\$IMPORT_CUT \? -1 : 0\)/ && $text_of_lzrprf =~ /\x27the rest of it, past the work lzrprf gives one file, was not read\x27/,
-    'a binary property list crafted to make work without end ends at once: an array that holds itself (295 bytes) is not read again inside itself and takes under a second, and arrays that each hold the next 250 times stop at the budget of work, well under five seconds; what was read within the budget stands and the strip says the rest was not read', join(' | ', map { sprintf '%s %d bytes %.3f s %s', $_, $plist_took{$_}[2], $plist_took{$_}[0], $plist_took{$_}[1] } sort keys %plist_took));
 my $reader_said = out('importreader');
-my $reader_ini = "[General]|StartWithLastProfile=1||[Profile0]|Name=default-release|IsRelative=1|Path=Profiles/abc.default-release|";
-check($reader_said eq "1 ok folder\n2 ok {\"profile\":{\"info_cache\":{\"Default\":{\"name\":\"Person 1\"},\"Profile 1\":{\"name\":\"Work\"}}}}\n3 ok $chrome_marks\n4 no refused\n5 no refused\n6 no refused\n7 no link\n8 ok $reader_ini\n9 ok bookmarks-2026-11-01_1_x.jsonlz4|bookmarks-2026-11-20_9_y.jsonlz4\n10 no refused\n11 ok file\n12 no refused\n13 no refused\n14 no missing\n15 no link\n16 no denied\n17 no link\n18 no link\n19 no refused\n20 no refused\noutside history of the test\n",
+my $reader_ini = "standin|profile 1\tdefault-release\tProfiles/abc.default-release|";
+my ($reader_state, $reader_marks) = map { s/\n/|/gr } $chrome_state, $chrome_marks;    # the reader hands each file over whole; the test shows its lines parted by |
+check($reader_said eq "1 ok folder\n2 ok $reader_state\n3 ok $reader_marks\n4 no refused\n5 no refused\n6 no refused\n7 no link\n8 ok $reader_ini\n9 ok bookmarks-2026-11-01_1_x.jsonlz4|bookmarks-2026-11-20_9_y.jsonlz4\n10 no refused\n11 ok file\n12 no refused\n13 no refused\n14 no missing\n15 no link\n16 no denied\n17 no link\n18 no link\n19 no refused\n20 no refused\noutside history of the test\n",
     'the reader of lzrprf in its container (its own lines, read from lzrprf and run here on a fake home folder): it reads Chrome\'s Local State and a profile\'s Bookmarks, Firefox\'s profiles.ini and the names in bookmarkbackups, and sees Safari\'s Bookmarks.plist; it is refused the profile\'s History and Login Data, the list of the profile\'s folder, Firefox\'s places.sqlite, Safari\'s History.db and a file outside the home folder, though History reads outside the container; a link named Bookmarks is not followed, a hard link to a file of yours is refused as a link, a file shut by its own permissions is said as denied (EACCES) and not as kept out by macOS (EPERM), a file in a browser folder that is a link to another place is said as a link, a profile folder that is a link back inside Chrome\'s own folder is said as a link though the read would go through, a browser not there is missing, and a file one level inside Chrome\'s or Firefox\'s folder that the reader does not read it may not even look at', $reader_said =~ s/\n/ ; /gr || err('importreader') =~ s/\s+/ /gr);
 check(out('importwizard') eq "import sources,import profiles safari,import profiles chrome,import go chrome 1,import sources,import profiles file,import path ~/x.html\nImport bookmarks/Looking for browsers./Cancel ; Import bookmarks/Choose a browser./Cancel ; Import bookmarks/Reading Safari./Cancel ; Import bookmarks/Choose a browser./Cancel ; Import bookmarks/Reading Chrome./Cancel ; Chrome/Choose a profile./Cancel,Back ; Import bookmarks/Importing from Work./Cancel ; Import bookmarks/Looking for browsers./Cancel ; Import bookmarks/Choose a browser./Cancel ; Import bookmarks/Reading HTML file./Cancel ; HTML file/Choose a file, or type its path./Cancel,Back,Import ; Import bookmarks/Importing./Cancel\nerror=Kept out. source rows=2 closed=1 gone=true fieldhidden=false\n",
     'the window\'s import wizard, read from lzrprf and run with no window: a browser chosen asks for its profiles at once, a refusal is said on the step it came from, a profile chosen is imported at once (not while lzrprf is busy) with no preview and no Import button, "import done" closes the modal; for an HTML file a path typed is imported by its Import button; each line the modal says is one short sentence', out('importwizard') =~ s/\n/ ; /gr || err('importwizard') =~ s/\s+/ /gr);
@@ -6327,6 +6317,27 @@ my %calls = map { my $name = $_; $name => scalar(() = $text_of_lzrprf =~ /(?<![\
     }
     check($tested && $fits, 'a kept app refuses malformed requests and unlisted hosts before network checks and enforces both minute budgets and its deadline',
         $tested ? 'refusal before network checks and minute and deadline boundaries checked' : "$@");
+}
+{                                         # [C31] link/local.log never goes silent when full, and the layers drawn a frame are logged at most once a second
+    my $source = join "\n", ($text_of_lzrprf =~ /^(sub link_stamp \{[^\n]*\n)/m), map { $text_of_lzrprf =~ /^(sub $_ \{.*?^\}\n)/ms } qw(link_local_log link_layers_held);    # link_stamp is a sub of one line
+    my $tested = eval 'package LinkLogTest; use Fcntl qw(O_RDONLY O_WRONLY O_APPEND O_CREAT O_EXCL O_NOFOLLOW); use POSIX "strftime"; use Time::HiRes; our %LINK = (id => "t"); my $LINK_LOCAL_BYTES = 1000; ' . $source . ' 1;';
+    my ($halved, $held) = (0, 0);
+    if ($tested) {
+        my $dir = "$base.linklog";
+        make_path($dir);
+        LinkLogTest::link_local_log($dir, sprintf('line %03d %s', $_, 'x' x 40)) for 1 .. 30;    # 30 lines of 49 bytes and a line end: 1,500 bytes into a log of at most 1,000
+        my $log = do { local $/; open my $in, '<', "$dir/local.log" or die "selftest: cannot read $dir/local.log: $!\n"; <$in> };
+        my @numbers = map { 0 + $_ } $log =~ /^line (\d+) /mg;
+        $halved = length($log) <= 1000 && $log =~ /^\S+ INFO \[load-timeline\] event=log_halved .* bytes_before=\d+ bytes_kept=\d+ \|/m && @numbers && $numbers[-1] == 30
+            && $log =~ /\A(?:line \d+ x{40}\n)*\S+ INFO /m && join(',', @numbers) eq join(',', $numbers[0] .. 30) && !-e "$dir/local.log.half";
+        remove_tree($dir);
+        my @said = map { LinkLogTest::link_layers_held($_) } 5, 5, 5, 6, 6;
+        $LinkLogTest::LINK{layers_at} -= 2;                          # a second and more since the last line written
+        push @said, LinkLogTest::link_layers_held(6);
+        $held = join(',', @said) eq '0,1,1,0,1,0' && $LinkLogTest::LINK{layers_held} == 3;
+    }
+    check($tested && $halved, 'a link/local.log that a line would take past its most drops its oldest half at a line\'s end, says so in a line of its own, and goes on writing: the newest line is always there, in order', $tested ? ($halved ? 'halved and still written' : 'other') : "$@");
+    check($tested && $held, 'a list of layers handed to the window a frame is logged at most once a second, at once when its number of lines changes, and the lines held are counted', $tested ? ($held ? 'once a second, or on a change' : 'other') : "$@");
 }
 {
     my ($source) = $text_of_lzrprf =~ /^(sub cht_drew \{.*?^\}\n)/ms;

@@ -61,7 +61,7 @@ my $LIVE_INPUT = 1040;                      # DECLARED(LONGEST_INPUT of the appl
 my $LIVE_TEXT = 1024;                       # DECLARED(LONGEST_TEXT of the same module: the most bytes of the text of one "=text" line)
 my $LIVE_HELD = 65536;                     # DECLARED(the most input the keeper holds for a page that does not read it: bounded in the keeper; the parent retains at most 1 MiB more and resumes partial writes when the relay is writable)
 my $LIVE_FETCH_KEPT_MOST = 8192;        # MEASURED(LZRCHT's Discord, a kept app: 372 scripts at its first load, then its lazy chunks and API calls for the day its tab stays open; the application's MOST_KEPT_EXTERNAL, engine/bindings/loading.rs)
-my $LIVE_FETCH_MOST = 600;               # DECLARED([C19] the most addresses one page kept running may ask for in its life: one every three seconds for its half hour; a page that asks for more is answered "=fetched 0 0 0")
+my $LIVE_FETCH_MOST = 20_000;            # DECLARED([C19] the most addresses one page kept running may ask for in its life: a bound against a runaway script only, never met by a large page loading all of its news and pictures (600 cut yle.fi short, ticket 1603); a page that asks for more is answered "=fetched 0 0 0")
 my $LIVE_FETCH_UP = 65536;                # DECLARED([C19] LONGEST_BODY_UP of the application's scripted module, src/page/scripted.rs: the most bytes of a body a page's request carries up)
 my $LIVE_FETCH_LINE = 8300;               # DECLARED([C19] the longest "=fetch" line: its words, 65536, the longest type and an address of LONGEST_GO, 8192, as the application writes it)
 my $LAYERS_RATE = 524288;                 # DECLARED([C18] the bytes of "=layers" lines a page kept running may write a second, steadily: a scene of about 79 layers moving at 60 frames a second wrote 19 to 70 kB a second, MEASURED in the layer bench; seven times its most)
@@ -99,7 +99,7 @@ my $JOINER = qr/(?!\x{103a})\p{Ccc=9}/;    # a sign that joins the letter after 
 my $HANGS = qr/[\p{M}\p{GCB=Extend}\p{GCB=SpacingMark}\p{GCB=Prepend}\p{GCB=V}\p{GCB=T}]|(?<=\p{GCB=L})\p{GCB=L}|(?<=\p{GCB=Prepend})[^\x{fffd}]|(?<=$JOINER)[^\x{fffd}]|(?<=$JOINER\p{M})[^\x{fffd}]/;    # a character that hangs on the one before it: see "What the window is spared"
 my $SOLID = qr/[^\x{20}\x{1680}\x{2000}-\x{2006}\x{2008}-\x{200a}\x{205f}\x{3000}\x{200b}]/;    # a character where no line may end: all but the spaces that let one end (a no-break space does not)
 my $MADE = 120;                           # the most lines that say what the page is made of
-my %LAID = (R => 20_000, X => 30_000, G => 1000, M => 64, I => 1000, K => 32, J => 1024, Q => 1000, V => 8);    # a laid page: the most rectangles, runs of text, grey boxes, pictures, places for a fetched picture, tiles (numbered under K), places of a tile, places of a video and rounded edges a fetched picture is cut to
+my %LAID = (R => 20_000, X => 30_000, G => 1000, M => 64, I => 1000, K => 32, J => 1024, Q => 1000, S => 1000, V => 8);    # a laid page: the most rectangles, runs of text, grey boxes, pictures, places for a fetched picture, tiles (numbered under K), places of a tile, scroll snap areas, places of a video and rounded edges a fetched picture is cut to
 my $RUN_TEXT = 2000;                      # the most characters in one run of text of a laid page
 my $ALL_TEXT = 1_000_000;                 # the most characters in all its runs together
 my $PIXELS = 262_144;                     # the most pixels in all its pictures together: one picture of 512 by 512
@@ -144,6 +144,8 @@ my ($NAMED_RUN, $NAMED_OWNER, $NAMED_COUNT) = ('', 0, 0);    # the eight random 
 my $AHEAD_PAGE;                           # the answer being read now, with its host, its addresses and how its lines are kept: what a picture begun ahead is checked against (sub prefetch_begin)
 my $DRAWN_PIXELS = 64 * $PICTURE_PIXELS;  # the most pixels the window is given for fetched pictures on one page, however often one is placed: a place beyond that stays a grey box; 51.2 million (205 MB) is inside the window's NAMED_BYTES of 512 MB and about 600 news thumbnails of 392 by 220; 8 pictures' worth until 2026-11-27
 my @FACES = map { "/System/Library/Fonts/Supplemental/$_.ttf" } 'Arial', 'Arial Bold', 'Arial Italic', 'Arial Bold Italic', 'Courier New', 'Courier New Bold', 'Courier New Italic', 'Courier New Bold Italic';    # the fonts a page is drawn with, in the application's order: plain, bold, italic, both, then the same in fixed width
+my @SYSTEM_FACES = map { "/System/Library/Fonts/$_.ttf" } 'SFNS', 'SFNSItalic';    # [C13] the Mac's own system face, SF Pro, upright then italic: what a page naming system-ui or BlinkMacSystemFont is drawn in; read here at run time and never copied anywhere (Apple's licence)
+my $SYSTEM_FACE_BYTES = 16 * 1024 * 1024;  # [C13] the most of one system face that is handed over: SFNS.ttf, a variable font, is 7,872,432 bytes on macOS 27
 my $FACE_BYTES = 2 * 1024 * 1024;         # the most of one font that is handed over: the largest of the eight is 773,236 bytes on this macOS
 my $ANSWER_SECONDS = 600;                 # a question that is still open then counts as answered with its first button
 my $NAME = qr/(?:[A-Za-z0-9-]{1,63}\.)+[A-Za-z][A-Za-z0-9-]{0,62}/;    # a host name: never a bare number, never one word

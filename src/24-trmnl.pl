@@ -125,7 +125,7 @@ sub trmnl_started {                       # a pane's container, started and said
         return (undef, 'the system did not say that its container holds');
     }
     fcntl($_, POSIX::F_SETFL(), O_NONBLOCK) for $to, $from;
-    my $t = { box => $box, to => $to, from => $from, feed => "=seal $seal\n", heard => '', keys => '', size => [0, 0], laid => undef, head => [], rows => [], tally => [], asked => {}, tail => "", ckm => 0, cwd => $cwd, mtail => '', mouse => 0, sgr => 0, pressed => 0 };    # its size is told once it is laid out (sub trmnl_layout)
+    my $t = { box => $box, to => $to, from => $from, feed => "=seal $seal\n", heard => '', keys => '', size => [0, 0], laid => undef, head => [], rows => [], tally => [], asked => {}, tail => "", ckm => 0, cwd => $cwd, mtail => '', mouse => 0, sgr => 0, pressed => 0 };    # its size is told once the workspace lays it out (sub trmnl_ws_line)
     return $t;
 }
 
@@ -204,7 +204,7 @@ sub trmnl_input {
     return cht_input($what) if $TABS[$TAB]{cht};    # [C32] the wheel in LZRCHT's tab, which takes the terminal's part of the window
     my $w = $TABS[$TAB]{trmnl} or return;
     return trmnl_pressed($TABS[$TAB], $what) if $what =~ /^(?:click|drag|context|menu|tkey) /;
-    my $t = trmnl_shown_tab($w)->{focus};
+    my $t = trmnl_focus($w) or return;
     return trmnl_viewed($t, $what) if $what =~ /^(?:wheel|copy|paste|pastelong)(?: |\z)/ || $what =~ /^key Page(?:Up|Down) shift$/;
     return unless $t->{master};
     my $bytes;
@@ -222,7 +222,7 @@ sub trmnl_input {
     trmnl_keys($t);
 }
 
-sub trmnl_viewed {                        # [C29] looking back, copying, pasting: the container is told, and only a paste reaches the shell (a press and a drag that select: sub trmnl_clicked)
+sub trmnl_viewed {                        # [C29] looking back, copying, pasting: the container is told, and only a paste reaches the shell (a press and a drag that select: the workspace's answer, sub trmnl_ws_line)
     my ($t, $what) = @_;
     return if $t->{ended};
     my $page = ($t->{size}[1] || 2) - 1;
@@ -276,7 +276,7 @@ sub trmnl_titled {                        # [C29] a title a program set: its pan
     utf8::encode($title);
     return 1 if $title eq ($t->{title} // '');
     $t->{title} = length $title ? $title : undef;
-    $t->{fresh} = 1;                      # the strip drawn again with it
+    trmnl_ws_tell($tab->{trmnl}, "n $t->{id}" . (length $title ? " $title" : '')) if $tab->{trmnl} && $t->{id};    # the workspace draws the strip again with it
     trmnl_retitled($tab);
     return 1;
 }
@@ -333,8 +333,8 @@ sub trmnl_gone {                          # a pane's shell ended: the pane close
     ended($t->{shell}, 1);
     delete @$t{qw(master shell)};
     @$t{qw(keys gone)} = ('', 1);
-    my @panes = trmnl_panes($tab->{trmnl});
-    return trmnl_pane_closed($tab, $t) if @panes > 1;
+    trmnl_ws_tell($tab->{trmnl}, "e $t->{id}") if $t->{id};    # the workspace closes the pane, unless it is the last
+    return if trmnl_panes($tab->{trmnl}) > 1;
     my $note = "\r\n\e[2m[the shell ended]\e[m";
     trmnl_send($t, 'o ' . length($note) . "\n$note");
     $tab->{says} = 'The shell ended. Close this tab, or open LZRTRMNL again from the home page.';
@@ -419,7 +419,7 @@ sub trmnl_shown {                         # a terminal's tab chosen: laid out at
     my ($tab) = @_;
     my $w = $tab->{trmnl};
     window('address LZRTRMNL');
-    trmnl_layout($w);
+    trmnl_relaid($tab);
     trmnl_retitled($tab);
     ($w->{list}) = trmnl_composed($w);
     window("page $TAB", @{ $w->{list} }, '.');
@@ -442,17 +442,19 @@ sub trmnl_pane_end {                      # one pane ended: its shell's group hu
 
 sub trmnl_lost {                          # a pane's container ended or went wrong: that pane closes, and the terminal with it when it was the last pane
     my ($tab, $t, $why) = @_;
-    my @panes = trmnl_panes($tab->{trmnl});
-    return trmnl_end($tab, $why) if @panes <= 1;
+    my $w = $tab->{trmnl};
+    return trmnl_end($tab, $why) if trmnl_panes($w) <= 1;
     noted("a pane of LZRTRMNL ended: $why");
     aside("A pane of LZRTRMNL ended: $why.") if $tab == $TABS[$TAB];
-    trmnl_pane_closed($tab, $t);
+    trmnl_pane_end($t);
+    delete $w->{panes}{ $t->{id} };
+    trmnl_ws_tell($w, "- $t->{id}");    # the workspace takes it out of its tab
 }
 
 sub trmnl_end {                           # a terminal ended: every pane's shell hung up and its container ended
     my ($tab, $why) = @_;
     my $w = delete $tab->{trmnl} or return;
-    trmnl_pane_end($_) for trmnl_panes($w);
+    trmnl_pane_end($_) for trmnl_panes($w), $w->{ws};
     noted("LZRTRMNL ended: $why");
     $tab->{says} = "LZRTRMNL ended: $why.";
     return unless $tab == $TABS[$TAB];
@@ -471,11 +473,21 @@ sub trmnl_select {                        # the panes' descriptors, for the wait
         vec($$writable, fileno $t->{to}, 1) = 1 if length $t->{feed};
         vec($$writable, fileno $t->{master}, 1) = 1 if $t->{master} && length $t->{keys};
     }
+    for my $ws (map { $_->{trmnl}{ws} } grep { $_->{trmnl} } @TABS) {    # each terminal's workspace
+        next if $ws->{ended};
+        vec($$ready, fileno $ws->{from}, 1) = 1;
+        vec($$writable, fileno $ws->{to}, 1) = 1 if length $ws->{feed};
+    }
 }
 
 sub trmnl_heard {                         # what the wait of sub hear found ready, for each pane; each terminal drawn once for all it read
     my ($ready, $writable) = @_;
     for my $tab (grep { $_->{trmnl} } @TABS) {
+        my $ws = $tab->{trmnl}{ws};
+        trmnl_fed($ws) if !$ws->{ended} && vec($writable, fileno $ws->{to}, 1);
+        trmnl_ws_read($tab, $tab->{trmnl}) if !$ws->{ended} && vec($ready, fileno $ws->{from}, 1);
+        trmnl_end($tab, "its workspace ended: $ws->{lost}") if $tab->{trmnl} && $ws->{lost};
+        next unless $tab->{trmnl};
         for my $t (trmnl_panes($tab->{trmnl})) {
             next if $t->{ended} || !$tab->{trmnl};
             trmnl_fed($t) if vec($writable, fileno $t->{to}, 1);
@@ -488,4 +500,4 @@ sub trmnl_heard {                         # what the wait of sub hear found read
     }
 }
 
-sub trmnl_fds { return map { grep { defined } @$_{qw(to from master)} } trmnl_all() }    # for a copy of lzrprf that goes on as perl: it lets go of every terminal, so their ends are lzrprf's alone
+sub trmnl_fds { return map { grep { defined } @$_{qw(to from master)} } trmnl_all(), map { $_->{trmnl}{ws} } grep { $_->{trmnl} } @TABS }    # for a copy of lzrprf that goes on as perl: it lets go of every terminal, so their ends are lzrprf's alone

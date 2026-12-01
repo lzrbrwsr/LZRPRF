@@ -142,7 +142,7 @@
       "name": "The terminal (LZRTRMNL): the person's login shell",
       "marks": ["C29"],
       "programs": ["the person's login shell, as /etc/shells lists it", "core-lzrbrwsr-trmnl (beside the program, named by its SHA-256 in the release file)", "/usr/bin/sandbox-exec", "/bin/sh", "/bin/ps", "/usr/bin/env"],
-      "subs": ["trmnl_opened", "trmnl_started", "trmnl_shell", "trmnl_input", "trmnl_viewed", "trmnl_pasted", "trmnl_copied", "trmnl_titled", "trmnl_replied", "trmnl_wrote", "trmnl_read", "trmnl_block", "trmnl_drawn", "trmnl_end", "trmnl_workspace", "trmnl_pressed", "trmnl_act", "trmnl_split", "trmnl_pane_closed", "trmnl_tab_added", "trmnl_tab_closed", "trmnl_saved", "trmnl_kept", "trmnl_cwd"],
+      "subs": ["trmnl_opened", "trmnl_started", "trmnl_shell", "trmnl_input", "trmnl_viewed", "trmnl_pasted", "trmnl_copied", "trmnl_titled", "trmnl_replied", "trmnl_wrote", "trmnl_read", "trmnl_block", "trmnl_drawn", "trmnl_end", "trmnl_workspace", "trmnl_pressed", "trmnl_ws_line", "trmnl_folder", "trmnl_ws_heard", "trmnl_saved", "trmnl_kept", "trmnl_cwd"],
       "container": "the shell: none, it runs as the person; its drawing: $TRMNL_CONTAINER with $TRMNL_LIMITS",
       "outside_containers": true,
       "why": "A terminal is a tab of the browser. A shell has the person's rights by what it is; what is kept in a container is the program that reads everything the shell and its programs write and turns it into the laid lines of the tab.",

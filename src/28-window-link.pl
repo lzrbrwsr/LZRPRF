@@ -33,6 +33,7 @@ function told(word, rest) {    // the one seam each line of lzrprf reaches (hear
     else if (rest == 'off') { linkId = null; linkSaid = ''; }
     else if ((m = /^said (.{1,300})$/.exec(rest))) { linkSaid = m[1]; linkSaidAt = Date.now(); }
     else if ((m = /^shot ([0-9a-f]{16,32}) (page|window)$/.exec(rest))) { linkShot(m[1], m[2]); }
+    else if (rest == 'welcome close' && modalOpen && modalKind == 'big' && /^Welcome to /.test(panelTitle.stringValue.js)) { closeModal(); say('welcomed'); }    // ticket 1596: the studio's press while the welcome card shows is its Got it
     linkPlaced();
     if (cogOpen) cogPlaced();
 }
@@ -58,8 +59,7 @@ function linkShot(nonce, which) {    // the window's own drawing of itself, or o
     var png = null;
     if (which == 'page' && canvas && !canvas.hidden) {
         var r = canvas.visibleRect, rep = canvas.bitmapImageRepForCachingDisplayInRect(r);
-        if (rep && !rep.isNil()) { canvas.cacheDisplayInRectToBitmapImageRep(r, rep); layersDrawnOn(rep, canvas, r); png = rep.representationUsingTypeProperties(4, $({})); }    // 4: PNG
-        if (png && (png.isNil() || png.length > SUPPORT_PICTURE_MOST)) png = null;
+        if (rep && !rep.isNil()) { canvas.cacheDisplayInRectToBitmapImageRep(r, rep); layersDrawnOn(rep, canvas, r); png = pictureSmall(rep, r); }    // ticket 1596: shrunk until it is one lzrprf sends, never the window instead
     }
     if (!png) png = windowPicture();
     if (shotGeo) say('link shotgeo ' + shotGeo);    // Ticket #1577: the placing of the layers in this picture

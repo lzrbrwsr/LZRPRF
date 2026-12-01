@@ -29,7 +29,7 @@ the reader to check against the code. Regenerate with `perl tools/doc-index --wr
 | - Find in page. Cmd-F opens a small ... | - | - | - |
 | - The home page. The cogwheel's "Make current ... | `menu`, `home` | C4 C5 | - |
 | - Bookmarks. The star opens lzrprf's own modal: ... | `marks_read`, `mark_saved`, `pictures_elsewhere`, `marks_into_bar`, `order_set` | C4 | - |
-| - Importing bookmarks. The cogwheel's "Import bookmarks..." opens ... | `import_profile_name`, `plain_name`, `import_reader`, `lz4_block`, `plist_binary`, `import_kept`, `import_allowed`, `import_kept_out`, `import_unshown`, `import_html`, `address`, `mark_written`, `import_plan`, `import_go` | C15 C10 C4 | `importnames`, `importunnamed` |
+| - Importing bookmarks. The cogwheel's "Import bookmarks..." opens ... | `import_named`, `plain_name`, `import_reader`, `import_asked`, `import_kept`, `import_allowed`, `import_kept_out`, `import_unshown`, `import_files`, `import_path`, `address`, `mark_written`, `import_plan`, `import_go` | C15 C10 C4 | `importnames`, `importunnamed` |
 | - Address suggestions. While you type in the ... | - | C4 | - |
 | - No footer. Nothing stands at the window's ... | `parts_told`, `parts_set`, `parts_fetched`, `contained` | - | - |
 | - Clearing. "Clear browsing history" empties the addresses ... | - | C7 | - |
@@ -166,10 +166,8 @@ before, and masked to it the home page showed nothing once the window was made l
   `Local State` or Firefox's `profiles.ini`. A Chromium browser's are shown as its own profile
   picker shows them, sorted by name: the name, or the account's given or full name while the
   name is the default one ("Person 1", "Your Chrome"), with the account's address in grey under
-  it, and the folder only where two are alike (`sub import_profile_name`). A `Local State` is
-  often megabytes on one line, so only its member `profile` is decoded (`sub
-  import_json_member`), and one byte that is no UTF-8 or half an emoji in it becomes U+FFFD
-  instead of losing every name; a zero-width joiner is kept only inside an emoji sequence, so
+  it, and the folder only where two are alike; the names and addresses are LZRBRWSR's reading
+  of the `Local State` (`sub import_named`); a zero-width joiner is kept only inside an emoji sequence, so
   a joiner inside a word cannot make two names look alike (`sub plain_name`). When macOS lets the reader see the profiles' files and not read
   `Local State`, the Open panel asks for the browser's folder before the list, so that after
   Allow the names are read with the rest; names that still cannot be read are never silent:
@@ -195,12 +193,15 @@ before, and masked to it the home page showed nothing once the window was made l
   whose path holds a character the reader does not take, or a reader that cannot start, is
   said in one sentence and written in the log. So whatever macOS lets LZRBRWSR read, lzrprf
   reads of another browser these files and nothing else; `selftest` asks the reader for a
-  profile's `History` and `Login Data` beside its bookmarks and is refused. lzrprf parses what
-  the reader hands back: Chromium's JSON with the JSON code that comes with the system's perl,
-  Firefox's newest backup with an LZ4 block decoder of its own (`sub lz4_block`, at most
-  64 MiB unpacked), Safari's binary plist with a reader of its own (`sub plist_binary`, which
-  reads no object that holds itself and stops at a fixed budget of work: what it read within
-  the budget is imported, and the strip says the rest was not read).
+  profile's `History` and `Login Data` beside its bookmarks and is refused. lzrprf parses none
+  of what the reader hands back: it hands the bytes to LZRBRWSR's bookmarks module, run in the
+  page container with no network and no file (`sub import_asked`), which alone knows what each
+  browser writes (LZRBRWSR's `architecture/bookmarks.md`), and takes its answer line by line in
+  one neutral form, each line checked for its form, its depth, its length and the count (`sub
+  import_tree`, `sub import_named`); an answer out of that form imports nothing. Which HTML
+  files in Downloads, Desktop and Documents are bookmarks files it asks the module too, by
+  their first bytes. What the module read within its budget of work is imported, and the strip
+  says the rest was not read.
   Firefox's `places.sqlite` would need `sqlite3` and is not read: its own backups hold the same
   bookmarks. macOS asks nobody about these folders: from macOS 27 it keeps Chrome's and
   Firefox's from every app (its Application Support protection, with no prompt an app can ask
@@ -227,7 +228,8 @@ before, and masked to it the home page showed nothing once the window was made l
   opens System Settings, and an
   HTML file the browser exported still works: the "HTML file" choice offers the bookmarks files
   lzrprf finds in Downloads, Desktop and Documents and takes a path you type in your home
-  folder (`sub import_html`); lzrprf reads that file itself. The window cannot show a file
+  folder (`sub import_files`, `sub import_path`); lzrprf reads that file itself and LZRBRWSR
+  reads what it says. The window cannot show a file
   picker: its container reads nothing under your home folder `[C10]`. The source's bookmarks
   bar goes into "Bookmarks bar", folders and all, after what it holds; each of its other top
   folders keeps its own name at the top ("Other bookmarks", "Mobile bookmarks", "Bookmarks

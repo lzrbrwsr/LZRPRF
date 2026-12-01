@@ -667,7 +667,7 @@ function named(bold, italic, fixed) {
 function laid(lines, first) {
     var previous = again ? sheet : null, old = previous || sheet;    // old: the page drawn until now, whose bitmaps a new page takes where a tile's place and rows are the same (a reload, a step within one site)
     if (!previous || Object.keys(inks).length > 256 || Object.keys(typefaces).length > 256) { inks = {}; typefaces = {}; }    // reuse ordinary pages; a changing page retains at most one checked frame plus 256 cached looks
-    var size = /^L(\d+)x(\d+)$/.exec(lines[first]), next = { wide: +size[1], high: +size[2], ops: [], tiles: Object.create(null), saved: Object.create(null), buckets: {}, spanning: [] }, characters = 0;
+    var size = /^L(\d+)x(\d+)$/.exec(lines[first]), next = { wide: +size[1], high: +size[2], ops: [], tiles: Object.create(null), saved: Object.create(null), buckets: {}, spanning: [], snaps: [] }, characters = 0;
     var grey = $.NSColor.colorWithWhiteAlpha(0.55, 0.4), kept = {}, roundNext = null;    // the tiles of this page, by number: [wide, high, bitmap]
     for (var at = first + 1; at < lines.length; at++) {
         var line = lines[at], kind = line.charAt(0), saved = previous && previous.saved && previous.saved[line], roundFor = roundNext; if (kind != 'Q') roundNext = null;    // a rounded edge is for the very next line alone
@@ -675,6 +675,7 @@ function laid(lines, first) {
         var n = kind == 'X' ? line.slice(1).split(',', 3).map(Number) : line.slice(1).split(',').map(Number);
         if (kind == 'R') next.ops.push([n[1], n[3], 'R', n[0], n[2], colour(line.split(',')[4])]);    // [top, height, kind, left, width, what draws it, ...]
         else if (kind == 'G') next.ops.push([n[1], n[3], 'G', n[0], n[2], grey]); else if (kind == 'N') next.ops.push(roundedOp(namedOp(line, grey, next, old), roundFor)); else if (kind == 'Q') roundNext = n;    // a picture placed by its name, cut to the rounded edge a Q line before it gave (28-window-pointer.pl)
+        else if (kind == 'S') next.snaps.push(n);    // a scroll snap area: alignment, mandatory, top, height (snapRested)
         else if (kind == 'V') next.ops.push([n[1], n[3], 'V', n[0], n[2], n[4]]);    // a video's place and its number: a play mark over its poster, drawn by videoMark, and the video once clicked
         else if (kind == 'M' || kind == 'K') {
             var s = kind == 'K' && n[5] == 2 ? 2 : 1, height = kind == 'M' ? n[5] : n[4] * s, rows = lines.slice(at + 1, at + 1 + height), before = old && old.tiles && old.tiles[line];
@@ -687,7 +688,7 @@ function laid(lines, first) {
         }
         else if (kind == 'J') next.ops.push([n[2], kept[n[0]][1], 'M', n[1], kept[n[0]][0], kept[n[0]][2]]);    // a placed tile draws the bitmap of its K: 32 bitmaps at most, however often they are placed
         else if (kind == 'X') {
-            var parts = line.slice(1).split(','), text = parts.slice(5).join(','), high = n[2], look = face(parts[3].charCodeAt(0) - 64, high, parts[4]);
+            var parts = line.slice(1).split(','), text = parts.slice(5).join(','), high = n[2], hex = parts[4].split('~'), flags = parts[3].charCodeAt(0) - 64, look = face(flags, high, hex[0], hex[1] ? spacing(flags, high, hex[0], text, Number(hex[1])) : 0);
             characters += text.length;
             next.ops.push([n[1] - high * 1.25, high * 1.75, 'X', n[0], 0, $(text), look[0], n[1] - look[1], text]);    // drawn from its top: its baseline is the font's ascent below that; the text as it is, for Find
         } else throw 'a laid page holds a line of another kind';
@@ -1835,20 +1836,18 @@ function supportAbout() {
         + 'No address of a page besides what that picture shows, no history, no name of this Mac or of you. That host sees your internet address, as every site does.';
 }
 function windowPicture() {    // the window's own drawing of itself, at one pixel a point, made smaller until its PNG is one lzrprf sends; null when none is
-    var r = root.bounds, big = root.bitmapImageRepForCachingDisplayInRect(r);
-    if (!big || big.isNil()) return null;
-    var localPane = inspectUI && inspectUI.pane, locallyHidden = localPane && localPane.hidden;
-    if (localPane) localPane.hidden = true;
+    var r = root.bounds, big = root.bitmapImageRepForCachingDisplayInRect(r); if (!big || big.isNil()) return null;
+    var localPane = inspectUI && inspectUI.pane, locallyHidden = localPane && localPane.hidden; if (localPane) localPane.hidden = true;
     try { root.cacheDisplayInRectToBitmapImageRep(r, big); var c = big.colorAtXY(Math.round(r.size.width / 2), 12), ink = c && !c.isNil() ? [c.redComponent, c.greenComponent, c.blueComponent].map(function (n) { return ('0' + Math.round(n * 255).toString(16)).slice(-2); }).join('') : '-'; layersDrawnOn(big, root, r); shotGeo += ' ' + ink; }    // Ticket #1577: the window's own top, as cacheDisplay drew it, before the layers
     finally { if (localPane) localPane.hidden = locallyHidden; }
+    return pictureSmall(big, r);
+}
+function pictureSmall(big, r) {    // a picture of r drawn at one pixel a point, made smaller until its PNG is one lzrprf sends; null when none is
     for (var scale = 1; scale >= 0.25; scale /= 2) {
         var w = Math.max(1, Math.round(r.size.width * scale)), h = Math.max(1, Math.round(r.size.height * scale));
-        var rep = $.NSBitmapImageRep.alloc.initWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBytesPerRowBitsPerPixel(null, w, h, 8, 4, true, false, $('NSDeviceRGBColorSpace'), 0, 0);
-        if (!rep || rep.isNil()) return null;
-        $.NSGraphicsContext.saveGraphicsState;
-        $.NSGraphicsContext.currentContext = $.NSGraphicsContext.graphicsContextWithBitmapImageRep(rep);
-        big.drawInRect($.NSMakeRect(0, 0, w, h));
-        $.NSGraphicsContext.restoreGraphicsState;
+        var rep = $.NSBitmapImageRep.alloc.initWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBytesPerRowBitsPerPixel(null, w, h, 8, 4, true, false, $('NSDeviceRGBColorSpace'), 0, 0); if (!rep || rep.isNil()) return null;
+        var was = $.NSGraphicsContext.currentContext; $.NSGraphicsContext.setCurrentContext($.NSGraphicsContext.graphicsContextWithBitmapImageRep(rep));    // ticket 1577: the setter, as a class property assigned in JXA is never set, and every picture was drawn into nothing (a clear PNG)
+        try { big.drawInRect($.NSMakeRect(0, 0, w, h)); } finally { $.NSGraphicsContext.currentContext.flushGraphics; $.NSGraphicsContext.setCurrentContext(was); }
         var png = rep.representationUsingTypeProperties(4, $({}));    // 4: PNG
         if (png && !png.isNil() && png.length > 0 && png.length <= SUPPORT_PICTURE_MOST) return png;
     }
@@ -1858,16 +1857,16 @@ var shotGeo = '';    // Ticket #1577: how the last picture placed the layers, sa
 function layersDrawnOn(rep, view, r) {    // Ticket #1545: a page kept running is drawn by its layers, which cacheDisplay leaves out (it draws views, not layers); they are laid over the picture of view's rect r as the window shows them
     if (!layerHost || layerHost.hidden || !layerRoot || !canvas || canvas.hidden) { shotGeo = 'none'; return; }
     var v = canvas.visibleRect, d = canvas.convertRectToView(v, view), h = layerHost.convertRectToView(layerHost.bounds, view), up = function (q) { return view.isFlipped ? r.size.height - (q.origin.y - r.origin.y) - q.size.height : q.origin.y - r.origin.y; };    // a rect's bottom in the picture's own y, which grows upwards
-    var w = function (n) { return Math.round(n); }, H = layerRoot.bounds.size.height;
+    var w = function (n) { return Math.round(n); }, H = layerRoot.bounds.size.height, turn = !layerRoot.geometryFlipped;    // on screen AppKit's flipped view turns the tree; drawn alone it would come out upside down, so it is flipped for the draw and set back
     shotGeo = [view.isFlipped ? 'f' : 'u', layerRoot.geometryFlipped ? 'f' : 'u', w(v.origin.y), w(v.size.height), w(h.origin.y), w(h.size.height), w(H), w(canvas.bounds.size.height), w(r.size.height)].join(' ');
-    $.NSGraphicsContext.saveGraphicsState;
+    var was = $.NSGraphicsContext.currentContext;
     try {
-        $.NSGraphicsContext.currentContext = $.NSGraphicsContext.graphicsContextWithBitmapImageRep(rep);
+        $.NSGraphicsContext.setCurrentContext($.NSGraphicsContext.graphicsContextWithBitmapImageRep(rep)); if (turn) layerRoot.geometryFlipped = true;    // ticket 1577: the setter (see windowPicture)
         $.NSBezierPath.clipRect($.NSMakeRect(d.origin.x - r.origin.x, up(d), d.size.width, d.size.height));
         var move = $.NSAffineTransform.transform;    // the layers' bounds laid on where their own view is, not where the page's view is: the two part when the view was not fitted again
         move.translateXByYBy(h.origin.x - r.origin.x, up(h) + h.size.height - H); move.concat;
         layerRoot.renderInContext($.NSGraphicsContext.currentContext.CGContext);
-    } finally { $.NSGraphicsContext.restoreGraphicsState; }
+    } finally { $.NSGraphicsContext.currentContext.flushGraphics; $.NSGraphicsContext.setCurrentContext(was); if (turn) layerRoot.geometryFlipped = false; }
 }
 function supportOpened() {
     if (!takes()) return;
@@ -3600,8 +3599,18 @@ function colour(hex) {
     return inks[hex];
 }
 
-function face(flags, size, hex) {
-    var key = flags + ' ' + size + ' ' + hex;
+// Ticket 1595: a letter-spaced run is one X line whose last character begins span px right of its first. The
+// kern that puts it there in this face is spread evenly after each character, as letter-spacing is.
+function spacing(flags, size, hex, text, span) {
+    var chars = Array.from(text);
+    if (chars.length < 2) return 0;
+    var natural = $(chars.slice(0, -1).join('')).sizeWithAttributes(face(flags, size, hex, 0)[0]).width;
+    return Math.round((span - natural) / (chars.length - 1) * 100) / 100;
+}
+
+function face(flags, size, hex, kern) {
+    kern = kern || 0;
+    var key = flags + ' ' + size + ' ' + hex + ' ' + kern;
     if (!typefaces[key]) {
         var how = $.NSMutableDictionary.alloc.init, one = $.NSFont.fontWithNameSize($(named(flags & 1, flags & 2, flags & 4)), size);
         if (one.isNil()) one = $.NSFont.systemFontOfSize(size);
@@ -3609,6 +3618,7 @@ function face(flags, size, hex) {
         how.setObjectForKey(colour(hex), $.NSForegroundColorAttributeName);    // a link too: the page chose its colour, and a white link on a blue button stays white
         if (flags & 8) how.setObjectForKey($.NSNumber.numberWithInt(1), $.NSUnderlineStyleAttributeName);
         if (flags & 16) how.setObjectForKey($.NSNumber.numberWithInt(1), $.NSStrikethroughStyleAttributeName);    // line-through (laid.rs looks 16)
+        if (kern) how.setObjectForKey($.NSNumber.numberWithDouble(kern), $.NSKernAttributeName);    // a letter-spaced run (sub spacing)
         typefaces[key] = [how, one.ascender];
     }
     return typefaces[key];
@@ -4015,6 +4025,43 @@ function momentumMore(event) {
     if (y == at.y) return;
     clip.scrollToPoint($.NSMakePoint(at.x, y)); scroll.reflectScrolledClipView(clip);
 }
+// Ticket 1590, CSS Scroll Snap 1: the browser writes the page's snap areas as S lines (alignment 0 start, 1 center,
+// 2 end; mandatory 1 or proximity 0; top and height, page px). When a scroll of the page ends (a fling's momentum
+// ends, or the fingers lift and no fling follows, or a wheel's clicks stop), the page glides to the snap position
+// nearest where it stopped: always when mandatory, within a third of the view when proximity (§6, as the engine's
+// motion/scroll.rs choose_snap). An area taller than the view holds every place inside it. A new scroll stops a glide.
+var SNAP_QUIET = 0.12, SNAP_MS = 220;    // DECLARED(120 ms: past the gap between fingers lifting and a fling's first momentum move, and between a wheel's clicks; 220 ms: a glide short enough to read as the scroll settling)
+var snapTimer = null, snapGlide = null;
+function snapScrolled(event) {
+    if (!sheet || !sheet.snaps || !sheet.snaps.length || !scroll.documentView.isEqual(canvas)) return;
+    if (snapGlide) { snapGlide.timer.invalidate; snapGlide = null; }
+    if (snapTimer) { snapTimer.invalidate; snapTimer = null; }
+    var ended = 8, momentum = event.momentumPhase, phase = event.phase;    // NSEventPhaseEnded
+    if (momentum && momentum != ended) return;    // a fling still moving
+    if (!momentum && phase && phase != ended) return;    // the fingers still on
+    snapTimer = $.NSTimer.scheduledTimerWithTimeIntervalTargetSelectorUserInfoRepeats(momentum == ended ? 0.01 : SNAP_QUIET, hand, 'snapRest:', $(), false);
+}
+function snapRested() {
+    snapTimer = null;
+    if (!sheet || !sheet.snaps || !sheet.snaps.length || !scroll.documentView.isEqual(canvas)) return;
+    var clip = scroll.contentView, at = clip.bounds.origin, scale = canvas.frame.size.height / Math.max(1, sheet.high);
+    var view = clip.bounds.size.height / scale, most = Math.max(0, sheet.high - view), from = at.y / scale, best = null, mandatory = false;
+    sheet.snaps.forEach(function (s) {
+        var p = s[0] == 1 ? s[2] + s[3] / 2 - view / 2 : s[0] == 2 ? s[2] + s[3] - view : s[2];
+        if (s[3] > view && from >= s[2] && from + view <= s[2] + s[3]) p = from;
+        p = Math.max(0, Math.min(most, p)); mandatory = mandatory || s[1] == 1;
+        if (best === null || Math.abs(p - from) < Math.abs(best - from)) best = p;
+    });
+    if (best === null || Math.abs(best - from) < 0.5 || (!mandatory && Math.abs(best - from) > view / 3)) return;
+    snapGlide = { from: at.y, to: best * scale, began: Date.now(), timer: $.NSTimer.scheduledTimerWithTimeIntervalTargetSelectorUserInfoRepeats(1 / 60, hand, 'snapGlided:', $(), true) };
+}
+function snapGlided() {
+    var g = snapGlide, clip = scroll.contentView;
+    if (!g) return;
+    var t = Math.min(1, (Date.now() - g.began) / SNAP_MS), eased = 1 - Math.pow(1 - t, 3);
+    clip.scrollToPoint($.NSMakePoint(clip.bounds.origin.x, g.from + (g.to - g.from) * eased)); scroll.reflectScrolledClipView(clip);
+    if (t >= 1) { g.timer.invalidate; snapGlide = null; }
+}
 busyClass({ name: 'LzrprfLaid', superclass: 'NSView', methods: pointerMethods(trmnlMethods({    // and a terminal's wheel, drag, copy and paste [C29], and the pointer's moves, release and cursor (28-window-pointer.pl)
     // A laid page is measured from its top, as the application laid it out. It has no menu of its own.
     'isFlipped': { implementation: function () { return true; } },
@@ -4224,6 +4271,8 @@ busyClass({ name: 'LzrprfHand', superclass: 'NSObject', methods: {
     'log:': { types: ['void', ['id']], implementation: function (sender) { logPressed(); } },
     'techs:': { types: ['void', ['id']], implementation: function (sender) { flyNext = { icon: secureTech, at: Date.now(), box: boxOf(secureTech.convertRectToView(secureTech.bounds, root)) }; techToggled(); } },
     'flown:': { types: ['void', ['id']], implementation: function (timer) { try { flew(Date.now()); } catch (fault) { flightEnded(); } } },
+    'snapRest:': { types: ['void', ['id']], implementation: function (timer) { snapRested(); } },
+    'snapGlided:': { types: ['void', ['id']], implementation: function (timer) { try { snapGlided(); } catch (fault) { timer.invalidate; snapGlide = null; } } },
     'tor:': { types: ['void', ['id']], implementation: function (sender) { torPressed(); } },
     'tool:': { types: ['void', ['id']], implementation: function (sender) { toolPressed(); } },
     'toolCopy:': { types: ['void', ['id']], implementation: function (sender) { toolCopied(); } },

@@ -27,6 +27,9 @@
 # itself lets through. lzrprf never asks for Full Disk Access and never opens System Settings; an
 # HTML file exported by the browser still works. An HTML file of
 # yours (in Downloads, Desktop or Documents, or a path typed) is read by lzrprf itself.
+# What any of these files says is read by LZRBRWSR alone, its bookmarks module run in the page
+# container with no network and no file (sub import_asked): lzrprf knows no browser's format, and
+# takes its answer only line by line in one neutral form, each line checked (sub import_tree).
 # Firefox's places.sqlite would need a program (sqlite3) and is not read: its own backups hold the
 # same bookmarks. Each bookmark goes through the checks a bookmark you add gets: its name through
 # sub plain_name, its address through sub address (one lzrprf does not fetch is skipped and
@@ -40,9 +43,11 @@
 # disk compares them, without case, and a folder there already keeps the name it has. Nothing imported is fetched [C4]:
 # a bookmark is fetched when you open it, as one you made.
 my $IMPORT_BYTES = 32 * 1024 * 1024;      # DECLARED(the most of one file that is read: Chrome's own file for ten thousand bookmarks is about 3 MB)
-my $IMPORT_OUT = 64 * 1024 * 1024;        # DECLARED(the most a Firefox backup may unpack to: twice the most of a file that is read)
 my $IMPORT_NODES = 100_000;               # DECLARED(the most bookmarks and folders taken from one file: a hundred times $MARKS_MOST; the rest is left out)
 my $IMPORT_DEPTH = 64;                    # DECLARED(the most folders inside folders read from one file: what is deeper is left out; four are kept)
+my $IMPORT_NAME = 1024;                   # DECLARED(the longest name of a bookmark or a profile the application's answer may hold, in bytes) SYNC: LZRBRWSR src/bookmarks/mod.rs NAME_BYTES
+my $IMPORT_ADDRESS = 32768;               # DECLARED(the longest address the application's answer may hold, in bytes: a longer one it sends empty, and it is counted as no address) SYNC: LZRBRWSR src/bookmarks/mod.rs ADDRESS_BYTES
+my $IMPORT_LISTED = 1000;                 # DECLARED(the most profiles, and files asked about, in one answer of the application) SYNC: LZRBRWSR src/bookmarks/mod.rs LISTED
 my $IMPORT_FOUND = 20;                    # DECLARED(the most bookmarks files the HTML step offers: the newest)
 my $IMPORT_SECONDS = 30;                  # DECLARED(the most one step of the reader is given: 32 MiB from a disk takes well under a second)
 my %BROWSERS = (chrome => ['Chrome', 'Library/Application Support/Google/Chrome'], edge => ['Edge', 'Library/Application Support/Microsoft Edge'],
@@ -50,8 +55,6 @@ my %BROWSERS = (chrome => ['Chrome', 'Library/Application Support/Google/Chrome'
     firefox => ['Firefox', 'Library/Application Support/Firefox'], safari => ['Safari', 'Library/Safari'], file => ['HTML file', '']);
 my @BROWSERS = qw(chrome edge brave firefox safari vivaldi);    # in the wizard's order; Vivaldi is the owner's pick of a sixth
 my ($IMPORT_KEY, @IMPORT_FROM);           # the browser chosen; its profiles or files: [what the window shows, the file]
-my $IMPORT_CUT = 0;                       # whether the property list being read asked for more work than its budget: what lies past it was not read
-my $IMPORT_SEEN = 0;                      # how many bookmarks and folders the file being read has given so far
 my $IMPORT_PROBE = 255;                   # DECLARED(Chrome names its profiles Default and Profile 1, 2, ... and never uses a number twice: when its Local State cannot be read, Profile 1 to this one are looked for, in one request of the reader, and the log names the bound)
 my $IMPORT_PROFILES = 99;                 # DECLARED(the most profiles of one browser that are looked at and listed: the window takes a profile's number below 100; the rest are left out and said)
 my $IMPORT_MORE = 0;                      # how many profiles of the browser chosen were left out
@@ -59,7 +62,7 @@ my $IMPORT_UNNAMED = '';                  # why the browser chosen had its profi
 my $IMPORT_FOLDERS = 1000;                # DECLARED(the most folders one import makes, as many as bookmarks fit: a folder past it is left out with what is in it, counted)
 my %IMPORT_LIFTED;                        # "lzrprf try" alone: each browser whose own folder an Allow chose in this import, for the test's refusals that an Allow lifts
 my ($IMPORT_ASKING, $IMPORT_AGAIN, %IMPORT_ASKED) = ('', '');    # the browser whose folder the Open panel asks for now, what is read again after Allow ("profiles" or a profile's number), and each browser asked for in this import
-my %IMPORT_WHY = (refused => 'macOS kept it out', denied => 'its permissions do not let you read it', home => 'the path of your home folder holds a character the reader does not take', start => 'the reader could not start', missing => 'it is not there', link => 'it is a link, or a folder above it is, and lzrprf follows no link', other => 'it is not a plain file of yours', large => 'it is larger than 32 MiB', unreadable => 'it could not be read');
+my %IMPORT_WHY = (refused => 'macOS kept it out', denied => 'its permissions do not let you read it', home => 'the path of your home folder holds a character the reader does not take', start => 'the reader could not start', missing => 'it is not there', link => 'it is a link, or a folder above it is, and lzrprf follows no link', other => 'it is not a plain file of yours', large => 'it is larger than 32 MiB', unread => 'LZRBRWSR did not read it', unreadable => 'it could not be read');
 
 # The reader's container, on top of $CONTAINER (sub contain): HOME is your home folder, HOME_RE the
 # same as a pattern. The patterns are the files above and no other; a name in them is any name
@@ -178,227 +181,41 @@ sub import_read {                         # an HTML file's bytes, read by lzrprf
     return $text;
 }
 
-sub import_node {                         # one bookmark or folder of a file, or nothing once $IMPORT_NODES were taken
-    my ($name, $url, $kids) = @_;
-    return if ++$IMPORT_SEEN > $IMPORT_NODES;
-    $name //= '';
-    utf8::encode($name) if utf8::is_utf8($name);
-    return $kids ? { name => $name, kids => $kids } : { name => $name, url => $url // '' };
+# What another browser wrote is read by the application alone, by LZRBRWSR's bookmarks module
+# (architecture/bookmarks.md in LZRBRWSR): lzrprf hands it a file's bytes in the page container, as
+# a picture is handed over, with no network, no file and no other program [C1] [C3], and checks
+# every line of its answer before anything is written or shown. Nothing here knows what a browser
+# writes: a question names the browser and holds the file, an answer is lines of one form.
+sub import_asked {                        # the application's answer to one question about a file: its lines without "end", or undef and why
+    my ($question, $bytes) = @_;
+    my ($word) = $question =~ /\A(=[a-z]+) / or return (undef, 'no question');
+    my ($wrote, $why) = contained('bookmarks', "$question\n$bytes", undef, 0, 1);    # [C1] [C3] in the page container, as the tool is run
+    return (undef, $why // 'it did not start') unless defined $wrote;
+    return (undef, 'its answer was not in the form lzrprf takes') unless $wrote =~ /\A\Q$word\E\n(?:.*\n)?end\n\z/s;
+    return [split /\n/, substr($wrote, 0, -4)];
 }
 
-sub import_json {                         # a JSON text, decoded by the JSON code that comes with the system's perl, or nothing and why in $@
-    my ($text) = @_;
-    require JSON::PP;
-    my $all = eval { JSON::PP->new->utf8->max_depth(2 * $IMPORT_DEPTH + 8)->decode($text) };
-    return $all if defined $all || $@ !~ /malformed UTF-8|surrogate/;
-    my $first = $@;
-    require Encode;                       # one bad character anywhere would lose the whole file: a byte that is no UTF-8, or half of a pair written as \uD800 to \uDFFF, becomes U+FFFD, as a browser shows it, and the file is read again
-    my $chars = Encode::decode('UTF-8', $text);
-    $chars =~ s/(?<!\\)((?:\\\\)*)\\u(d[89ab][0-9a-f]{2})(?!\\ud[c-f][0-9a-f]{2})/$1\\ufffd/gi;
-    $chars =~ s/(?<!\\)((?:\\\\)*)(\\ud[89ab][0-9a-f]{2})?\\u(d[c-f][0-9a-f]{2})/defined $2 ? "$1$2\\u$3" : "$1\\ufffd"/gie;
-    $all = eval { JSON::PP->new->max_depth(2 * $IMPORT_DEPTH + 8)->decode($chars) };
-    $@ = $first unless defined $all;
-    return $all;
-}
-
-sub import_json_member {                  # the text of one member of a JSON object's top level, found without decoding the rest, or nothing: strings, brackets and words are stepped over and counted
-    my ($text, $name) = @_;
-    my ($depth, $wanted, $from) = (0, 0);
-    pos($text) = 0;
-    while ($text =~ /\G\s*(?:(")|([{\[])|([}\]])|([:,])|(-?[0-9][0-9.eE+-]*+|true|false|null))/gc) {
-        if (defined $1) {                 # a string, stepped over here and not by one pattern, which gives up past some thousands of escapes
-            my $at = pos($text) - 1;
-            while (1) { $text =~ /\G[^"\\]*+/gc; last if $text =~ /\G"/gc; $text =~ /\G\\./gcs or return }    # no end: not JSON
-            if (defined $from) { return substr($text, $from, pos($text) - $from) if $depth == 1; next }    # the member is a string
-            $wanted = $depth == 1 && substr($text, $at, pos($text) - $at) eq qq("$name");
+sub import_tree {                         # a bookmarks answer, each line checked: (its bar, the rest, how many were left out, -1 when the work given one file ran out), or nothing
+    my @lines = @{ $_[0] }[1 .. $#{ $_[0] }];
+    return unless @lines >= 3 && $lines[0] eq 'bar';
+    my ($over) = pop(@lines) =~ /\Aover (-1|0|[1-9][0-9]{0,8})\z/ or return;
+    my (%part, $in, @open) = (bar => [], rest => []);
+    my $nodes = 0;
+    for my $line (@lines) {
+        if ($line eq 'bar' || $line eq 'rest') {    # the bar, then the rest, each once
+            return if ($in // '') eq 'rest' || ($line eq 'bar') == defined $in;
+            ($in, @open) = ($line, $part{$line});
             next;
         }
-        if (defined $2) { $depth++; next }
-        if (defined $3) { $depth--; return substr($text, $from, pos($text) - $from) if defined $from && $depth == 1; return if $depth < 1; next }
-        if (defined $from) { return substr($text, $from, pos($text) - $from) if $depth == 1 && !defined $4; next }    # a value that is no object or array
-        if (defined $4 && $4 eq ':' && $wanted && $depth == 1) { $text =~ /\G\s*/gc; $from = pos($text) }
+        my ($kind, $depth, $name, $url) = $line =~ /\A([FB]) (0|[1-9][0-9]?) ([^\t\x00-\x1f\x7f]*)(?:\t([^\t\x00-\x1f\x7f]*))?\z/ or return;    # [C15] no tab, line break or other control character in a name or an address
+        return if ($kind eq 'B') != defined $url || $depth > $#open || $depth > $IMPORT_DEPTH + 1 || length $name > $IMPORT_NAME || length($url // '') > $IMPORT_ADDRESS || ++$nodes > $IMPORT_NODES;    # inside the last folder one less deep, never deeper than the folders read and the top folder over them
+        $#open = $depth;
+        my $node = $kind eq 'F' ? { name => $name, kids => [] } : { name => $name, url => $url };
+        push @{ $open[$depth] }, $node;
+        push @open, $node->{kids} if $kind eq 'F';
     }
-    return;
-}
-
-sub lz4_block {                           # an LZ4 block (the block format of lz4) unpacked, at most $most bytes; nothing for one that is not well formed
-    my ($in, $most) = @_;
-    my ($at, $end, $out) = (0, length $in, '');
-    my $more = sub { my $n = 0; while (1) { return -1 if $at >= $end; my $byte = ord substr($in, $at++, 1); $n += $byte; return $n if $byte != 255 } };
-    while ($at < $end) {
-        my $token = ord substr($in, $at++, 1);
-        my $literals = $token >> 4;
-        if ($literals == 15) { my $n = $more->(); return if $n < 0; $literals += $n }
-        return if $at + $literals > $end || length($out) + $literals > $most;
-        $out .= substr($in, $at, $literals);
-        $at += $literals;
-        last if $at == $end;              # the last sequence holds literals alone
-        return if $at + 2 > $end;
-        my $back = unpack 'v', substr($in, $at, 2);
-        $at += 2;
-        return if !$back || $back > length $out;
-        my $length = $token & 15;
-        if ($length == 15) { my $n = $more->(); return if $n < 0; $length += $n }
-        $length += 4;
-        return if length($out) + $length > $most;
-        my $from = substr($out, length($out) - $back, $back < $length ? $back : $length);
-        $out .= $back >= $length ? $from : substr($from x (int($length / $back) + 1), 0, $length);    # a copy that overlaps itself repeats what it copies
-    }
-    return $out;
-}
-
-sub plist_binary {                        # a binary property list (bplist00) as Perl data, or nothing: strings, numbers, arrays and dictionaries; what else it holds is undef
-    my ($text) = @_;
-    return unless length $text >= 40 && substr($text, 0, 8) eq 'bplist00';
-    my ($size, $refs, $count, $top, $table) = unpack 'x6 C C Q> Q> Q>', substr($text, -32);
-    return unless $size >= 1 && $size <= 8 && $refs >= 1 && $refs <= 8 && $count <= length($text) && $top < $count && $table + $count * $size <= length($text) - 32;
-    my $int = sub { my ($at, $n) = @_; my $v = 0; $v = $v * 256 + ord substr($text, $at + $_, 1) for 0 .. $n - 1; return $v };
-    my ($steps, %path) = (0);              # %path: the objects being read, from the top to here; one that holds itself is not read again
-    my $object; $object = sub {
-        my ($ref, $deep) = @_;
-        return if ++$steps > 4 * $IMPORT_NODES || $ref >= $count || $deep > $IMPORT_DEPTH * 2 + 8 || $path{$ref};
-        local $path{$ref} = 1;
-        my $at = $int->($table + $ref * $size, $size);
-        return if $at >= length($text) - 32;
-        my $marker = ord substr($text, $at, 1);
-        my ($kind, $n) = ($marker >> 4, $marker & 15);
-        my $body = $at + 1;
-        if ($kind != 0 && $kind != 1 && $kind != 2 && $kind != 3 && $kind != 8 && $n == 15) {    # a length of 15 or more follows as a number of its own
-            my $head = ord substr($text, $body, 1);
-            return unless $head >> 4 == 1;
-            my $bytes = 1 << ($head & 15);
-            return if $bytes > 8;
-            $n = $int->($body + 1, $bytes);
-            $body += 1 + $bytes;
-        }
-        if ($kind == 1) { return $int->($body, 1 << $n) if (1 << $n) <= 8; return }
-        if ($kind == 5) { return if $body + $n > length $text; return substr($text, $body, $n) }
-        if ($kind == 6) {
-            return if $body + 2 * $n > length $text;
-            require Encode;
-            my $chars = eval { Encode::decode('UTF-16BE', substr($text, $body, 2 * $n)) } // return;
-            utf8::encode($chars);
-            return $chars;
-        }
-        if ($kind == 10) {
-            return if $body + $n * $refs > length $text;
-            my @list;
-            for my $k (0 .. $n - 1) { last if $steps > 4 * $IMPORT_NODES; push @list, $object->($int->($body + $k * $refs, $refs), $deep + 1) }    # past the budget nothing more is read
-            return \@list;
-        }
-        if ($kind == 13) {
-            return if $body + 2 * $n * $refs > length $text;
-            my %dict;
-            for my $k (0 .. $n - 1) {
-                last if $steps > 4 * $IMPORT_NODES;
-                my $key = $object->($int->($body + $k * $refs, $refs), $deep + 1);
-                $dict{$key} = $object->($int->($body + ($n + $k) * $refs, $refs), $deep + 1) if defined $key && !ref $key;
-            }
-            return \%dict;
-        }
-        return;
-    };
-    my $all = $object->($top, 0);
-    $IMPORT_CUT = 1 if $steps > 4 * $IMPORT_NODES;    # past the budget: what was read within it stands, and the rest is said not read
-    return $all;
-}
-
-sub html_text {                           # the text of HTML with its entities as characters, in UTF-8
-    my ($text) = @_;
-    my $char = sub { my $n = $_[0]; return '?' if $n > 0x10ffff || $n >= 0xd800 && $n <= 0xdfff; my $c = chr $n; utf8::encode($c); return $c };
-    $text =~ s/&(?:#(\d{1,7})|#[xX]([0-9A-Fa-f]{1,6})|(amp|lt|gt|quot|apos|nbsp));/defined $1 ? $char->($1) : defined $2 ? $char->(hex $2) : { amp => '&', lt => '<', gt => '>', quot => '"', apos => "'", nbsp => ' ' }->{$3}/ge;
-    return $text;
-}
-
-sub import_html {                         # the Netscape bookmarks file every browser exports: (its bar, the rest)
-    my ($text) = @_;
-    return unless $text =~ /NETSCAPE-Bookmark-file-1/i;
-    my (@stack, $waiting) = ([]);
-    my $root = $stack[0];
-    while ($text =~ m{<(/?)(DL|H3|A)\b([^>]*)>(?:([^<]*)</(?:H3|A)\s*>)?}gi) {
-        my ($close, $tag, $attributes, $inner) = ($1, uc $2, $3, $4 // '');
-        if ($tag eq 'DL') {
-            if ($close) { pop @stack if @stack > 1 }
-            else { push @stack, $waiting ? $waiting->{kids} : $stack[-1]; undef $waiting }
-            next;
-        }
-        next if $close;
-        my $name = html_text($inner =~ s/\s+/ /gr);
-        if ($tag eq 'H3') {
-            my $folder = @stack <= $IMPORT_DEPTH ? import_node($name, undef, []) : undef;
-            $waiting = $folder // { kids => [] };    # a folder too deep, or one too many, takes what is in it with it
-            $folder->{bar} = 1 if $folder && $attributes =~ /PERSONAL_TOOLBAR_FOLDER\s*=\s*"true"/i;
-            $folder->{unfiled} = 1 if $folder && $attributes =~ /UNFILED_BOOKMARKS_FOLDER\s*=\s*"true"/i;    # Firefox's Other Bookmarks
-            push @{ $stack[-1] }, $folder if $folder;
-        } else {
-            my ($href) = $attributes =~ /\bHREF\s*=\s*"([^"]*)"/i;
-            my $mark = import_node($name, html_text($href // '')) or next;
-            push @{ $stack[-1] }, $mark;
-        }
-    }
-    my ($bar) = grep { $_->{kids} && $_->{bar} } @$root;
-    ($bar) = grep { $_->{kids} && $_->{name} =~ /^(?:Bookmarks ?bar|Bookmarks Toolbar|Favou?rites|BookmarksBar)$/i } @$root unless $bar;    # Safari's export names its bar Favorites and marks it no other way
-    my @rest = grep { !$bar || $_ != $bar } @$root;
-    my ($unfiled) = grep { $_->{kids} && $_->{unfiled} } @rest;
-    return ($bar ? $bar->{kids} : [], import_tops('Bookmarks menu' => [grep { $_ != $unfiled } @rest], 'Other bookmarks' => $unfiled->{kids})) if $unfiled;    # Firefox's export: what is at its top is its Bookmarks Menu, as in its own backups
-    my @loose = grep { !$_->{kids} } @rest;
-    my ($other) = grep { $_->{kids} && $_->{name} =~ /^Other bookmarks$/i } @rest;
-    push @{ $other->{kids} }, @loose if $other;    # bookmarks at the top of the file go into Other bookmarks, as Chrome keeps them
-    return ($bar ? $bar->{kids} : [], [(grep { $_->{kids} } @rest), $other ? () : @{ import_tops('Other bookmarks' => \@loose) }]);
-}
-
-sub import_chromium {                     # Chrome's Bookmarks file, and that of each browser made from Chromium: (its bar, the rest)
-    my ($text) = @_;
-    my $all = import_json($text);
-    return unless ref $all eq 'HASH' && ref $all->{roots} eq 'HASH';
-    my $nodes; $nodes = sub {
-        my ($list, $deep) = @_;
-        return [] unless ref $list eq 'ARRAY' && $deep <= $IMPORT_DEPTH;
-        return [map { ref $_ ne 'HASH' ? () : ($_->{type} // '') eq 'folder' ? (import_node($_->{name}, undef, $nodes->($_->{children}, $deep + 1)) // ()) : ($_->{type} // '') eq 'url' ? (import_node($_->{name}, $_->{url}) // ()) : () } @$list];
-    };
-    my $roots = $all->{roots};
-    my $top = sub { ref $roots->{$_[0]} eq 'HASH' ? $nodes->($roots->{$_[0]}{children}, 1) : [] };
-    return ($top->('bookmark_bar'), import_tops('Other bookmarks' => $top->('other'), 'Mobile bookmarks' => $top->('synced')));
-}
-
-sub import_tops { my @tops = @_; return [map { my ($name, $kids) = @tops[2 * $_, 2 * $_ + 1]; @$kids ? import_node($name, undef, $kids) // () : () } 0 .. $#tops / 2] }    # a source's top folders but its bar, each under its own name, the empty ones left out
-
-
-sub import_firefox {                      # a Firefox backup, bookmarkbackups/*.jsonlz4: "mozLz40", a zero byte, the size unpacked in 4 bytes, then one LZ4 block
-    my ($text) = @_;
-    return unless length $text > 12 && substr($text, 0, 8) eq "mozLz40\0";
-    my $size = unpack 'V', substr($text, 8, 4);
-    return if $size > $IMPORT_OUT;
-    my $json = lz4_block(substr($text, 12), $size) // return;
-    return unless length $json == $size;
-    my $all = import_json($json);
-    return unless ref $all eq 'HASH' && ref $all->{children} eq 'ARRAY';
-    my $nodes; $nodes = sub {
-        my ($list, $deep) = @_;
-        return [] unless ref $list eq 'ARRAY' && $deep <= $IMPORT_DEPTH;
-        return [map { ref $_ ne 'HASH' ? () : ($_->{type} // '') eq 'text/x-moz-place-container' ? (import_node($_->{title}, undef, $nodes->($_->{children}, $deep + 1)) // ()) : ($_->{type} // '') eq 'text/x-moz-place' ? (import_node($_->{title}, $_->{uri}) // ()) : () } @$list];
-    };
-    my %root = map { ref $_ eq 'HASH' && defined $_->{guid} ? ($_->{guid} => $_->{children}) : () } @{ $all->{children} };
-    return ($nodes->($root{toolbar_____}, 1), import_tops('Bookmarks menu' => $nodes->($root{menu________}, 1), 'Other bookmarks' => $nodes->($root{unfiled_____}, 1), 'Mobile bookmarks' => $nodes->($root{mobile______}, 1)));
-}
-
-sub import_safari {                       # Safari's Bookmarks.plist: (its bar, the rest)
-    my ($text) = @_;
-    my $all = plist_binary($text);
-    return unless ref $all eq 'HASH' && ref $all->{Children} eq 'ARRAY';
-    my $nodes; $nodes = sub {
-        my ($list, $deep) = @_;
-        return [] unless ref $list eq 'ARRAY' && $deep <= $IMPORT_DEPTH;
-        return [map {
-            my $one = $_;
-            my $type = ref $one eq 'HASH' ? $one->{WebBookmarkType} // '' : '';
-            $type eq 'WebBookmarkTypeList' ? (import_node($one->{Title}, undef, $nodes->($one->{Children}, $deep + 1)) // ())
-                : $type eq 'WebBookmarkTypeLeaf' ? (import_node(ref $one->{URIDictionary} eq 'HASH' ? $one->{URIDictionary}{title} : '', $one->{URLString}) // ()) : ()
-        } @$list];
-    };
-    my %root = map { ref $_ eq 'HASH' ? (($_->{Title} // '') => $_) : () } @{ $all->{Children} };
-    my $top = sub { $root{$_[0]} ? $nodes->($root{$_[0]}{Children}, 1) : [] };
-    return ($top->('BookmarksBar'), import_tops('Bookmarks menu' => $top->('BookmarksMenu'), 'Reading List' => $top->('com.apple.ReadingList')));
+    return unless ($in // '') eq 'rest';
+    return ($part{bar}, $part{rest}, $over);
 }
 
 sub import_profiles_of {                  # a browser's profiles that hold bookmarks: why none was found, or undef; then each [the name shown, the file]
@@ -412,14 +229,13 @@ sub import_profiles_of {                  # a browser's profiles that hold bookm
     if ($key eq 'firefox') {
         my ($ini) = import_reader("r:$base/profiles.ini");
         return $ini->[1] unless defined $ini->[0];
-        my (@dirs, %one);
-        for my $line (split /\r?\n/, "$ini->[0]\n[end]") {
-            if ($line =~ /^\[/) {
-                my $path = $one{Path} // '';
-                $path = index($path, "$base/") == 0 ? substr($path, length "$base/") : '' if ($one{IsRelative} // '1') ne '1';    # an absolute path is read only in Firefox's own folder
-                push @dirs, [plain_name($one{Name} // $path), "$base/$path"] if $path =~ m{\A[^/.][^/]*(?:/[^/.][^/]*)?\z};
-                %one = ();
-            } elsif ($line =~ /^(Name|Path|IsRelative)=(.{1,500})$/) { $one{$1} = $2 }
+        my ($said, $why) = import_asked('=profiles firefox', $ini->[0]);
+        return import_unread($key, $why // 'its answer holds more profiles than it may') unless $said && @$said <= $IMPORT_LISTED + 1;
+        my @dirs;
+        for (@$said[1 .. $#$said]) {
+            my ($relative, $name, $path) = /\Aprofile ([01])\t([^\t\x00-\x1f\x7f]{0,2000})\t([^\t\x00-\x1f\x7f]{1,2000})\z/ or return import_unread($key, 'its answer was not in the form lzrprf takes');
+            $path = index($path, "$base/") == 0 ? substr($path, length "$base/") : '' unless $relative;    # an absolute path is read only in Firefox's own folder
+            push @dirs, [plain_name(length $name ? $name : $path), "$base/$path"] if $path =~ m{\A[^/.][^/]*(?:/[^/.][^/]*)?\z};
         }
         ($IMPORT_MORE, $#dirs) = (@dirs - $IMPORT_PROFILES, $IMPORT_PROFILES - 1) if @dirs > $IMPORT_PROFILES;
         my @lists = import_reader(map { "l:$_->[1]/bookmarkbackups" } @dirs);
@@ -427,48 +243,53 @@ sub import_profiles_of {                  # a browser's profiles that hold bookm
         return (@found ? undef : import_why(@lists), @found);
     }
     my ($state) = import_reader("r:$base/Local State");    # the names of the profiles, as the browser's own profile picker shows them
-    my $part = defined $state->[0] ? import_json_member($state->[0], 'profile') : undef;    # a Local State is often megabytes: the one member read alone takes a thousandth of the time
-    my $all = defined $part ? import_json(qq({"profile":$part})) : undef;
-    $all = import_json($state->[0]) if defined $state->[0] && ref $all ne 'HASH';    # not found so: the whole is read, and why it fails is said
-    my $cache = ref $all eq 'HASH' && ref $all->{profile} eq 'HASH' && ref $all->{profile}{info_cache} eq 'HASH' ? $all->{profile}{info_cache} : undef;
-    if (!$cache && ($state->[1] // '') eq 'refused' && !$IMPORT_ASKED{$key}) {    # macOS lets the reader see the profiles' files and not read the names: the Open panel asks first, so that after Allow the names are read with the rest
+    my ($named, $unnamed) = defined $state->[0] ? import_named($key, $state->[0]) : ();
+    if (!$named && ($state->[1] // '') eq 'refused' && !$IMPORT_ASKED{$key}) {    # macOS lets the reader see the profiles' files and not read the names: the Open panel asks first, so that after Allow the names are read with the rest
         noted("macOS kept lzrprf's reader out of $BROWSERS{$key}[0]'s Local State (EPERM), where the names of its profiles are, so the Open panel asks for $BROWSERS{$key}[0]'s folder before they are listed.");    # the line a real Mac's log shows of it
         return 'refused';
     }
-    $IMPORT_UNNAMED = $cache ? '' : defined $state->[0] ? (defined $all ? 'it holds no list of profiles' : 'it is not JSON lzrprf reads (' . ($@ =~ s/\s+at \S+ line \d+.*//sr =~ s/[^\x20-\x7e]/?/gr) . ')') : $IMPORT_WHY{ $state->[1] };    # why the folders' names are shown, for the log
-    $IMPORT_UNNAMED .= "; the profiles were looked for as Default and Profile 1 to Profile $IMPORT_PROBE" if !$cache;
-    my $probed = !$cache;
-    $cache //= { map { $_ => {} } 'Default', map { "Profile $_" } 1 .. $IMPORT_PROBE };    # no names to read: the profiles are looked for by their usual folders
-    my @dirs = grep { /^[A-Za-z0-9][A-Za-z0-9 ._-]{0,63}\z/ } sort keys %$cache;
-    ($IMPORT_MORE, $#dirs) = (@dirs - $IMPORT_PROFILES, $IMPORT_PROFILES - 1) if !$probed && @dirs > $IMPORT_PROFILES;    # folders looked for are counted once found
+    $IMPORT_UNNAMED = $named ? '' : defined $state->[0] ? $unnamed : $IMPORT_WHY{ $state->[1] };    # why the folders' names are shown, for the log
+    $IMPORT_UNNAMED .= "; the profiles were looked for as Default and Profile 1 to Profile $IMPORT_PROBE" if !$named;
+    my %shown = map { ($_->[0] => $_) } @{ $named // [] };
+    my @dirs = $named ? map { $_->[0] } @$named : sort 'Default', map { "Profile $_" } 1 .. $IMPORT_PROBE;    # no names to read: the profiles are looked for by their usual folders
+    ($IMPORT_MORE, $#dirs) = (@dirs - $IMPORT_PROFILES, $IMPORT_PROFILES - 1) if $named && @dirs > $IMPORT_PROFILES;    # folders looked for are counted once found
     my @there = import_reader(map { "s:$base/$_/Bookmarks" } @dirs);
-    my $bytes = sub { my ($text) = @_; utf8::encode($text) if utf8::is_utf8($text); return $text };
     my $chars = sub { my ($text) = @_; utf8::decode($text); return $text };
     my @found = map {    # each as shown: the name and the address made plain first, so that two alike on the screen are alike here; a Bookmarks that is a link or no plain file is shown, and why it is not read is said when it is chosen
-        my ($name, $address, $dir) = ($there[$_][0] // '') =~ /^(?:file|link|other)$/ ? @{ import_profile_name($dirs[$_], $cache->{ $dirs[$_] }) } : ();
-        defined $dir ? [plain_name($bytes->($name), $dir), "$base/$dir/Bookmarks", length $address ? plain_name($bytes->($address), '') : '', $dir] : ();
+        my ($dir) = $dirs[$_];
+        my ($name, $address) = $shown{$dir} ? @{ $shown{$dir} }[1, 2] : ($dir, '');
+        ($there[$_][0] // '') =~ /^(?:file|link|other)$/ ? [plain_name($name, $dir), "$base/$dir/Bookmarks", length $address ? plain_name($address, '') : '', $dir] : ();
     } 0 .. $#dirs;
     ($IMPORT_MORE, $#found) = (@found - $IMPORT_PROFILES, $IMPORT_PROFILES - 1) if @found > $IMPORT_PROFILES;
     require Unicode::Normalize; my $alike = sub { lc Unicode::Normalize::NFC($chars->($_[0])) };    # composed and lower case: an a with a ring as one character or as two is the same name
-    my %named; $named{ $alike->("$_->[0]\t$_->[2]") }++ for @found;
+    my %twice; $twice{ $alike->("$_->[0]\t$_->[2]") }++ for @found;
     require Unicode::Collate;
     my $order = Unicode::Collate->new(level => 2);    # by name as the browser's picker lists them, Å with A and ö with o
-    @found = map { [$_->[1][0], $_->[1][1], $named{ $alike->("$_->[1][0]\t$_->[1][2]") } > 1 ? $_->[1][3] : $_->[1][2]] }    # the account's address beside a name, and the folder only where two are alike in both
+    @found = map { [$_->[1][0], $_->[1][1], $twice{ $alike->("$_->[1][0]\t$_->[1][2]") } > 1 ? $_->[1][3] : $_->[1][2]] }    # the account's address beside a name, and the folder only where two are alike in both
         sort { $order->cmp($a->[0][0], $b->[0][0]) || $order->cmp($a->[0][1], $b->[0][1]) || $a->[1][3] cmp $b->[1][3] }
         map { [[$chars->($_->[0]), $chars->($_->[2])], $_] } @found;
     return (@found ? undef : import_why($state, @there), @found);
 }
 
-sub import_profile_name {                 # one profile of a browser made from Chromium as its picker shows it: (the name, the account's address or "", the folder), in characters
-    my ($dir, $one) = @_;
-    $one = {} unless ref $one eq 'HASH';
-    my $text = sub { my $v = $one->{ $_[0] }; return defined $v && !ref $v ? $v =~ s/\s+/ /gr =~ s/^ | $//gr : '' };
-    my ($name, $gaia) = ($text->('name'), length $text->('gaia_given_name') ? $text->('gaia_given_name') : $text->('gaia_name'));
-    $name = $gaia if length $gaia && ($one->{is_using_default_name} || !length $name);    # "Person 1" or "Your Chrome" while the name is the default: the picker shows the account's given name
-    $name = $dir unless length $name;    # the folder, as a last resort
-    my $address = $text->('user_name');
-    $address = '' unless $address =~ /\A[^\s\@]{1,200}\@[^\s\@]{1,200}\z/;
-    return [$name, $address, $dir];
+sub import_named {                        # the profiles a Local State names, as the application read them: [[folder, name, address], ...], or undef and why they are not
+    my ($key, $state) = @_;
+    my ($said, $why) = import_asked("=profiles $key", $state);
+    return (undef, "LZRBRWSR did not read it ($why)") unless $said;
+    return (undef, $1) if @$said == 2 && $said->[1] =~ /\Aunnamed ([\x20-\x7e]{1,300})\z/;    # the application's words of why: plain ASCII, one line
+    return (undef, "LZRBRWSR's answer holds more profiles than it may") if @$said > $IMPORT_LISTED + 1;
+    my (@named, %seen);
+    for (@$said[1 .. $#$said]) {
+        my ($dir, $name, $address) = /\Aprofile ([A-Za-z0-9][A-Za-z0-9 ._-]{0,63})\t([^\t\x00-\x1f\x7f]{1,$IMPORT_NAME})\t((?:[^\s\@\x00-\x1f\x7f]{1,800}\@[^\s\@\x00-\x1f\x7f]{1,800})?)\z/ or return (undef, "LZRBRWSR's answer was not in the form lzrprf takes");
+        return (undef, "LZRBRWSR's answer names a folder twice") if $seen{$dir}++;
+        push @named, [$dir, $name, $address];
+    }
+    return \@named;
+}
+
+sub import_unread {                       # the application did not read a browser's list of profiles: said in the log, and why for the wizard
+    my ($key, $why) = @_;
+    noted("LZRBRWSR did not read $BROWSERS{$key}[0]'s list of profiles: $why.");
+    return 'unread';
 }
 
 sub import_why { my %is = map { ($_->[1] // '') => 1 } @_; return (grep { $is{$_} } qw(home start refused denied link other large unreadable))[0] // 'missing' }    # why nothing was found, of the reader's answers: the weightiest
@@ -483,10 +304,16 @@ sub import_files {                        # the bookmarks files in Downloads, De
             next unless -f _ && $is[4] == $< && $is[7] <= $IMPORT_BYTES;
             sysopen(my $one, $file, O_RDONLY | O_NOFOLLOW | O_NONBLOCK) or next;
             defined sysread($one, my $head, 512) or next;
-            push @found, [plain_name("$where/$entry"), $file, $is[9]] if $head =~ /NETSCAPE-Bookmark-file-1/i;
+            push @found, [plain_name("$where/$entry"), $file, $is[9], $head];
         }
     }
     @found = sort { $b->[2] <=> $a->[2] || $a->[0] cmp $b->[0] } @found;
+    $#found = $IMPORT_LISTED - 1 if @found > $IMPORT_LISTED;    # the newest are asked about; an older one past them is not offered
+    return unless @found;
+    my ($said, $why) = import_asked('=heads ' . @found, join '', map { length($_->[3]) . "\n$_->[3]" } @found);    # which are bookmarks files the application says: each file's first bytes, its length first
+    my @is = $said && @$said == @found + 1 ? map { $said->[$_ + 1] =~ /\Ahead $_ ([01])\z/ ? $1 : -1 } 0 .. $#found : ();
+    if (!@is || grep { $_ < 0 } @is) { noted('LZRBRWSR did not say which HTML files are bookmarks files (' . ($why // 'its answer was not in the form lzrprf takes') . '), so none is offered.'); return }
+    @found = @found[grep { $is[$_] } 0 .. $#found];
     return @found[0 .. ($#found < $IMPORT_FOUND - 1 ? $#found : $IMPORT_FOUND - 1)];
 }
 
@@ -622,10 +449,12 @@ sub import_go {                           # a profile or a file chosen: read, an
     busy("Importing from $source.");
     my ($text, $why) = $key eq 'file' ? import_read($from->[1]) : @{ (import_reader("r:$from->[1]"))[0] };
     return $key ne 'file' && $why eq 'refused' ? import_kept($key, $n) : import_refused("$source could not be read: $IMPORT_WHY{$why}.") unless defined $text;
-    ($IMPORT_SEEN, $IMPORT_CUT) = (0, 0);
-    my ($bar, $rest) = { chrome => \&import_chromium, edge => \&import_chromium, brave => \&import_chromium, vivaldi => \&import_chromium, firefox => \&import_firefox, safari => \&import_safari, file => \&import_html }->{$key}->($text);
-    return import_refused("$source holds no bookmarks lzrprf can read.") unless $bar;
-    my $plan = import_plan($bar, $rest, $IMPORT_SEEN > $IMPORT_NODES ? $IMPORT_SEEN - $IMPORT_NODES : $IMPORT_CUT ? -1 : 0);
+    my ($said, $unasked) = import_asked("=bookmarks $key", $text);    # the browser's file read by the application alone
+    return import_refused("$source was not read: LZRBRWSR did not run ($unasked).") unless $said;
+    return import_refused("$source holds no bookmarks LZRBRWSR can read.") if @$said == 1;
+    my ($bar, $rest, $over) = import_tree($said);
+    return import_refused("Nothing was imported from $source: LZRBRWSR's answer was not in the form lzrprf takes.") unless $bar;
+    my $plan = import_plan($bar, $rest, $over);
     my ($root, %order, @order_of) = (marks_root());
     mkdir $root, 0700 unless -e $root || -l $root;
     return import_refused("Nothing was imported: $root is not a folder of yours.") unless owned_folder($root);
