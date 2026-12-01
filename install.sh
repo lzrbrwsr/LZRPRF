@@ -166,11 +166,11 @@ BASE="${LZRBRWSR_BASE:-https://lzrbrwsr.com}"
 # that differ. lzrprf itself still comes from its public repository at one fixed commit (LZRPRF_BASE), which no cache delays.
 SECOND="${LZRBRWSR_SECOND:-${LZRBRWSR_BASE:-https://lzrbrwsr.vercel.app}}"
 FILE="lzrbrwsr-macos-arm64.tar.gz"
-SHA256="a1615269424958af5b28d70b42880c9ec8b474db9954f6a77f9e53bd5f4909f8"
-RELEASE="191"
-LZRPRF_COMMIT="2a5f2e4e0d89893563462c9c7ea33a1c0679ebdf"
+SHA256="9ed8c74ac77c8d6677220701b13af8efee3ced450c1b9d1ee3725327ac41775c"
+RELEASE="196"
+LZRPRF_COMMIT="69ffcbd3ee015a55f1bbdccbdcc79d884cda4074"
 LZRPRF_BASE="${LZRPRF_BASE:-https://raw.githubusercontent.com/lzrbrwsr/lzrprf/$LZRPRF_COMMIT}"
-LZRPRF_SHA256="e4b310474a42a0c7750fbb71b10c6b2ce7cc332ce99bbf5a0246e0396cba956d"
+LZRPRF_SHA256="a326e75ed6a07f7c7fd308b7f05c9728cc034340feb65e79596662c6995a154c"
 SELFTEST_SHA256="44a753011313867fad782730dca1b8fc4900244603d9cafdd9cd48567fa36956"
 # BLOCKLIST_SHA256: the list of addresses lzrprf never opens, digests only, read by lzrprf from beside itself
 BLOCKLIST_SHA256="9a2c542c7b59fd9ba88d84a21f363f18599561e7010e319e45bc9a383fc8a092"
@@ -787,25 +787,25 @@ cmp -s "$tmp/plist" "$tmp/unpacked/LZRBRWSR.app/Contents/Info.plist" || stop "th
 # installer is fetched from, by Terminal, after you chose to install it. "report" is where a report
 # goes, and only when you pressed Send.
 cat >"$tmp/release" <<'RELEASEFILE'
-release 191
+release 196
+new A dialog that opens over a page's pictures, like google.com's cookie question, now shows its words instead of a blank white box.
+new Pages that set text and boxes in columns, like a list of links or cards in two or three columns, now spread them across the columns instead of one long column.
+new Pages that fade a picture or text out at its edge, blur what lies behind a panel, or cut a box to a circle, a slanted shape or rounded corners now draw it as browsers do.
+new On a Retina screen a page's glow around a large box, like the frame on lzrbrwsr.com, is drawn instead of left out.
+new A report's picture of the window now records where the page was placed in it, so a blank or shifted picture can be traced.
 new A page's clip-path inset() cuts the box and its words as browsers do, and a video's poster is fitted into its place instead of stretched.
-new Pages no longer show faint lines in a grid across them when the window is wider than the page is laid out for.
-new A short page with a dark background is dark to the bottom of the window, not white under its end, as on lzrbrwsr.com.
-new Pages that draw a picture as a box's background, like a cover photo or an icon, show it instead of an empty box.
-new The picture of the window you can attach to a report shows the page again after you scrolled it, not a white window.
-new Pages like yle.fi with colour gradients no longer work each gradient out again on every frame: planning 16 ms down to 9 ms a frame.
 home local
 newest https://lzrbrwsr.com/latest
 installer https://lzrbrwsr.com/install.sh
 same https://lzrbrwsr.vercel.app/install.sh
 report https://origin.lzrbrwsr.com/report
 file lzrbrwsr 604a5cf1225c06b9beb01f80bd01d81645855dd3d63fc16a78b5e91198966eb1
-file lzrbrwsr-bin 53e218bdaef567e53057f3247aa62b8cf7d44093bda349c5328f1c0a12d5391a
+file lzrbrwsr-bin 5c8e305a5ee9b7e426bb7d736b2e2b882952281dc63c0e8bef82657c99ddc271
 file arti b27695a75064d3a768485b17071e7c58c2281cb93694a554fd379b15a134e444
 file core-lzrbrwsr-trmnl fbc65cb98b589d5f61bf828fd03aa94e9c50663029fcb1b5ef08f398ab98c2d4
 file core-lzrbrwsr-cht 48969072fdac4102cf335460762167ac948ae8732d69555208e5b557b9d50b00
 file lzrbrwsr-window 6ca18b7da2343ecf8ed4a7cce13c00bc81ef8cf74572940fd0c8d97657257e3a
-lzrprf e4b310474a42a0c7750fbb71b10c6b2ce7cc332ce99bbf5a0246e0396cba956d
+lzrprf a326e75ed6a07f7c7fd308b7f05c9728cc034340feb65e79596662c6995a154c
 blocklist 9a2c542c7b59fd9ba88d84a21f363f18599561e7010e319e45bc9a383fc8a092
 RELEASEFILE
 cmp -s "$tmp/release" "$tmp/unpacked/LZRBRWSR.app/Contents/Resources/release" || stop "the app's release file is not the one written out in the installer."
