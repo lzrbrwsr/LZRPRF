@@ -139,7 +139,7 @@ my $LIVE_INPUT = 1040;                      # DECLARED(LONGEST_INPUT of the appl
 my $LIVE_TEXT = 1024;                       # DECLARED(LONGEST_TEXT of the same module: the most bytes of the text of one "=text" line)
 my $LIVE_HELD = 65536;                     # DECLARED(the most input the keeper holds for a page that does not read it: bounded in the keeper; the parent retains at most 1 MiB more and resumes partial writes when the relay is writable)
 my $LIVE_FETCH_KEPT_MOST = 8192;        # MEASURED(LZRCHT's Discord, a kept app: 372 scripts at its first load, then its lazy chunks and API calls for the day its tab stays open; the application's MOST_KEPT_EXTERNAL, engine/bindings/loading.rs)
-my $LIVE_FETCH_MOST = 600;               # DECLARED([C19] the most addresses one page kept running may ask for in its life: one every three seconds for its half hour; a page that asks for more is answered "=fetched 0 0 0")
+my $LIVE_FETCH_MOST = 20_000;            # DECLARED([C19] the most addresses one page kept running may ask for in its life: a bound against a runaway script only, never met by a large page loading all of its news and pictures (600 cut yle.fi short, ticket 1603); a page that asks for more is answered "=fetched 0 0 0")
 my $LIVE_FETCH_UP = 65536;                # DECLARED([C19] LONGEST_BODY_UP of the application's scripted module, src/page/scripted.rs: the most bytes of a body a page's request carries up)
 my $LIVE_FETCH_LINE = 8300;               # DECLARED([C19] the longest "=fetch" line: its words, 65536, the longest type and an address of LONGEST_GO, 8192, as the application writes it)
 my $LAYERS_RATE = 524288;                 # DECLARED([C18] the bytes of "=layers" lines a page kept running may write a second, steadily: a scene of about 79 layers moving at 60 frames a second wrote 19 to 70 kB a second, MEASURED in the layer bench; seven times its most)
@@ -8280,6 +8280,7 @@ sub fetch {
     my $up = $sends ? $ask->{body} : $ask && defined $ask->{key} ? "Authorization: Bearer $ask->{key}\n" : undef;    # [C19] the body a page's POST carries, all that is carried besides the request; or the key that reads the answer to a support request, as a line curl adds to its request, so that no list of processes shows it (sub support_read)
     my @asked = !$ask ? () : ($ask->{method} eq 'HEAD' ? ('--head') : (), defined $ask->{key} ? ('-H', '@-') : (), $sends ? ('--data-binary', '@-', '-H', 'Content-Type:' . ($ask->{type} eq '-' ? '' : " $ask->{type}"), '-H', 'Expect:') : (), defined $ask->{origin} ? ('-H', "Origin: $ask->{origin}") : ());    # [C19]
     push @asked, '--request', $ask->{method} if $sends && $ask->{method} ne 'POST';
+    push @asked, '--request', 'OPTIONS', '-H', 'Access-Control-Request-Method: ' . ($ask->{type} =~ /\A([A-Z]+)/)[0], $ask->{type} =~ /:(.+)\z/ ? ('-H', "Access-Control-Request-Headers: $1") : () if $ask && $ask->{method} eq 'OPTIONS';    # ticket 1603: the CORS preflight the engine asks for, with no credentials (Fetch 4.8)
     my $cookie = $page && !($ask && $ask->{kept_app}) ? sso_cookie($url) : $ask ? $ask->{cookie} : undef;    # [C7] the cookies of a provider you connected in this profile, to that provider's own hosts only (sub sso_cookie), carried on curl's input and never on its command line
     my $jarred = ($page || $ask && defined $ask->{top}) && !defined $cookie && !jar_skips($url);    # [C7] or else the jar's, for a page you visit or a page kept running outside the sandbox (sub jar_cookie)
     my $ahead = $ask && exists $ask->{jar};    # a request made ahead: the window asked the jar before this run began, and tells it of the answer when the page takes it (sub prefetch_pump)
@@ -11083,10 +11084,14 @@ sub live_turn {
 # anything else (src/page/scripted.rs):
 #
 #   =fetch METHOD BODYLEN TYPE [DEST] URL   then exactly BODYLEN bytes of its body
-#       METHOD   GET, HEAD or POST
+#       METHOD   GET, HEAD or POST, or OPTIONS for the engine's CORS preflight
+#                (ticket 1603: yle.fi's news below its first views comes by a
+#                JSON POST to another host, preflighted first)
 #       BODYLEN  0 to $LIVE_FETCH_UP, and 0 for GET and HEAD
 #       TYPE     "-", or for a POST one of text/plain,
-#                application/x-www-form-urlencoded and application/json
+#                application/x-www-form-urlencoded and application/json; for
+#                OPTIONS the method asked for, then ":" and the header names
+#                asked for when there are any (no cookie goes with it)
 #       DEST     what the answer is for: data, script, module, worker,
 #                frame or image; a line without it is data, as before [C26]
 #       URL      printable, at most 8192 bytes
@@ -11237,8 +11242,8 @@ sub live_fetched {                        # [C19]
     if (substr($line, 0, 6) eq '=soon ') { return if $live->{kept_app}; $line =~ m{^=soon (script|image|data) ([\x21-\x7e]{1,8192})$} or return live_end($live, 'it wrote a line of no form'); return prefetch_soon($live, $1, $2) }
     return kept_app_fetched($live, $line, $body, $auth) if $live->{kept_app};
     return live_replied($live, 0, '', '') if $live->{home};    # the local home has no network door, including absolute script requests    # [C26]
-    my ($method, $size, $type, $dest, $as, $to) = $line =~ m{^=fetch (GET|HEAD|POST) (0|[1-9][0-9]{0,5}) (-|text/plain|application/x-www-form-urlencoded|application/json) (?:(data|script|module|worker|frame|image) )?(?:as ([a-z]{1,16}) )?([\x21-\x7e]{1,8192})$} or return live_end($live, 'it wrote a line of no form');
-    return live_end($live, 'it wrote a line of no form') if $method ne 'POST' && ($size || $type ne '-');
+    my ($method, $size, $type, $dest, $as, $to) = $line =~ m{^=fetch (GET|HEAD|POST|OPTIONS) (0|[1-9][0-9]{0,5}) (-|text/plain|application/x-www-form-urlencoded|application/json|[A-Z]{1,16}(?::[a-z0-9!#\$%&'*+.^_\x60|~,-]{1,1024})?) (?:(data|script|module|worker|frame|image) )?(?:as ([a-z]{1,16}) )?([\x21-\x7e]{1,8192})$} or return live_end($live, 'it wrote a line of no form');
+    return live_end($live, 'it wrote a line of no form') if $method eq 'OPTIONS' ? $size || $type !~ /\A[A-Z]/ : $type =~ /\A[A-Z]/ || $method ne 'POST' && ($size || $type ne '-');    # ticket 1603: a CORS preflight names the method and header names it asks for, and nothing else carries that
     $dest //= 'data';                     # [C26] a line of an application from before the destination word
     return live_end($live, 'it wrote a line of no form') if defined $as && !identity_word($as);    # [C7] D19: an identity lzrprf holds no header set for is no request at all
     my ($url, $host) = address($to);
@@ -11296,7 +11301,7 @@ sub live_fetched {                        # [C19]
     }
     if (!$why) { my $shield = shield_said($url); $why = shield_why($shield) if $shield ne 'allow' }    # [C28] before any DNS lookup, including requests while a page is still being read
     my $where;
-    my $sent_ask = { method => $method, type => $type, body => $body, origin => $host eq $live->{host} ? undef : "https://$live->{host}", cookie => scalar(sso_cookie($url, $live->{host})), top => $allowed eq 'sandbox' ? undef : $live->{url}, as => $as, dest => $dest, from => $live->{host} };
+    my $sent_ask = { method => $method, type => $type, body => $body, origin => $host eq $live->{host} ? undef : "https://$live->{host}", cookie => $method eq 'OPTIONS' ? undef : scalar(sso_cookie($url, $live->{host})), top => $allowed eq 'sandbox' || $method eq 'OPTIONS' ? undef : $live->{url}, as => $as, dest => $dest, from => $live->{host} };
     prefetch_go($url, $live->{url}) if !$why && $dest =~ /^(?:script|module)$/;    # [C19] its first external script shows the page runs them: the others it names are fetched ahead now
     my @ahead = $why ? () : prefetch_take($url, $sent_ask, $live->{until});    # [C19] this very request, fetched ahead while the page was read (sub prefetch_begin): judged, looked up and written down before it was made
     timed(join q{ }, "asked $$", @ahead ? "ahead" : "now", $dest // "plain", $host eq $live->{host} ? "own" : "other", $url =~ m{([A-Za-z0-9.-]{1,24})\z}) if $TIMED;    # "lzrprf try" with "times": which of the page's requests were here already (scripts/load-timeline.pl)
@@ -11308,7 +11313,7 @@ sub live_fetched {                        # [C19]
     ($got, $from) = @ahead[0, 2] if @ahead && !$why;
     if (!$why && !@ahead) {
         record("$url -> lzrprf connects " . ($TOR_WANTED ? "through Tor, one circuit for $host" : 'to the first that answers of: ' . join(', ', map { $_->{text} } @$where)), $kept) or return live_replied($live, 0, '', '');    # [C5] written down first, connected second
-        ($got, $why, $from) = fetch($url, $where, { method => $method, type => $type, body => $body, origin => $host eq $live->{host} ? undef : "https://$live->{host}", cookie => scalar(sso_cookie($url, $live->{host})), top => $allowed eq 'sandbox' ? undef : $live->{url}, as => $as, dest => $dest, from => $live->{host} });    # [C6] [C7] cookies only of a provider you connected, and only from a page of that provider's own family (sub sso_cookie)
+        ($got, $why, $from) = fetch($url, $where, { method => $method, type => $type, body => $body, origin => $host eq $live->{host} ? undef : "https://$live->{host}", cookie => $method eq 'OPTIONS' ? undef : scalar(sso_cookie($url, $live->{host})), top => $allowed eq 'sandbox' || $method eq 'OPTIONS' ? undef : $live->{url}, as => $as, dest => $dest, from => $live->{host} });    # [C6] [C7] cookies only of a provider you connected, and only from a page of that provider's own family (sub sso_cookie)
         prefetch_keep($url, $sent_ask, $got, $from) if !$why && $allowed eq 'sandbox' && !$live->{until};    # [C19] kept for the page's next layout in this visit, only while it is read
     }
     sso_heard($url, $got, $live->{host}) unless $why;    # [C7] as in visit, for a page of the provider's own family alone
