@@ -3877,6 +3877,7 @@ function paint(dirty) {
             if (op[0] > bottom || op[0] + op[1] < top) return;
             if (op[2] == 'X') return op[5].drawAtPointWithAttributes($.NSMakePoint(op[3], op[7]), op[6]);
             var box = $.NSMakeRect(op[3], op[0], op[4], op[1]);
+            if (op[2] == 'M' && op[5].rows) box = canvas.backingAlignedRectOptions(box, 0xF0000);    // a tile's edges on whole screen pixels, so two tiles of a page scaled to the window meet with no white seam between them (Ticket #1576)
             if (op[2] == 'M') return clippedTo(op.round, function () { (op[5].rows ? op[5].made || (op[5].made = tile(op[5].wide, op[5].high, op[5].rows)) : op[5]).drawInRectFromRectOperationFractionRespectFlippedHints(box, op[6] || $.NSZeroRect, 2, 1, true, $()); });    // a tile is made here once, the first time it is drawn (sub laid)
             if (op[2] == 'V') return videoMark(box, op[5]);
             op[5].setFill;
