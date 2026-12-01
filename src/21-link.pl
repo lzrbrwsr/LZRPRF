@@ -277,6 +277,22 @@ sub link_checked {                        # [C31] a command and its signature: (
     return (undef, 'its nonce could not be written down, so it is not run') unless put("$seen.new", O_EXCL, @kept[($#kept > 200 ? $#kept - 200 : 0) .. $#kept], "$nonce $expires") && rename("$seen.new", $seen);
     return ($verb, $arg // '', $nonce);
 }
+sub link_lines_kept {                     # Ticket #1578: the shown tab's last list, its tiles' pixel rows left out, written beside the local log as lines.NONCE; never sent anywhere
+    my ($nonce) = @_;
+    my $live = live_of($TABS[$TAB]);
+    my $list = $live && $live->{shown} ? $live->{shown} : $SHOWN && $SHOWN->{list};
+    return link_line('INFO', 'lines', 'the tab shown holds no list', nonce => $nonce) unless $list;
+    my ($skip, @out) = (0);
+    for my $line (@$list) {
+        if ($skip > 0) { $skip--; next }
+        if ($line =~ /\A([MK])(-?[0-9]+(?:,-?[0-9]+)*)/) { my @n = split /,/, $2; $skip = $1 eq 'M' ? ($n[5] // 0) : ($n[4] // 0) * (($n[5] // 1) == 2 ? 2 : 1); push @out, $line; next }
+        push @out, length $line > 4000 ? substr($line, 0, 4000) : $line;
+        last if @out >= 50_000;
+    }
+    my $file = link_folder() . "/lines.$nonce";
+    put($file, O_EXCL, @out) or return link_line('WARN', 'lines', 'the lines could not be written', nonce => $nonce);
+    link_line('INFO', 'lines', 'the lines the window was handed for the tab shown were kept on this Mac', nonce => $nonce, lines => scalar @out);
+}
 sub link_command {                        # [C31] one command: checked, written down, said in the badge, then run
     my ($block) = @_;
     my ($verb, $arg, $nonce) = link_checked($block);
@@ -322,6 +338,7 @@ sub link_command {                        # [C31] one command: checked, written 
         link_line('INFO', 'snapshot', 'the tabs of this window, and the last loads', tabs => scalar @TABS, shown => $TAB, live => scalar @LIVE, nonce => $nonce);
         link_line('INFO', 'snapshot_tab', 'a tab', tab => $n++, url => link_url($_->{url})) for @TABS;
         link_line('INFO', 'snapshot_load', 'a recent load', url => $_->[0], first_drawing_ms => $_->[1], loading_line_end_ms => $_->[2]) for @{ $LINK{loads} || [] };
+        link_lines_kept($nonce) if $LINK{local};    # Ticket #1578: on this Mac only, the lines the window was last handed for the tab shown, for the studio to read
         return;
     }
     if ($verb eq 'forget') {                # the cookies of one site, as Clear Cookies of This Site does (sub jar_forget), so a staging test meets a site as a first visit

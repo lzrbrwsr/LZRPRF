@@ -1880,6 +1880,7 @@ sub behind {
         elsif ($event =~ /^menu (clear-history|clear-sessions|forget-cookies|home|bookmarks-bar|pictures)$/) { menu($1); said_noted() }
         elsif ($event eq 'menu debug-link') { link_menu(); said_noted() }    # [C31] the live debug link, switched on or off in the cogwheel's menu
         elsif ($event =~ /^link drew ([0-9]{1,6})$/) { link_drew($1) }    # [C31] how long the window took to draw a list, said only while the link is on
+        elsif ($event =~ /^link shotgeo ((?:none|[fu] [fu](?: -?[0-9]{1,7}){7})(?: [0-9a-f]{6}| -)?)$/) { link_line('INFO', 'shotgeo', 'how the window placed the page\'s layers in its picture', geo => $1) if link_on() }    # Ticket #1577: view, layers flipped or not, shown y and height, the layers' view y and height, the layers' height, the page's height, the picture's height
         elsif ($event =~ /^link shot ([0-9a-f]{16,32}) ([A-Za-z0-9+\/]+={0,2})$/) { link_shot($1, $2) }    # [C31] the window's picture of itself, for a signed command that asked for it
         elsif ($event =~ /^defender (computer|scripts|redirects|sends) (on|off)$/) { defender_set($1, $2 eq 'on'); said_noted() }    # Ticket #1546: a switch at the top of a tab of LZRDFNDR's panel
         elsif ($event =~ /^game helper (on|off)$/) { game_helper_set($1 eq 'on'); said_noted() }    # H-0071: LZRDFNDR's satellite in the minigame, from the switch in the Other tab of its panel
@@ -10833,6 +10834,22 @@ sub link_checked {                        # [C31] a command and its signature: (
     return (undef, 'its nonce could not be written down, so it is not run') unless put("$seen.new", O_EXCL, @kept[($#kept > 200 ? $#kept - 200 : 0) .. $#kept], "$nonce $expires") && rename("$seen.new", $seen);
     return ($verb, $arg // '', $nonce);
 }
+sub link_lines_kept {                     # Ticket #1578: the shown tab's last list, its tiles' pixel rows left out, written beside the local log as lines.NONCE; never sent anywhere
+    my ($nonce) = @_;
+    my $live = live_of($TABS[$TAB]);
+    my $list = $live && $live->{shown} ? $live->{shown} : $SHOWN && $SHOWN->{list};
+    return link_line('INFO', 'lines', 'the tab shown holds no list', nonce => $nonce) unless $list;
+    my ($skip, @out) = (0);
+    for my $line (@$list) {
+        if ($skip > 0) { $skip--; next }
+        if ($line =~ /\A([MK])(-?[0-9]+(?:,-?[0-9]+)*)/) { my @n = split /,/, $2; $skip = $1 eq 'M' ? ($n[5] // 0) : ($n[4] // 0) * (($n[5] // 1) == 2 ? 2 : 1); push @out, $line; next }
+        push @out, length $line > 4000 ? substr($line, 0, 4000) : $line;
+        last if @out >= 50_000;
+    }
+    my $file = link_folder() . "/lines.$nonce";
+    put($file, O_EXCL, @out) or return link_line('WARN', 'lines', 'the lines could not be written', nonce => $nonce);
+    link_line('INFO', 'lines', 'the lines the window was handed for the tab shown were kept on this Mac', nonce => $nonce, lines => scalar @out);
+}
 sub link_command {                        # [C31] one command: checked, written down, said in the badge, then run
     my ($block) = @_;
     my ($verb, $arg, $nonce) = link_checked($block);
@@ -10878,6 +10895,7 @@ sub link_command {                        # [C31] one command: checked, written 
         link_line('INFO', 'snapshot', 'the tabs of this window, and the last loads', tabs => scalar @TABS, shown => $TAB, live => scalar @LIVE, nonce => $nonce);
         link_line('INFO', 'snapshot_tab', 'a tab', tab => $n++, url => link_url($_->{url})) for @TABS;
         link_line('INFO', 'snapshot_load', 'a recent load', url => $_->[0], first_drawing_ms => $_->[1], loading_line_end_ms => $_->[2]) for @{ $LINK{loads} || [] };
+        link_lines_kept($nonce) if $LINK{local};    # Ticket #1578: on this Mac only, the lines the window was last handed for the tab shown, for the studio to read
         return;
     }
     if ($verb eq 'forget') {                # the cookies of one site, as Clear Cookies of This Site does (sub jar_forget), so a staging test meets a site as a first visit
@@ -16810,6 +16828,7 @@ function linkShot(nonce, which) {    // the window's own drawing of itself, or o
         if (png && (png.isNil() || png.length > SUPPORT_PICTURE_MOST)) png = null;
     }
     if (!png) png = windowPicture();
+    if (shotGeo) say('link shotgeo ' + shotGeo);    // Ticket #1577: the placing of the layers in this picture
     if (png) say('link shot ' + nonce + ' ' + png.base64EncodedStringWithOptions(0).js);
 }
 END
@@ -19195,7 +19214,7 @@ function windowPicture() {    // the window's own drawing of itself, at one pixe
     if (!big || big.isNil()) return null;
     var localPane = inspectUI && inspectUI.pane, locallyHidden = localPane && localPane.hidden;
     if (localPane) localPane.hidden = true;
-    try { root.cacheDisplayInRectToBitmapImageRep(r, big); layersDrawnOn(big, root, r); }
+    try { root.cacheDisplayInRectToBitmapImageRep(r, big); var c = big.colorAtXY(Math.round(r.size.width / 2), 12), ink = c && !c.isNil() ? [c.redComponent, c.greenComponent, c.blueComponent].map(function (n) { return ('0' + Math.round(n * 255).toString(16)).slice(-2); }).join('') : '-'; layersDrawnOn(big, root, r); shotGeo += ' ' + ink; }    // Ticket #1577: the window's own top, as cacheDisplay drew it, before the layers
     finally { if (localPane) localPane.hidden = locallyHidden; }
     for (var scale = 1; scale >= 0.25; scale /= 2) {
         var w = Math.max(1, Math.round(r.size.width * scale)), h = Math.max(1, Math.round(r.size.height * scale));
@@ -19210,16 +19229,18 @@ function windowPicture() {    // the window's own drawing of itself, at one pixe
     }
     return null;
 }
+var shotGeo = '';    // Ticket #1577: how the last picture placed the layers, said with it while the link is on, so a wrong placing is read, not guessed
 function layersDrawnOn(rep, view, r) {    // Ticket #1545: a page kept running is drawn by its layers, which cacheDisplay leaves out (it draws views, not layers); they are laid over the picture of view's rect r as the window shows them
-    if (!layerHost || layerHost.hidden || !layerRoot || !canvas || canvas.hidden) return;
-    var v = canvas.visibleRect, d = canvas.convertRectToView(v, view), x = d.origin.x - r.origin.x;
-    var y = view.isFlipped ? r.size.height - (d.origin.y - r.origin.y) - d.size.height : d.origin.y - r.origin.y;    // in the picture's own y, which grows upwards
+    if (!layerHost || layerHost.hidden || !layerRoot || !canvas || canvas.hidden) { shotGeo = 'none'; return; }
+    var v = canvas.visibleRect, d = canvas.convertRectToView(v, view), h = layerHost.convertRectToView(layerHost.bounds, view), up = function (q) { return view.isFlipped ? r.size.height - (q.origin.y - r.origin.y) - q.size.height : q.origin.y - r.origin.y; };    // a rect's bottom in the picture's own y, which grows upwards
+    var w = function (n) { return Math.round(n); }, H = layerRoot.bounds.size.height;
+    shotGeo = [view.isFlipped ? 'f' : 'u', layerRoot.geometryFlipped ? 'f' : 'u', w(v.origin.y), w(v.size.height), w(h.origin.y), w(h.size.height), w(H), w(canvas.bounds.size.height), w(r.size.height)].join(' ');
     $.NSGraphicsContext.saveGraphicsState;
     try {
         $.NSGraphicsContext.currentContext = $.NSGraphicsContext.graphicsContextWithBitmapImageRep(rep);
-        $.NSBezierPath.clipRect($.NSMakeRect(x, y, d.size.width, d.size.height));
-        var move = $.NSAffineTransform.transform;    // AppKit gave the layers a flipped geometry, so Core Animation draws them upright here: only moved to the part shown
-        move.translateXByYBy(x - v.origin.x, y + d.size.height - layerRoot.bounds.size.height + v.origin.y); move.concat;
+        $.NSBezierPath.clipRect($.NSMakeRect(d.origin.x - r.origin.x, up(d), d.size.width, d.size.height));
+        var move = $.NSAffineTransform.transform;    // the layers' bounds laid on where their own view is, not where the page's view is: the two part when the view was not fitted again
+        move.translateXByYBy(h.origin.x - r.origin.x, up(h) + h.size.height - H); move.concat;
         layerRoot.renderInContext($.NSGraphicsContext.currentContext.CGContext);
     } finally { $.NSGraphicsContext.restoreGraphicsState; }
 }

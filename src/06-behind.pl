@@ -117,6 +117,7 @@ sub behind {
         elsif ($event =~ /^menu (clear-history|clear-sessions|forget-cookies|home|bookmarks-bar|pictures)$/) { menu($1); said_noted() }
         elsif ($event eq 'menu debug-link') { link_menu(); said_noted() }    # [C31] the live debug link, switched on or off in the cogwheel's menu
         elsif ($event =~ /^link drew ([0-9]{1,6})$/) { link_drew($1) }    # [C31] how long the window took to draw a list, said only while the link is on
+        elsif ($event =~ /^link shotgeo ((?:none|[fu] [fu](?: -?[0-9]{1,7}){7})(?: [0-9a-f]{6}| -)?)$/) { link_line('INFO', 'shotgeo', 'how the window placed the page\'s layers in its picture', geo => $1) if link_on() }    # Ticket #1577: view, layers flipped or not, shown y and height, the layers' view y and height, the layers' height, the page's height, the picture's height
         elsif ($event =~ /^link shot ([0-9a-f]{16,32}) ([A-Za-z0-9+\/]+={0,2})$/) { link_shot($1, $2) }    # [C31] the window's picture of itself, for a signed command that asked for it
         elsif ($event =~ /^defender (computer|scripts|redirects|sends) (on|off)$/) { defender_set($1, $2 eq 'on'); said_noted() }    # Ticket #1546: a switch at the top of a tab of LZRDFNDR's panel
         elsif ($event =~ /^game helper (on|off)$/) { game_helper_set($1 eq 'on'); said_noted() }    # H-0071: LZRDFNDR's satellite in the minigame, from the switch in the Other tab of its panel
