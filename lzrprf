@@ -10605,7 +10605,7 @@ my $LINK_COMMAND_SECONDS = 900;           # DECLARED([C31] the latest a command'
 my $LINK_SPOOL_BYTES = 4 * 1024 * 1024;   # DECLARED([C31] the most the spool holds while nothing is sent; lines past it are counted and dropped)
 my $LINK_BATCH_BYTES = 768 * 1024;        # DECLARED([C31] the most one send carries: the ingest takes 1 MiB)
 my $LINK_SHOT_SECONDS = 5;                # DECLARED([C31] the least time between two pictures of the window)
-my $LINK_LOCAL_BYTES = 16 * 1024 * 1024;  # DECLARED([C31] the most link/local.log holds; lines past it are left out of it)
+my $LINK_LOCAL_BYTES = 16 * 1024 * 1024;  # DECLARED([C31] the most link/local.log holds; a line past it first drops the oldest half, so the newest lines are always there)
 my $LINK_LOCAL_WAIT = 0.2;               # DECLARED([C31] seconds between two looks for a command laid on this Mac while the local lane is on)
 my %LINK = (verbosity => 1);              # [C31] this process's view of the link: on, id, key, until, the child sending, when next
 my %LINK_ORIG;                            # [C31] the subs the link wraps while it is on, as they were
@@ -10655,7 +10655,7 @@ sub link_off {                            # [C31] off: its file and its spool re
     my ($why) = @_;
     my $dir = link_folder();
     my $id = $LINK{id} // '';
-    unlink "$dir/on", "$dir/spool", glob("$dir/spool.*"), glob("$dir/shot.*"), "$dir/local.log", glob("$dir/command.*");    # not the file local: it is yours, and while it stays an idle window looks every 5 s (sub link_due), so a link switched on again is heard without a click
+    unlink "$dir/on", "$dir/spool", glob("$dir/spool.*"), glob("$dir/shot.*"), "$dir/local.log", "$dir/local.log.half", glob("$dir/command.*");    # not the file local: it is yours, and while it stays an idle window looks every 5 s (sub link_due), so a link switched on again is heard without a click
     undef $LINK{local};
     @LINK{qw(id key until)} = ();
     undef $LINK{read};
@@ -10690,6 +10690,27 @@ sub link_words {                          # [C31] lzrprf's own words: each addre
 }
 sub link_value { my ($v) = @_; $v = '-' unless defined $v && length $v; $v =~ s/[^A-Za-z0-9_.:\/{}%~+,=\-]/_/g; return length $v > 300 ? substr($v, 0, 300) : $v }
 sub link_stamp { my $t = Time::HiRes::time(); return strftime('%Y-%m-%dT%H:%M:%S', gmtime int $t) . sprintf('.%03dZ', ($t - int $t) * 1000) }
+sub link_local_log {                      # [C31] a line to link/local.log; one that would pass $LINK_LOCAL_BYTES first drops the oldest half of the log at a line's end, so it goes on writing rather than going silent
+    my ($dir, $text) = @_;
+    my $path = "$dir/local.log";
+    sysopen(my $near, $path, O_RDONLY | O_CREAT | O_NOFOLLOW, 0600) or return;
+    my $size = -f $near ? -s _ : return;
+    if ($size + length($text) + 1 > $LINK_LOCAL_BYTES) {
+        my $keep = '';
+        sysseek($near, int($size / 2), 0) or return;
+        1 while (sysread($near, $keep, 1 << 20, length $keep) // 0) > 0;
+        $keep =~ s/\A[^\n]*\n//;           # from the first whole line of the newer half
+        unlink "$path.half";
+        sysopen(my $half, "$path.half", O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW, 0600) or return;
+        syswrite($half, $keep . link_stamp() . " INFO [load-timeline] event=log_halved session=link-$LINK{id} pid=$$ bytes_before=$size bytes_kept=" . length($keep) . " | local.log was full: its oldest half was dropped so the newest lines go on\n");
+        close $half;
+        rename "$path.half", $path or return;
+    }
+    close $near;
+    sysopen(my $out, $path, O_WRONLY | O_APPEND | O_NOFOLLOW) or return;
+    syswrite($out, "$text\n");
+    close $out;
+}
 sub link_line {                           # [C31] one line to the spool: LEVEL, event, words, fields; errors at every verbosity, the timeline at 1 and 2, steps at 2
     my ($level, $event, $words, @fields) = @_;
     return unless $LINK{id} && !$LINK{child};
@@ -10700,7 +10721,7 @@ sub link_line {                           # [C31] one line to the spool: LEVEL, 
     $text .= ' | ' . link_words($words, 400);
     $text = substr($text, 0, 1990) if length $text > 1990;
     my $dir = link_folder();
-    if ($LINK{local} && sysopen(my $near, "$dir/local.log", O_WRONLY | O_APPEND | O_CREAT | O_NOFOLLOW, 0600)) { syswrite($near, "$text\n") if (-s $near // 0) < $LINK_LOCAL_BYTES; close $near }    # the local lane reads the same line here, at once
+    link_local_log($dir, $text) if $LINK{local};    # the local lane reads the same line here, at once
     return 1 if ($LINK{local} // 0) == 2;    # this Mac only: no line leaves it
     sysopen(my $out, "$dir/spool", O_WRONLY | O_APPEND | O_CREAT | O_NOFOLLOW, 0600) or return;
     if ((-s $out // 0) > $LINK_SPOOL_BYTES) { $LINK{dropped}++; close $out; return }
@@ -10736,7 +10757,14 @@ sub link_wrap {
     link_around('fault', sub { link_line('ERROR', 'error', 'the program\'s run ended without a page: ' . link_words($_[0][0] // '', 60), kind => 'fault') }, undef);
     link_around('unheard', sub { link_line('ERROR', 'error', 'an error of lzrprf\'s own, after which the window went on: ' . link_words($_[0][1] // '', 300), kind => 'lzrprf') }, undef);
     link_around('timed', sub { link_line('DEBUG', 'step', 'lzrprf reached a step', step => link_value(($_[0][0] // '') =~ s/ .*//r), t_ms => $t->()) if $LINK{verbosity} >= 2 }, undef);
-    link_around('window', sub { $LINK{drawn} //= $t->() if defined $LINK{go_at} && ($_[0][0] // '') =~ /\A(?:page|layers|laid|relaid)\b/ }, sub { my ($a, $r, $began) = @_; return unless defined $LINK{go_at} && ($a->[0] // '') =~ /\A(page|layers|laid|relaid)\b/; my ($kind, $bytes) = ($1, 0); $bytes += 1 + length for @$a; link_line('INFO', 'list', 'a list was handed to the window', kind => $kind, run => 0, t_ms => $t->(), end_ms => $ms->($began), lines => scalar @$a, bytes => $bytes) });    # how much each list is and how long the window took to take it: a write waits while the window is busy
+    link_around('window', sub { $LINK{drawn} //= $t->() if defined $LINK{go_at} && ($_[0][0] // '') =~ /\A(?:page|layers|laid|relaid)\b/ }, sub { my ($a, $r, $began) = @_; return unless defined $LINK{go_at} && ($a->[0] // '') =~ /\A(page|layers|laid|relaid)\b/; my ($kind, $bytes) = ($1, 0); $bytes += 1 + length for @$a; return if $kind eq 'layers' && link_layers_held(scalar @$a); link_line('INFO', 'list', 'a list was handed to the window', kind => $kind, run => 0, t_ms => $t->(), end_ms => $ms->($began), lines => scalar @$a, bytes => $bytes, held => $kind eq 'layers' ? delete $LINK{layers_held} // 0 : 0) });    # how much each list is and how long the window took to take it: a write waits while the window is busy
+}
+sub link_layers_held {                    # [C31] whether this list of layers goes unlogged: a window draws one a frame, so a line is written at most once a second, or at once when the number of its lines changes; the lines held are counted into the next one (held=N)
+    my ($lines) = @_;
+    my $now = Time::HiRes::time();
+    if (($LINK{layers_lines} // -1) == $lines && $now - ($LINK{layers_at} // 0) < 1) { $LINK{layers_held}++; return 1 }
+    @LINK{qw(layers_lines layers_at)} = ($lines, $now);
+    return 0;
 }
 sub link_around {                         # [C31] the sub $name, wrapped: each call is the same call with the same arguments and context, and the link's own lines never change what it does
     my ($name, $before, $after) = @_;

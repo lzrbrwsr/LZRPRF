@@ -267,13 +267,13 @@ and `blocklist` the release installs. The installer compares the file byte for b
 written in the installer, and `release.txt` holds its SHA-256. The release file of the release on
 record:
 
-    release 205
+    release 206
+    new A report from the browser keeps its newest lines when it fills up, instead of stopping, and no longer fills with a line for every frame drawn.
     new yle.fi and other large news sites now load all of their news and pictures to the end of the page, instead of grey boxes below the first screens.
     new Pictures of the window now show a page's moving and drawn parts the right way up, as they are on screen.
     new Scrolling a page from the support link now moves the window too, so its pictures show where it scrolled to.
     new Text with spaced-out letters, like the small capitals on google.com, is now drawn as one line in the window instead of letter by letter.
     new When a page's script fails, the browser now writes it down at once, which lets us find and fix pages that break.
-    new Pages set in the Mac's own system font, like many app and news sites, now show it in SF Pro at its weights and widths instead of Arial, spaced as Chrome spaces it.
     home local
     newest https://lzrbrwsr.com/latest
     installer https://lzrbrwsr.com/install.sh
@@ -285,7 +285,7 @@ record:
     file core-lzrbrwsr-trmnl fbc65cb98b589d5f61bf828fd03aa94e9c50663029fcb1b5ef08f398ab98c2d4
     file core-lzrbrwsr-cht 48969072fdac4102cf335460762167ac948ae8732d69555208e5b557b9d50b00
     file lzrbrwsr-window 6ca18b7da2343ecf8ed4a7cce13c00bc81ef8cf74572940fd0c8d97657257e3a
-    lzrprf bc7e786f2431e96d5a5fc345c28da02a2bc8958610581bf1ac71928e4593aedd
+    lzrprf bc17d21de789a1f3738cea68cc87dfcd2fef697a3d003d7fe16cf56b9594571f
     blocklist 9a2c542c7b59fd9ba88d84a21f363f18599561e7010e319e45bc9a383fc8a092
 
 docs/updates.md says what each line does.

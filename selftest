@@ -6339,6 +6339,27 @@ my %calls = map { my $name = $_; $name => scalar(() = $text_of_lzrprf =~ /(?<![\
     check($tested && $fits, 'a kept app refuses malformed requests and unlisted hosts before network checks and enforces both minute budgets and its deadline',
         $tested ? 'refusal before network checks and minute and deadline boundaries checked' : "$@");
 }
+{                                         # [C31] link/local.log never goes silent when full, and the layers drawn a frame are logged at most once a second
+    my $source = join "\n", ($text_of_lzrprf =~ /^(sub link_stamp \{[^\n]*\n)/m), map { $text_of_lzrprf =~ /^(sub $_ \{.*?^\}\n)/ms } qw(link_local_log link_layers_held);    # link_stamp is a sub of one line
+    my $tested = eval 'package LinkLogTest; use Fcntl qw(O_RDONLY O_WRONLY O_APPEND O_CREAT O_EXCL O_NOFOLLOW); use POSIX "strftime"; use Time::HiRes; our %LINK = (id => "t"); my $LINK_LOCAL_BYTES = 1000; ' . $source . ' 1;';
+    my ($halved, $held) = (0, 0);
+    if ($tested) {
+        my $dir = "$base.linklog";
+        make_path($dir);
+        LinkLogTest::link_local_log($dir, sprintf('line %03d %s', $_, 'x' x 40)) for 1 .. 30;    # 30 lines of 49 bytes and a line end: 1,500 bytes into a log of at most 1,000
+        my $log = do { local $/; open my $in, '<', "$dir/local.log" or die "selftest: cannot read $dir/local.log: $!\n"; <$in> };
+        my @numbers = map { 0 + $_ } $log =~ /^line (\d+) /mg;
+        $halved = length($log) <= 1000 && $log =~ /^\S+ INFO \[load-timeline\] event=log_halved .* bytes_before=\d+ bytes_kept=\d+ \|/m && @numbers && $numbers[-1] == 30
+            && $log =~ /\A(?:line \d+ x{40}\n)*\S+ INFO /m && join(',', @numbers) eq join(',', $numbers[0] .. 30) && !-e "$dir/local.log.half";
+        remove_tree($dir);
+        my @said = map { LinkLogTest::link_layers_held($_) } 5, 5, 5, 6, 6;
+        $LinkLogTest::LINK{layers_at} -= 2;                          # a second and more since the last line written
+        push @said, LinkLogTest::link_layers_held(6);
+        $held = join(',', @said) eq '0,1,1,0,1,0' && $LinkLogTest::LINK{layers_held} == 3;
+    }
+    check($tested && $halved, 'a link/local.log that a line would take past its most drops its oldest half at a line\'s end, says so in a line of its own, and goes on writing: the newest line is always there, in order', $tested ? ($halved ? 'halved and still written' : 'other') : "$@");
+    check($tested && $held, 'a list of layers handed to the window a frame is logged at most once a second, at once when its number of lines changes, and the lines held are counted', $tested ? ($held ? 'once a second, or on a change' : 'other') : "$@");
+}
 {
     my ($source) = $text_of_lzrprf =~ /^(sub cht_drew \{.*?^\}\n)/ms;
     my $tested = eval 'package KeptAppPressTest; my $CHT_PAGE = 10; my $CHT_PAGE_BYTES = 100; our $OPENED = 0; '
