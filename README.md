@@ -267,25 +267,25 @@ and `blocklist` the release installs. The installer compares the file byte for b
 written in the installer, and `release.txt` holds its SHA-256. The release file of the release on
 record:
 
-    release 196
+    release 197
+    new yle.fi and other React pages no longer turn blank white after a little scrolling.
     new A dialog that opens over a page's pictures, like google.com's cookie question, now shows its words instead of a blank white box.
     new Pages that set text and boxes in columns, like a list of links or cards in two or three columns, now spread them across the columns instead of one long column.
     new Pages that fade a picture or text out at its edge, blur what lies behind a panel, or cut a box to a circle, a slanted shape or rounded corners now draw it as browsers do.
     new On a Retina screen a page's glow around a large box, like the frame on lzrbrwsr.com, is drawn instead of left out.
     new A report's picture of the window now records where the page was placed in it, so a blank or shifted picture can be traced.
-    new A page's clip-path inset() cuts the box and its words as browsers do, and a video's poster is fitted into its place instead of stretched.
     home local
     newest https://lzrbrwsr.com/latest
     installer https://lzrbrwsr.com/install.sh
     same https://lzrbrwsr.vercel.app/install.sh
     report https://origin.lzrbrwsr.com/report
     file lzrbrwsr 604a5cf1225c06b9beb01f80bd01d81645855dd3d63fc16a78b5e91198966eb1
-    file lzrbrwsr-bin 5c8e305a5ee9b7e426bb7d736b2e2b882952281dc63c0e8bef82657c99ddc271
+    file lzrbrwsr-bin ff155d220644a1080c3372f7ad69575bb9c9f3e8bbbd36e4dccda3fc1a8cd074
     file arti b27695a75064d3a768485b17071e7c58c2281cb93694a554fd379b15a134e444
     file core-lzrbrwsr-trmnl fbc65cb98b589d5f61bf828fd03aa94e9c50663029fcb1b5ef08f398ab98c2d4
     file core-lzrbrwsr-cht 48969072fdac4102cf335460762167ac948ae8732d69555208e5b557b9d50b00
     file lzrbrwsr-window 6ca18b7da2343ecf8ed4a7cce13c00bc81ef8cf74572940fd0c8d97657257e3a
-    lzrprf a326e75ed6a07f7c7fd308b7f05c9728cc034340feb65e79596662c6995a154c
+    lzrprf 08eabd67b586a9316d36b69e7ec6415c33d5389cec2a41c8d190a833c660f024
     blocklist 9a2c542c7b59fd9ba88d84a21f363f18599561e7010e319e45bc9a383fc8a092
 
 docs/updates.md says what each line does.

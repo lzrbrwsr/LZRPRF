@@ -941,14 +941,14 @@ that moves lines of a part is followed by `perl tools/sub-map --write AUDIT.md`.
 24-live-input.pl	142	live_scroll_left	C18
 24-live-input.pl	197	live_unknown	-
 24-live-input.pl	209	live_answered	C18 C19 C12 C7 C9 C26 C29 C4
-24-live-input.pl	337	live_layer	C18
-24-live-input.pl	374	live_layer_gone	C18
-24-live-input.pl	386	live_layers_paid	C18
-24-live-input.pl	411	live_sound	C12
-24-live-input.pl	459	live_sounded	C12
-24-live-input.pl	474	live_layers_again	C18 C9
-24-live-input.pl	494	live_patched	-
-24-live-input.pl	544	live_window_patch	-
+24-live-input.pl	341	live_layer	C18
+24-live-input.pl	378	live_layer_gone	C18
+24-live-input.pl	390	live_layers_paid	C18
+24-live-input.pl	415	live_sound	C12
+24-live-input.pl	463	live_sounded	C12
+24-live-input.pl	478	live_layers_again	C18 C9
+24-live-input.pl	498	live_patched	-
+24-live-input.pl	548	live_window_patch	-
 24-parts.pl	1	-	-
 24-parts.pl	24	parts_read	-
 24-parts.pl	35	part_on	-

@@ -270,6 +270,10 @@ sub live_answered {                       # [C18]
                 return live_end($live, 'it drew a list that is not fit') unless $checked;
                 $live->{tally} = $LAID_TALLY;    # what it holds, for the next splice checked by itself (sub live_patched)
                 my $laid = ($lines[0] // '') =~ /^(L[0-9]+x[0-9]+)$/ ? $1 : '';
+                my $was = $live->{laid} // '';
+                my ($was_high, $now_high) = map { /x([0-9]+)\z/ ? $1 : 0 } $was, $laid;
+                my $shrank = $was_high > 2000 && $now_high * 4 < $was_high;
+                link_line($shrank ? 'WARN' : 'INFO', 'live_drawing', $shrank ? "the page drew itself again at a quarter of its height or less: a page emptied by its own script shows white (ticket 1593)" : 'the page drew itself again, whole', url => link_url($live->{url} // ''), laid => $laid || '-', was => $was || '-', lines => scalar @lines);    # Ticket #1593: every whole redraw of a live page, as it happens
                 delete $live->{scroll_clamp} if $laid ne ($live->{laid} // '');    # laid at another height: the page's end moved, so where the window stopped short says nothing now, and a page that keeps to its bottom is told its new bottom
                 $live->{laid} = $laid;
                 $live->{raw} = [@lines];
