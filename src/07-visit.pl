@@ -732,8 +732,8 @@ sub laid_run {                            # the lines $first to $last of a laid 
         } elsif ($kind eq 'K') { return unless /^K$N,$N,$N,$N,$N(,2)?$/ && $1 < $LAID{K} && !exists $tile{$1} && ($tile{$1} = $cut->($2, $3)) eq "$4,$5"; my $s = $6 ? 2 : 1; ($rows, $row_chars, $above) = ($5 * $s, 1 + 4 * $4 * $s, 0) }    # a tile is not counted in $PIXELS: 32 at most is its bound
         elsif ($kind eq 'J') { return unless /^J$N,$N,$N$/ && defined $tile{$1} && $tile{$1} eq $cut->($2, $3) }
         else {
-            my ($head, $x, $y, $size, $chars) = /^(X$N,$N,$N,[\@-O],[0-9a-f]{6},)(.{1,$RUN_TEXT})\z/s or return;
-            return unless $x < $wide && $y <= $high && $size >= 6 && $size <= 96 && ($text += length $chars) <= $ALL_TEXT;
+            my ($head, $x, $y, $size, $span, $chars) = /^(X$N,$N,$N,[\@-O],[0-9a-f]{6}(?:~$N)?,)(.{1,$RUN_TEXT})\z/s or return;    # ~span: a letter-spaced run, its last character that far right of its first (ticket 1595)
+            return unless $x < $wide && $y <= $high && $size >= 6 && $size <= 96 && (!defined $span || ($span >= 1 && $x + $span < $wide && length $chars >= 2)) && ($text += length $chars) <= $ALL_TEXT;
             $chars =~ s/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}\p{Co}\p{Cs}\p{NChar}]|[^\x{0}-\x{10ffff}]/\x{fffd}/g if $chars =~ /[^\x20-\x7e]/;    # as in T; printable ASCII is never replaced, so it is not searched
             $chars = substr((unhung('', "  $chars"))[0], 2) if $chars =~ /[^\x20-\x7e]/ && $chars =~ /$HANGS/;    # no printable ASCII character hangs
             $_ = $head . $chars;

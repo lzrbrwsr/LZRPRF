@@ -267,25 +267,25 @@ and `blocklist` the release installs. The installer compares the file byte for b
 written in the installer, and `release.txt` holds its SHA-256. The release file of the release on
 record:
 
-    release 201
+    release 202
+    new Text with spaced-out letters, like the small capitals on google.com, is now drawn as one line in the window instead of letter by letter.
     new When a page's script fails, the browser now writes it down at once, which lets us find and fix pages that break.
     new Pages set in the Mac's own system font, like many app and news sites, now show it in SF Pro at its weights and widths instead of Arial, spaced as Chrome spaces it.
     new A report's picture of the window now shows the window and the page in it, instead of a clear blank picture.
     new Pages that snap as you scroll, like a gallery of full-screen slides, now come to rest on a slide as in other browsers.
     new yle.fi and other React pages no longer turn blank white after a little scrolling.
-    new A dialog that opens over a page's pictures, like google.com's cookie question, now shows its words instead of a blank white box.
     home local
     newest https://lzrbrwsr.com/latest
     installer https://lzrbrwsr.com/install.sh
     same https://lzrbrwsr.vercel.app/install.sh
     report https://origin.lzrbrwsr.com/report
     file lzrbrwsr 604a5cf1225c06b9beb01f80bd01d81645855dd3d63fc16a78b5e91198966eb1
-    file lzrbrwsr-bin 4fd9cbe5cbe8e808cdb3df8adf338d80a4a2db5d0772d4068edbbedb0d9ee59b
+    file lzrbrwsr-bin 511ed78033f786e5d24e18f58c7f004e861fd8d07c0f2f62bcf31ea15999640c
     file arti b27695a75064d3a768485b17071e7c58c2281cb93694a554fd379b15a134e444
     file core-lzrbrwsr-trmnl fbc65cb98b589d5f61bf828fd03aa94e9c50663029fcb1b5ef08f398ab98c2d4
     file core-lzrbrwsr-cht 48969072fdac4102cf335460762167ac948ae8732d69555208e5b557b9d50b00
     file lzrbrwsr-window 6ca18b7da2343ecf8ed4a7cce13c00bc81ef8cf74572940fd0c8d97657257e3a
-    lzrprf 8a93c19826f5c41e5c59a5aa07eda29cf00421567b09123e5a91430347929a49
+    lzrprf 300fd481bd5eaa3ebc5618b261f244117da4454b674672e8535425e4a9bb724f
     blocklist 9a2c542c7b59fd9ba88d84a21f363f18599561e7010e319e45bc9a383fc8a092
 
 docs/updates.md says what each line does.

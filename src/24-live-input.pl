@@ -525,7 +525,7 @@ sub live_patched {
         next unless substr($line, 0, 1) eq 'X';
         my $chars = $line;
         utf8::decode($chars) or return;
-        $text += length($chars) - length(($chars =~ /^(X[0-9]+,[0-9]+,[0-9]+,[\@-O],[0-9a-f]{6},)/)[0] // return);
+        $text += length($chars) - length(($chars =~ /^(X[0-9]+,[0-9]+,[0-9]+,[\@-O],[0-9a-f]{6}(?:~[0-9]+)?,)/)[0] // return);
     }
     my @lines = @$new;
     utf8::decode($_) or return for @lines;

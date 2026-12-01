@@ -688,7 +688,7 @@ function laid(lines, first) {
         }
         else if (kind == 'J') next.ops.push([n[2], kept[n[0]][1], 'M', n[1], kept[n[0]][0], kept[n[0]][2]]);    // a placed tile draws the bitmap of its K: 32 bitmaps at most, however often they are placed
         else if (kind == 'X') {
-            var parts = line.slice(1).split(','), text = parts.slice(5).join(','), high = n[2], look = face(parts[3].charCodeAt(0) - 64, high, parts[4]);
+            var parts = line.slice(1).split(','), text = parts.slice(5).join(','), high = n[2], hex = parts[4].split('~'), flags = parts[3].charCodeAt(0) - 64, look = face(flags, high, hex[0], hex[1] ? spacing(flags, high, hex[0], text, Number(hex[1])) : 0);
             characters += text.length;
             next.ops.push([n[1] - high * 1.25, high * 1.75, 'X', n[0], 0, $(text), look[0], n[1] - look[1], text]);    // drawn from its top: its baseline is the font's ascent below that; the text as it is, for Find
         } else throw 'a laid page holds a line of another kind';
@@ -3599,8 +3599,18 @@ function colour(hex) {
     return inks[hex];
 }
 
-function face(flags, size, hex) {
-    var key = flags + ' ' + size + ' ' + hex;
+// Ticket 1595: a letter-spaced run is one X line whose last character begins span px right of its first. The
+// kern that puts it there in this face is spread evenly after each character, as letter-spacing is.
+function spacing(flags, size, hex, text, span) {
+    var chars = Array.from(text);
+    if (chars.length < 2) return 0;
+    var natural = $(chars.slice(0, -1).join('')).sizeWithAttributes(face(flags, size, hex, 0)[0]).width;
+    return Math.round((span - natural) / (chars.length - 1) * 100) / 100;
+}
+
+function face(flags, size, hex, kern) {
+    kern = kern || 0;
+    var key = flags + ' ' + size + ' ' + hex + ' ' + kern;
     if (!typefaces[key]) {
         var how = $.NSMutableDictionary.alloc.init, one = $.NSFont.fontWithNameSize($(named(flags & 1, flags & 2, flags & 4)), size);
         if (one.isNil()) one = $.NSFont.systemFontOfSize(size);
@@ -3608,6 +3618,7 @@ function face(flags, size, hex) {
         how.setObjectForKey(colour(hex), $.NSForegroundColorAttributeName);    // a link too: the page chose its colour, and a white link on a blue button stays white
         if (flags & 8) how.setObjectForKey($.NSNumber.numberWithInt(1), $.NSUnderlineStyleAttributeName);
         if (flags & 16) how.setObjectForKey($.NSNumber.numberWithInt(1), $.NSStrikethroughStyleAttributeName);    // line-through (laid.rs looks 16)
+        if (kern) how.setObjectForKey($.NSNumber.numberWithDouble(kern), $.NSKernAttributeName);    // a letter-spaced run (sub spacing)
         typefaces[key] = [how, one.ascender];
     }
     return typefaces[key];
