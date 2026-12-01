@@ -175,6 +175,8 @@ sub live_scroll_left {                    # [C18] the seconds until a place of t
 #                       page's life. A =play goes to the sound process (sub sound_told) only within
 #                       $SOUND_PRESS_SECONDS of a click or a key lzrprf handed the page, and only for the tab shown
 #                       (sub live_sounded)
+#   =error TEXT         an error the page's script threw and nothing caught, 1 to 300 printable characters, in any
+#                       place before =again: logged at once as event=page_error, its addresses without their queries
 #   =cursor NAME        the shape of the pointer over the page (CSS cursor), one of %CURSORS, in any place before
 #                       =again: the window is told "cursor T NAME" for the tab shown; a name not among them is
 #                       passed over as a line lzrprf does not know
@@ -244,6 +246,7 @@ sub live_answered {                       # [C18]
             }
             elsif ($line =~ /^=pressed (a|a-nohref|button|input|none) (click|noclick) (acts|canceled|stopped|throw|nopress|-)$/) { link_line('INFO', 'pressed', "the page met the press: $1, $2, $3", met => $1, click => $2, outcome => $3) }    # [1238] what a released press met, for the live debug link's log alone, before =again in any place
             elsif ($line =~ /^=inspect ([1-9][0-9]{0,8}) (-|(?:[0-9a-f]{2}){1,1000}) (-|(?:[0-9a-f]{2}){1,2400})$/) { inspect_answer($live, $1, $2, $3) }    # [C18] bounded, numbered reply to the current native pane
+            elsif ($line =~ /^=error ([\x20-\x7e]{1,300})$/) { (my $said = $1) =~ s/\?[^\s|)]*/?.../g; link_line('WARN', 'page_error', "the page's script threw and nothing caught it: $said (ticket 1594)", url => link_url($live->{url} // '')) }    # the page's uncaught errors as they happen, address queries left out (the browser's scripted_errors.rs)
             elsif ($line =~ /^=cursor ([a-z-]{1,16})$/ && $CURSORS{$1}) { $cursor = $1 }    # the cursor over the page, before =again, in any place among the lines above
             elsif ($line =~ /^=keep ([^\x00-\x20\x7f]{1,16000})$/) { jar_kept_write($live, $1) }    # [C7] a cookie the page's script set, before =again in any place: judged by the jar against the page's own address (sub jar_kept_write)
             elsif ($line =~ /^=([a-z0-9-]{1,32})(?: [\x20-\x7e]{0,8192})?$/ && !$LIVE_KNOWN{$1}) { live_unknown($live, $1) }    # a line of a later application: passed over

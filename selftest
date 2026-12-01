@@ -722,7 +722,7 @@ sub given {
     while (1) {
         my $at = 0;
         $at = $+[0] if $in =~ /\A=view [0-9]+ [0-9]+(?: 2)?\n/;
-        if (substr($in, $at) =~ /\A=fonts((?: [0-9]+){8})\n/) { my ($end, @sizes) = ($+[0], split ' ', $1); $at += $end; $at += $_ for @sizes }
+        if (substr($in, $at) =~ /\A=fonts((?: [0-9]+){8}(?: [0-9]+ [0-9]+)?)\n/) { my ($end, @sizes) = ($+[0], split ' ', $1); $at += $end; $at += $_ for @sizes }
         if (length($in) >= $at && substr($in, $at) =~ /\A=sheets((?: [0-9]+)*)\n/) { my ($end, @sizes) = ($+[0], split ' ', $1); $at += $end; $at += $_ for @sizes }
         if (length($in) >= $at && substr($in, $at) =~ /\A=webfonts((?: [0-9]+)*)\n/) { my ($end, @sizes) = ($+[0], split ' ', $1); $at += $end; $at += $_ for @sizes }    # [C30]
         if (length($in) >= $at && substr($in, $at) =~ /\A=permits ([0-9]+)\n/) { $at += $+[0]; for (1 .. $1) { my $end = index($in, "\n", $at); $at = $end < 0 ? length($in) + 1 : $end + 1 } }
@@ -737,7 +737,8 @@ my $view = 'none';                         # the size of the window, the first f
 $view = "$1 $2" if $answer =~ s/\A=view ([1-9][0-9]{2,3}) ([1-9][0-9]{2,3})(?: 2)?\n//;
 print STDERR "view\t$address\t$view\n" if $kind =~ /^view/;
 my $faces = 'none';
-if ($answer =~ /\A=fonts((?: (?:0|[1-9][0-9]{0,6})){8})\n/) { require Digest::SHA; my ($at, @sizes) = ($+[0], split ' ', $1); $faces = join(' ', @sizes) . "\t" . join(' ', map { my $one = substr($answer, $at, $_); $at += $_; length($one) ? Digest::SHA::sha256_hex($one) : '-' } @sizes); substr($answer, 0, $at, '') }
+my $system = 'none';                       # [C13] the two system faces after the eight: SF Pro upright and italic
+if ($answer =~ /\A=fonts((?: (?:0|[1-9][0-9]{0,7})){8}(?: (?:0|[1-9][0-9]{0,7}) (?:0|[1-9][0-9]{0,7}))?)\n/) { require Digest::SHA; my ($at, @sizes) = ($+[0], split ' ', $1); my @sums = map { my $one = substr($answer, $at, $_); $at += $_; length($one) ? Digest::SHA::sha256_hex($one) : '-' } @sizes; $faces = join(' ', @sizes[0 .. 7]) . "\t" . join(' ', @sums[0 .. 7]); $system = @sizes == 10 ? join(' ', @sizes[8, 9]) . "\t" . join(' ', @sums[8, 9]) : 'absent'; substr($answer, 0, $at, '') }
 my $sheets = 'none';
 if ($answer =~ /\A=sheets((?: (?:0|[1-9][0-9]{0,6}))*)\n/) { require Digest::SHA; my ($at, @sizes) = ($+[0], split ' ', $1); $sheets = @sizes ? join(' ', @sizes) . "\t" . join(' ', map { my $one = substr($answer, $at, $_); $at += $_; length($one) ? Digest::SHA::sha256_hex($one) : '-' } @sizes) : 'empty'; substr($answer, 0, $at, '') }
 print STDERR "sheets\t$address\t$sheets\n" if $kind =~ /^sheets/;
@@ -1179,6 +1180,7 @@ elsif (exists $heavy{$kind}) { my $whole = $heavy{$kind}->(); utf8::encode($whol
 else { print exists $list{$kind} ? $list{$kind} : $good }
 print STDERR "answer\t$address\t", unpack('H*', $answer), "\n" if $part eq 'echo';
 print STDERR "faces\t$address\t$faces\n" if $part eq 'echo';
+print STDERR "system\t$address\t$system\n" if $part eq 'echo';
 exit 0 if $part ne 'page' || $kind;
 report 'what it is given', -p STDIN ? 'a pipe that holds a finished answer' : 'something else';
 report 'the answer of the site', $answer =~ m{^HTTP/1\.1 200 OK\r\n.*\r\n\r\nthe page of the test site\n$}s ? 'whole' : 'not whole';
@@ -2456,9 +2458,10 @@ mkdir $face_folder or die "selftest: cannot make $face_folder: $!\n";
 for (sort keys %face_files) { open my $out, '>', "$face_folder/$_.ttf" or die "selftest: cannot write $face_folder/$_.ttf: $!\n"; binmode $out; print $out $face_files{$_}; close $out }
 symlink "$face_folder/Courier New.ttf", "$face_folder/Arial.ttf" or die "selftest: cannot make a link in $face_folder: $!\n";
 POSIX::mkfifo("$face_folder/Arial Italic.ttf", 0600) or die "selftest: cannot make a pipe in $face_folder: $!\n";
-my %face_paths = (q{"/System/Library/Fonts/Supplemental/$_.ttf"} => "'$face_folder/' . \"\$_.ttf\"");
+symlink "$face_folder/Courier New.ttf", "$face_folder/SFNS.ttf" or die "selftest: cannot make a link in $face_folder: $!\n";    # the system face as a link, and no SFNSItalic at all: both go with length 0
+my %face_paths = (q{"/System/Library/Fonts/Supplemental/$_.ttf"} => "'$face_folder/' . \"\$_.ttf\"", q{"/System/Library/Fonts/$_.ttf"} => "'$face_folder/' . \"\$_.ttf\"");
 run_of('faces', part => 'echo', lzrprf => mutant('faces', %face_paths), typed => "$t/faces", fetches => ['/faces']);
-run_of('facesfollow', part => 'echo', lzrprf => mutant('facesfollow', %face_paths, 'sysopen($in, $_, O_RDONLY | O_NOFOLLOW | O_NONBLOCK)' => 'sysopen($in, $_, O_RDONLY | O_NONBLOCK)'), typed => "$t/facesfollow", fetches => ['/facesfollow']);
+run_of('facesfollow', part => 'echo', lzrprf => mutant('facesfollow', %face_paths, 'sysopen($in, $path, O_RDONLY | O_NOFOLLOW | O_NONBLOCK)' => 'sysopen($in, $path, O_RDONLY | O_NONBLOCK)'), typed => "$t/facesfollow", fetches => ['/facesfollow']);
 run_of('deny', typed => "$t/denied", answer => 'deny');
 run_of('output', limit => 240, typed => join(',,', map { "$t/out/$_" } @unfit, @fit, @laid_unfit, @laid_fit, @stated_unfit, @stated_fit), fetches => [(map { "/out/$_" } @unfit, @fit, @laid_unfit, @laid_fit, @stated_unfit, @stated_fit), @pixel_paths]);    # about 118 pages one after another, each through the one lock on lzrprf all runs share: 22 to 49 seconds on a quiet Mac, past 90 on a busy one (release 75)
 run_of('picturesfar', typed => "$t/out/picturesfar", fetches => ['/out/picturesfar', '/out/pixgood?farhome', '/out/pixgood?far', '/out/pixgood?faraway'], prepare => sub { open my $out, '>', "$_[0]/public" or die "selftest: cannot write $_[0]/public: $!\n"; print $out "img.site.test\npictures.test\n"; close $out });    # img.site.test and pictures.test are taken for hosts on the public internet, router.site.test is not: in a try every name leads to the test site
@@ -4130,6 +4133,12 @@ my $system_faces = face_sums(map { "/System/Library/Fonts/Supplemental/$_.ttf" }
 my @given_faces = map { faces_of('answers', "$t/$_") } 'pieces', 'forged';    # not "elsewhere": a redirect is never handed to the application (sub redirected)
 if ($system_faces =~ /^[0 ]+\t/) { untested('a page run is given the eight fonts of the Mac', 'none of them is on this macOS') }
 else { check(!grep({ $_ ne $system_faces } @given_faces), 'a page run is given the eight fonts of the Mac in front of the answer, each byte for byte the file at its fixed path: the lengths and SHA-256s the application took off its input are the ones this test reads itself', join(' | ', map { (split /\t/)[0] } @given_faces)) }
+# [C13] The system face after the eight: SF Pro upright and italic, each byte for byte the Mac's file, read at run time.
+sub system_of { my ($run, $address) = @_; my ($said) = map { /^system\t\Q$address\E\t(.*)$/ ? $1 : () } split /\n/, err($run); return $said // 'nothing came of it' }
+my $system_sums = do { my @one = map { !-l $_ && -f $_ && -s _ <= 16777216 && slurp($_) =~ /\A\x00\x01\x00\x00/ ? slurp($_) : '' } map { "/System/Library/Fonts/$_.ttf" } 'SFNS', 'SFNSItalic'; join(' ', map { length } @one) . "\t" . join(' ', map { length($_) ? Digest::SHA::sha256_hex($_) : '-' } @one) };
+my $given_system = system_of('answers', "$t/pieces");
+if ($system_sums =~ /^0 0\t/) { untested('a page run is given the Mac\'s system face after the eight fonts', 'SF Pro is not on this macOS') }
+else { check($given_system eq $system_sums, 'a page run is given the Mac\'s system face, SF Pro upright and italic, after the eight fonts: each byte for byte the file lzrprf read at run time, never a copy of its own', $given_system eq $system_sums ? 'SF Pro, as the Mac has it' : "other: $given_system") }
 my ($forged) = map { /^answer\t\Q$t\E\/forged\t([0-9a-f]*)$/ ? pack('H*', $1) : () } split /\n/, err('answers');
 check(($forged // '') =~ m{\AHTTP/1\.1 200 OK\r\n.*\r\n\r\n=fonts 4 0 0 0 0 0 0 0\n\x00\x01\x00\x00\z}s && $given_faces[1] eq $system_faces, 'a site whose answer holds a frame of fonts of its own: it comes after lzrprf\'s frame, as part of the answer and byte for byte, and the fonts the application takes are still the Mac\'s', $given_faces[1] eq $system_faces ? 'the Mac\'s fonts, then the answer' : 'other fonts: ' . (split /\t/, $given_faces[1])[0]);
 my @picture_faces = map { /^picture\t\S+\t(\w+)$/ ? $1 : () } split /\n/, err('output') . "\n" . err('sheets');
@@ -4140,6 +4149,8 @@ my ($small_sum, $whole_sum) = map { Digest::SHA::sha256_hex($_) } $small_font, $
 my $probed = '0 0 0 0 ' . length($small_font) . " 2097152 0 0\t- - - - $small_sum $whole_sum - -";
 check(faces_of('faces', "$t/faces") eq $probed, 'a copy of lzrprf that reads its fonts from a folder of the test: a link to a font, a file one byte longer than 2 MiB, a pipe (which is not waited for) and a file that does not begin as a font each go with length 0; a font of exactly 2 MiB and a small one are handed over whole', (split /\t/, faces_of('faces', "$t/faces"))[0]);
 check(faces_of('facesfollow', "$t/facesfollow") eq $probed =~ s/^0/length $small_font/er =~ s/\t- /\t$small_sum /r, 'the same copy without O_NOFOLLOW: the link is followed and the font behind it is handed over, so the test notices', (split /\t/, faces_of('facesfollow', "$t/facesfollow"))[0]);
+check(system_of('faces', "$t/faces") eq "0 0\t- -", 'the same copy reads SF Pro from the folder of the test too, where SFNS is a link and SFNSItalic is missing: each is handed over at length 0, after the eight fonts, and the page is drawn without it', system_of('faces', "$t/faces"));
+check(system_of('facesfollow', "$t/facesfollow") eq length($small_font) . " 0\t$small_sum -", 'and without O_NOFOLLOW the link to SFNS is followed, so the test notices it there too', system_of('facesfollow', "$t/facesfollow"));
 
 # 2. The other two containers.                                 [C3] [C10]
 print "\n2. Verifying the other two containers: curl's, with the hostile application in curl's place, and the window's.\n";

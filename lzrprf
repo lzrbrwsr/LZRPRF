@@ -52,7 +52,7 @@
 #   [C10] The window's process has no network of its own, writes no file, starts no other program, opens nothing through the system, commands no other program, sends no signal to another process, and reads nothing under /Users or on another disk but your settings, fonts, keyboard layouts and input methods. Before the window takes an address or shows a fetched page, lzrprf asks the system about eight operations of that process (connecting out, creating a file, starting a second process, reaching a system service when none is named, opening something through the system, commanding another program, writing your settings, sending a signal), and each must be refused; the rest of that container's text, its list of services among it, is not asked about, and selftest makes its own tries from the real window. Of the system's services it looks up by name only the 42 its container lists, the 41 a window was seen to ask for and the system's video decoder [C22], and one local name, the clipboard's. It reads one kind of a site's bytes itself: a video you clicked, whose MP4 container the system's player reads and whose sound it decodes in this process, with only the pictures decoded by the system's service [C22].
 #   [C11] No page is fetched or shown before selftest held on this build of macOS with this file and the selftest beside it, in its last run there. The window is there earlier, with its bar switched off: it shows lzrprf's own questions and no page. A check the test could not try there is named in its mark, and then no page is fetched or shown before you said yes to starting without exactly those checks.
 #   [C12] Nothing of what you fetched stays on the disk unless you chose a kept log, apart from the one address you made the home page, the bookmarks you made or imported (each a name and an address) and the order of each of their folders (a file .order of their names), whether the bookmarks bar is shown, whether pictures from other sites are blocked, whether LZRDFNDR's satellite plays in the home page's minigame (gamehelper), and an installer you chose to run, with what it printed (install.txt), a licence code you entered (licence), the reference and key of the support request you sent last (support), never its words, and the script permissions you chose to keep (scripts: each a site, where the script came from, its SHA-256, its capabilities and the day; scriptlayers: whether the sandbox is off and which curated rules you switched off) [C26], and the filter lists you switched off and the hosts you let through on a site (filterlayers) [C27], and the notes you wrote to programs in the tool's Show all processes (procnotes) [C20]; a kept log holds hosts only unless you chose full addresses. It is only added to, apart from clearing by your button and the days you chose: in a kept log each of the two says so in its first line, and with nothing kept, clearing removes the log whole and the window's lines say so. The lasting cookies of the sites a window of a profile visited are kept in that profile's file cookies, sealed by the application with the key of 32 random bytes in cookies.key, both readable by you alone, until they expire or clearing the sessions or Clear Cookies of This Site clears them. The cookies of a provider you connected are kept in that profile's file sso/PROVIDER, readable by you alone, from the moment its session cookie appears (looked for by its name, never its value) until you press Remove; no clearing of history, sessions or the log touches them.
-#   [C13] The application opens no file for its fonts: lzrprf hands it eight fonts of the Mac, by fixed paths, in front of a page's answer and never a picture's, each a plain file and no link of at most 2 MiB that begins as a font, or with length 0; and only after the system said that the application is contained.
+#   [C13] The application opens no file for its fonts: lzrprf hands it eight fonts of the Mac, by fixed paths, in front of a page's answer and never a picture's, each a plain file and no link of at most 2 MiB that begins as a font, or with length 0, and after them the Mac's system face, SF Pro upright and italic, each held to the same checks at most 16 MiB, read at run time and never copied anywhere; and only after the system said that the application is contained.
 #   [C14] A page is laid out at most three times: a second time only when its first run named style sheets on the page's own host, at most eight, or named no sheet and web fonts its own <style> names [C30], which lzrprf fetches and hands the second run in front of the answer, after the fonts, each at most 1 MiB or with length 0. A second run that is shown and names web fonts [C30] is followed by a third, handed the same sheets and those fonts, shown when it is a page that names neither again, else the second run's. A second run that names style sheets again is not shown, the first run's page is. A second run whose program or container failed shows that fault, as a first run's would, and no page. A second run that is no page (unfit, ended or late) and asked for no address while it was read is followed by a third, handed each named sheet with length 0, which the application reads with the network it withholds from a first run that names style sheets, so the page's external and module scripts run; its page is shown when it is a page and names no style sheet, else the first run's. A second run that asked for an address, or wrote too much, has no third: the first run's page is shown, and the bar says that none of its external or module scripts ran in it. No run of a visit asks again for what an earlier run of it asked. A run laid again, for a new width or a tab chosen again, asks again. A page kept running asks as [C19] allows. A first run that named only web fonts is read without the network, as one that names sheets; the second is handed those fonts and is shown when it is a page that names neither again; when it is no page (unfit, ended or late) and asked for no address, a third is handed each font with length 0 and read with the network, shown when it is such a page; else the first run's page is. There is never a fourth run, and a picture run is handed no style sheet.
 #   [C16] An incognito window writes nothing that outlives it. Its log, history, tabs, suggestions and everything it fetched are held in its memory or in one folder it makes for itself, readable by you alone, in your own temporary folder (TMPDIR, /private/var/folders/.../T), named lzrprf-i.<its process number>.<12 random hex digits>. Of ~/.lzrprf it reads, and never writes, the self-test's result (proven, untested, selftest.lock), the home page, the search address, whether the bookmarks bar is shown, whether pictures from other sites are blocked, whether LZRDFNDR's satellite plays in the minigame, the bookmarks, the script permissions (scripts, scriptlayers, and the curated rules with the signed manifest they were installed from) and the filter lists with that manifest and your switches of them (filterlayers), and holds in its memory every script permission and switch chosen in it; opened from the window of a profile other than the first, it reads these five of that profile's folder instead, by the id on its command line. The folder is removed when the window ends, however it ends: quit, its last window closed, a signal, its process dying; and a folder left by a run whose processes are all gone is removed at the next start of any lzrprf window. It reads and writes no provider's sign-in; the cookies its sites set are held by a jar of its own in memory alone, never sealed or written, and end with it.
 #   [C17] Tor carries a Tor window alone, never a window that is not one: the onion of such a window opens a Tor window apart from it, a fresh incognito session of its own [C16] that shares no cookie, cache, storage or kept answer with it, either way. In a Tor window lzrprf starts the client that stands beside the program, named by its SHA-256 in the release file, in a container of its own (its own folder and the network, nothing of yours); the window is sealed (no name is looked up on this computer and no connection goes past Tor) before it browses, and every address is then fetched through Tor, the site's host its SOCKS user so each site has its own circuit; nothing is looked up or fetched directly, also while it connects, when it does not, or after Tor went down. Stop Tor, in the Tor window's own modal while it connects or once it is ready, asks first (all its tabs are closed, Tor is disconnected and the window closed) and closes the whole window, in this order: no new navigation, its pages and their processes ended, its data removed from its folder and its tables in memory, that checked, and only then the client is ended. With Tor on, no cookie of a connected provider is read, kept or sent; each Tor identity has a jar of its own, in memory alone, ended with it.
@@ -177,7 +177,7 @@ my $JOINER = qr/(?!\x{103a})\p{Ccc=9}/;    # a sign that joins the letter after 
 my $HANGS = qr/[\p{M}\p{GCB=Extend}\p{GCB=SpacingMark}\p{GCB=Prepend}\p{GCB=V}\p{GCB=T}]|(?<=\p{GCB=L})\p{GCB=L}|(?<=\p{GCB=Prepend})[^\x{fffd}]|(?<=$JOINER)[^\x{fffd}]|(?<=$JOINER\p{M})[^\x{fffd}]/;    # a character that hangs on the one before it: see "What the window is spared"
 my $SOLID = qr/[^\x{20}\x{1680}\x{2000}-\x{2006}\x{2008}-\x{200a}\x{205f}\x{3000}\x{200b}]/;    # a character where no line may end: all but the spaces that let one end (a no-break space does not)
 my $MADE = 120;                           # the most lines that say what the page is made of
-my %LAID = (R => 20_000, X => 30_000, G => 1000, M => 64, I => 1000, K => 32, J => 1024, Q => 1000, V => 8);    # a laid page: the most rectangles, runs of text, grey boxes, pictures, places for a fetched picture, tiles (numbered under K), places of a tile, places of a video and rounded edges a fetched picture is cut to
+my %LAID = (R => 20_000, X => 30_000, G => 1000, M => 64, I => 1000, K => 32, J => 1024, Q => 1000, S => 1000, V => 8);    # a laid page: the most rectangles, runs of text, grey boxes, pictures, places for a fetched picture, tiles (numbered under K), places of a tile, scroll snap areas, places of a video and rounded edges a fetched picture is cut to
 my $RUN_TEXT = 2000;                      # the most characters in one run of text of a laid page
 my $ALL_TEXT = 1_000_000;                 # the most characters in all its runs together
 my $PIXELS = 262_144;                     # the most pixels in all its pictures together: one picture of 512 by 512
@@ -222,6 +222,8 @@ my ($NAMED_RUN, $NAMED_OWNER, $NAMED_COUNT) = ('', 0, 0);    # the eight random 
 my $AHEAD_PAGE;                           # the answer being read now, with its host, its addresses and how its lines are kept: what a picture begun ahead is checked against (sub prefetch_begin)
 my $DRAWN_PIXELS = 64 * $PICTURE_PIXELS;  # the most pixels the window is given for fetched pictures on one page, however often one is placed: a place beyond that stays a grey box; 51.2 million (205 MB) is inside the window's NAMED_BYTES of 512 MB and about 600 news thumbnails of 392 by 220; 8 pictures' worth until 2026-11-27
 my @FACES = map { "/System/Library/Fonts/Supplemental/$_.ttf" } 'Arial', 'Arial Bold', 'Arial Italic', 'Arial Bold Italic', 'Courier New', 'Courier New Bold', 'Courier New Italic', 'Courier New Bold Italic';    # the fonts a page is drawn with, in the application's order: plain, bold, italic, both, then the same in fixed width
+my @SYSTEM_FACES = map { "/System/Library/Fonts/$_.ttf" } 'SFNS', 'SFNSItalic';    # [C13] the Mac's own system face, SF Pro, upright then italic: what a page naming system-ui or BlinkMacSystemFont is drawn in; read here at run time and never copied anywhere (Apple's licence)
+my $SYSTEM_FACE_BYTES = 16 * 1024 * 1024;  # [C13] the most of one system face that is handed over: SFNS.ttf, a variable font, is 7,872,432 bytes on macOS 27
 my $FACE_BYTES = 2 * 1024 * 1024;         # the most of one font that is handed over: the largest of the eight is 773,236 bytes on this macOS
 my $ANSWER_SECONDS = 600;                 # a question that is still open then counts as answered with its first button
 my $NAME = qr/(?:[A-Za-z0-9-]{1,63}\.)+[A-Za-z][A-Za-z0-9-]{0,62}/;    # a host name: never a bare number, never one word
@@ -2460,7 +2462,9 @@ sub outrun {
 }
 
 # The fonts a page is drawn with, as one frame in front of its answer:
-# "=fonts", the length of each of the eight, a line end, then their bytes.
+# "=fonts", the length of each of the eight and of the two system faces (SF
+# Pro upright and italic, each at most $SYSTEM_FACE_BYTES), a line end, then
+# their bytes.
 # The application opens no file of its own, so lzrprf reads them here, once
 # in a window. A face that is a link, a pipe or anything but a plain file,
 # is larger than $FACE_BYTES or does not begin as a font goes as length 0.
@@ -2468,11 +2472,12 @@ my $FRAME;
 sub faces {                               # [C13]
     return $FRAME //= do {
         my @got = map {
+            my ($path, $most) = @$_;
             my ($in, $font) = (undef, '');
-            sysopen($in, $_, O_RDONLY | O_NOFOLLOW | O_NONBLOCK) && -f $in && binmode($in)
-                && read($in, $font, $FACE_BYTES + 1) && length($font) <= $FACE_BYTES
+            sysopen($in, $path, O_RDONLY | O_NOFOLLOW | O_NONBLOCK) && -f $in && binmode($in)
+                && read($in, $font, $most + 1) && length($font) <= $most
                 && $font =~ /\A\x00\x01\x00\x00/ ? $font : '';
-        } @FACES;
+        } (map({ [$_, $FACE_BYTES] } @FACES), map({ [$_, $SYSTEM_FACE_BYTES] } @SYSTEM_FACES));
         join(' ', '=fonts', map { length } @got) . "\n" . join('', @got);
     };
 }
@@ -2895,12 +2900,13 @@ sub laid_run {                            # the lines $first to $last of a laid 
             $rows--;
             next;
         }
-        my ($kind) = /^([RXGMIKJVQ])/ or return;
+        my ($kind) = /^([RXGMIKJVQS])/ or return;
         return if $rounded && $kind ne 'I'; $rounded = 0;    # a rounded edge Q is said of the fetched picture on the next line, and of nothing else
         return unless ++$count{$kind} <= $LAID{$kind};
         if ($kind eq 'R') { return unless /^R$N,$N,$N,$N,[0-9a-f]{8}$/ && $inside->($1, $2, $3, $4) }
         elsif ($kind eq 'Q') { return unless /^Q$N,$N,$N,$N((?:,[0-9]{1,5}){8})$/ && $3 >= 1 && $4 >= 1 && $1 + $3 <= 200000 && $2 + $4 <= 200000 && !grep { $_ > 20000 } split /,/, substr($5, 1); $rounded = 1 }    # its rounded edge: a box and the eight radii of its corners, px
         elsif ($kind eq 'G') { return unless /^G$N,$N,$N,$N$/ && $inside->($1, $2, $3, $4) }
+        elsif ($kind eq 'S') { return unless /^S([0-2]),([01]),$N,$N$/ && $4 >= 1 && $3 + $4 <= $high }    # a scroll snap area: its alignment (start, center, end), whether snapping is mandatory, its top and height (the browser's laid_snap.rs)
         elsif ($kind eq 'V') { return unless /^V$N,$N,$N,$N,$N$/ && $inside->($1, $2, $3, $4) && $5 < @$videos }
         elsif ($kind eq 'I') { return unless /^I$N,$N,$N,$N,$N(?:,([1-4]),$N,$N,$N,$N)?$/ && $inside->($1, $2, $3, $4) && $5 < @$paths && (!defined $6 || 4 == grep { $_ >= 1 && $_ <= 199999 } $7, $8, $9, $10) }    # a fit and a position (sub fit_crop)
         elsif ($kind eq 'M') {
@@ -10908,6 +10914,7 @@ sub link_command {                        # [C31] one command: checked, written 
     }
     if ($verb eq 'press') {                 # a press and release at X,Y of the page shown (its view's points, as the window sends them), handed straight to the page kept running: it tells a press the page drops from one the window never sent
         my ($x, $y) = split /,/, $arg;
+        if ($WELCOMING) { window('link welcome close'); return link_line('INFO', 'press', "the welcome card of release $WELCOMING was showing: the press was its Got it, as its veil takes a person's press (ticket 1596)", nonce => $nonce, x => $x, y => $y) }
         if ($TABS[$TAB]{cht}) { live_input("click $x $y") }    # LZRCHT's tab takes the click the window sends, never a down or an up (sub cht_input)
         else { live_input("down $x $y"); live_input("up $x $y") }
         noted("the live debug link pressed the page shown at $x,$y");
@@ -13516,6 +13523,8 @@ sub live_scroll_left {                    # [C18] the seconds until a place of t
 #                       page's life. A =play goes to the sound process (sub sound_told) only within
 #                       $SOUND_PRESS_SECONDS of a click or a key lzrprf handed the page, and only for the tab shown
 #                       (sub live_sounded)
+#   =error TEXT         an error the page's script threw and nothing caught, 1 to 300 printable characters, in any
+#                       place before =again: logged at once as event=page_error, its addresses without their queries
 #   =cursor NAME        the shape of the pointer over the page (CSS cursor), one of %CURSORS, in any place before
 #                       =again: the window is told "cursor T NAME" for the tab shown; a name not among them is
 #                       passed over as a line lzrprf does not know
@@ -13585,6 +13594,7 @@ sub live_answered {                       # [C18]
             }
             elsif ($line =~ /^=pressed (a|a-nohref|button|input|none) (click|noclick) (acts|canceled|stopped|throw|nopress|-)$/) { link_line('INFO', 'pressed', "the page met the press: $1, $2, $3", met => $1, click => $2, outcome => $3) }    # [1238] what a released press met, for the live debug link's log alone, before =again in any place
             elsif ($line =~ /^=inspect ([1-9][0-9]{0,8}) (-|(?:[0-9a-f]{2}){1,1000}) (-|(?:[0-9a-f]{2}){1,2400})$/) { inspect_answer($live, $1, $2, $3) }    # [C18] bounded, numbered reply to the current native pane
+            elsif ($line =~ /^=error ([\x20-\x7e]{1,300})$/) { (my $said = $1) =~ s/\?[^\s|)]*/?.../g; link_line('WARN', 'page_error', "the page's script threw and nothing caught it: $said (ticket 1594)", url => link_url($live->{url} // '')) }    # the page's uncaught errors as they happen, address queries left out (the browser's scripted_errors.rs)
             elsif ($line =~ /^=cursor ([a-z-]{1,16})$/ && $CURSORS{$1}) { $cursor = $1 }    # the cursor over the page, before =again, in any place among the lines above
             elsif ($line =~ /^=keep ([^\x00-\x20\x7f]{1,16000})$/) { jar_kept_write($live, $1) }    # [C7] a cookie the page's script set, before =again in any place: judged by the jar against the page's own address (sub jar_kept_write)
             elsif ($line =~ /^=([a-z0-9-]{1,32})(?: [\x20-\x7e]{0,8192})?$/ && !$LIVE_KNOWN{$1}) { live_unknown($live, $1) }    # a line of a later application: passed over
@@ -14918,7 +14928,7 @@ var TRMNL_SHORTCUTS = { 'c \\': 'split-right', 'cs d': 'split-down', 'cs w': 'cl
 var TRMNL_NAMED_KEYS = { 123: 'left', 124: 'right', 125: 'down', 126: 'up', 116: 'pageup', 121: 'pagedown' }, TRMNL_KEY_GLYPHS = { left: 0xF702, right: 0xF703, down: 0xF701, up: 0xF700, pageup: 0xF72C, pagedown: 0xF72D };
 var trmnlOffered = [], trmnlHand = null;
 function trmnlMethods(methods) {    // the methods of LzrprfLaid, with the terminal's own added
-    methods['scrollWheel:'] = { types: ['void', ['id']], implementation: function (event) { if (!trmnlWheeled(event)) { canvas.nextResponder.scrollWheel(event); try { momentumMore(event); } catch (lost) { } } } };    // OBSERVABILITY-EXEMPT(the extra of a momentum move left out is the system's own move alone)    // on any other page the wheel goes where it always went
+    methods['scrollWheel:'] = { types: ['void', ['id']], implementation: function (event) { if (!trmnlWheeled(event)) { canvas.nextResponder.scrollWheel(event); try { momentumMore(event); } catch (lost) { } try { snapScrolled(event); } catch (lost) { } } } };    // OBSERVABILITY-EXEMPT(the extra of a momentum move left out is the system's own move alone)    // on any other page the wheel goes where it always went
     var pressed = methods['mouseDown:'].implementation, typed = methods['keyDown:'].implementation;
     methods['mouseDown:'] = { types: ['void', ['id']], implementation: function (event) { trmnlDragSaid = ''; trmnlPressAt = Date.now(); pressed(event); } };    // a press starts a selection afresh, and is the press a copy of LZRCHT's answers [C32]
     methods['mouseDragged:'] = { types: ['void', ['id']], implementation: function (event) { trmnlDragged(event); } };
@@ -16803,6 +16813,7 @@ function told(word, rest) {    // the one seam each line of lzrprf reaches (hear
     else if (rest == 'off') { linkId = null; linkSaid = ''; }
     else if ((m = /^said (.{1,300})$/.exec(rest))) { linkSaid = m[1]; linkSaidAt = Date.now(); }
     else if ((m = /^shot ([0-9a-f]{16,32}) (page|window)$/.exec(rest))) { linkShot(m[1], m[2]); }
+    else if (rest == 'welcome close' && modalOpen && modalKind == 'big' && /^Welcome to /.test(panelTitle.stringValue.js)) { closeModal(); say('welcomed'); }    // ticket 1596: the studio's press while the welcome card shows is its Got it
     linkPlaced();
     if (cogOpen) cogPlaced();
 }
@@ -16828,8 +16839,7 @@ function linkShot(nonce, which) {    // the window's own drawing of itself, or o
     var png = null;
     if (which == 'page' && canvas && !canvas.hidden) {
         var r = canvas.visibleRect, rep = canvas.bitmapImageRepForCachingDisplayInRect(r);
-        if (rep && !rep.isNil()) { canvas.cacheDisplayInRectToBitmapImageRep(r, rep); layersDrawnOn(rep, canvas, r); png = rep.representationUsingTypeProperties(4, $({})); }    // 4: PNG
-        if (png && (png.isNil() || png.length > SUPPORT_PICTURE_MOST)) png = null;
+        if (rep && !rep.isNil()) { canvas.cacheDisplayInRectToBitmapImageRep(r, rep); layersDrawnOn(rep, canvas, r); png = pictureSmall(rep, r); }    // ticket 1596: shrunk until it is one lzrprf sends, never the window instead
     }
     if (!png) png = windowPicture();
     if (shotGeo) say('link shotgeo ' + shotGeo);    // Ticket #1577: the placing of the layers in this picture
@@ -18046,7 +18056,7 @@ function named(bold, italic, fixed) {
 function laid(lines, first) {
     var previous = again ? sheet : null, old = previous || sheet;    // old: the page drawn until now, whose bitmaps a new page takes where a tile's place and rows are the same (a reload, a step within one site)
     if (!previous || Object.keys(inks).length > 256 || Object.keys(typefaces).length > 256) { inks = {}; typefaces = {}; }    // reuse ordinary pages; a changing page retains at most one checked frame plus 256 cached looks
-    var size = /^L(\d+)x(\d+)$/.exec(lines[first]), next = { wide: +size[1], high: +size[2], ops: [], tiles: Object.create(null), saved: Object.create(null), buckets: {}, spanning: [] }, characters = 0;
+    var size = /^L(\d+)x(\d+)$/.exec(lines[first]), next = { wide: +size[1], high: +size[2], ops: [], tiles: Object.create(null), saved: Object.create(null), buckets: {}, spanning: [], snaps: [] }, characters = 0;
     var grey = $.NSColor.colorWithWhiteAlpha(0.55, 0.4), kept = {}, roundNext = null;    // the tiles of this page, by number: [wide, high, bitmap]
     for (var at = first + 1; at < lines.length; at++) {
         var line = lines[at], kind = line.charAt(0), saved = previous && previous.saved && previous.saved[line], roundFor = roundNext; if (kind != 'Q') roundNext = null;    // a rounded edge is for the very next line alone
@@ -18054,6 +18064,7 @@ function laid(lines, first) {
         var n = kind == 'X' ? line.slice(1).split(',', 3).map(Number) : line.slice(1).split(',').map(Number);
         if (kind == 'R') next.ops.push([n[1], n[3], 'R', n[0], n[2], colour(line.split(',')[4])]);    // [top, height, kind, left, width, what draws it, ...]
         else if (kind == 'G') next.ops.push([n[1], n[3], 'G', n[0], n[2], grey]); else if (kind == 'N') next.ops.push(roundedOp(namedOp(line, grey, next, old), roundFor)); else if (kind == 'Q') roundNext = n;    // a picture placed by its name, cut to the rounded edge a Q line before it gave (28-window-pointer.pl)
+        else if (kind == 'S') next.snaps.push(n);    // a scroll snap area: alignment, mandatory, top, height (snapRested)
         else if (kind == 'V') next.ops.push([n[1], n[3], 'V', n[0], n[2], n[4]]);    // a video's place and its number: a play mark over its poster, drawn by videoMark, and the video once clicked
         else if (kind == 'M' || kind == 'K') {
             var s = kind == 'K' && n[5] == 2 ? 2 : 1, height = kind == 'M' ? n[5] : n[4] * s, rows = lines.slice(at + 1, at + 1 + height), before = old && old.tiles && old.tiles[line];
@@ -19214,20 +19225,18 @@ function supportAbout() {
         + 'No address of a page besides what that picture shows, no history, no name of this Mac or of you. That host sees your internet address, as every site does.';
 }
 function windowPicture() {    // the window's own drawing of itself, at one pixel a point, made smaller until its PNG is one lzrprf sends; null when none is
-    var r = root.bounds, big = root.bitmapImageRepForCachingDisplayInRect(r);
-    if (!big || big.isNil()) return null;
-    var localPane = inspectUI && inspectUI.pane, locallyHidden = localPane && localPane.hidden;
-    if (localPane) localPane.hidden = true;
+    var r = root.bounds, big = root.bitmapImageRepForCachingDisplayInRect(r); if (!big || big.isNil()) return null;
+    var localPane = inspectUI && inspectUI.pane, locallyHidden = localPane && localPane.hidden; if (localPane) localPane.hidden = true;
     try { root.cacheDisplayInRectToBitmapImageRep(r, big); var c = big.colorAtXY(Math.round(r.size.width / 2), 12), ink = c && !c.isNil() ? [c.redComponent, c.greenComponent, c.blueComponent].map(function (n) { return ('0' + Math.round(n * 255).toString(16)).slice(-2); }).join('') : '-'; layersDrawnOn(big, root, r); shotGeo += ' ' + ink; }    // Ticket #1577: the window's own top, as cacheDisplay drew it, before the layers
     finally { if (localPane) localPane.hidden = locallyHidden; }
+    return pictureSmall(big, r);
+}
+function pictureSmall(big, r) {    // a picture of r drawn at one pixel a point, made smaller until its PNG is one lzrprf sends; null when none is
     for (var scale = 1; scale >= 0.25; scale /= 2) {
         var w = Math.max(1, Math.round(r.size.width * scale)), h = Math.max(1, Math.round(r.size.height * scale));
-        var rep = $.NSBitmapImageRep.alloc.initWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBytesPerRowBitsPerPixel(null, w, h, 8, 4, true, false, $('NSDeviceRGBColorSpace'), 0, 0);
-        if (!rep || rep.isNil()) return null;
-        $.NSGraphicsContext.saveGraphicsState;
-        $.NSGraphicsContext.currentContext = $.NSGraphicsContext.graphicsContextWithBitmapImageRep(rep);
-        big.drawInRect($.NSMakeRect(0, 0, w, h));
-        $.NSGraphicsContext.restoreGraphicsState;
+        var rep = $.NSBitmapImageRep.alloc.initWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBytesPerRowBitsPerPixel(null, w, h, 8, 4, true, false, $('NSDeviceRGBColorSpace'), 0, 0); if (!rep || rep.isNil()) return null;
+        var was = $.NSGraphicsContext.currentContext; $.NSGraphicsContext.setCurrentContext($.NSGraphicsContext.graphicsContextWithBitmapImageRep(rep));    // ticket 1577: the setter, as a class property assigned in JXA is never set, and every picture was drawn into nothing (a clear PNG)
+        try { big.drawInRect($.NSMakeRect(0, 0, w, h)); } finally { $.NSGraphicsContext.currentContext.flushGraphics; $.NSGraphicsContext.setCurrentContext(was); }
         var png = rep.representationUsingTypeProperties(4, $({}));    // 4: PNG
         if (png && !png.isNil() && png.length > 0 && png.length <= SUPPORT_PICTURE_MOST) return png;
     }
@@ -19239,14 +19248,14 @@ function layersDrawnOn(rep, view, r) {    // Ticket #1545: a page kept running i
     var v = canvas.visibleRect, d = canvas.convertRectToView(v, view), h = layerHost.convertRectToView(layerHost.bounds, view), up = function (q) { return view.isFlipped ? r.size.height - (q.origin.y - r.origin.y) - q.size.height : q.origin.y - r.origin.y; };    // a rect's bottom in the picture's own y, which grows upwards
     var w = function (n) { return Math.round(n); }, H = layerRoot.bounds.size.height;
     shotGeo = [view.isFlipped ? 'f' : 'u', layerRoot.geometryFlipped ? 'f' : 'u', w(v.origin.y), w(v.size.height), w(h.origin.y), w(h.size.height), w(H), w(canvas.bounds.size.height), w(r.size.height)].join(' ');
-    $.NSGraphicsContext.saveGraphicsState;
+    var was = $.NSGraphicsContext.currentContext;
     try {
-        $.NSGraphicsContext.currentContext = $.NSGraphicsContext.graphicsContextWithBitmapImageRep(rep);
+        $.NSGraphicsContext.setCurrentContext($.NSGraphicsContext.graphicsContextWithBitmapImageRep(rep));    // ticket 1577: the setter (see windowPicture)
         $.NSBezierPath.clipRect($.NSMakeRect(d.origin.x - r.origin.x, up(d), d.size.width, d.size.height));
         var move = $.NSAffineTransform.transform;    // the layers' bounds laid on where their own view is, not where the page's view is: the two part when the view was not fitted again
         move.translateXByYBy(h.origin.x - r.origin.x, up(h) + h.size.height - H); move.concat;
         layerRoot.renderInContext($.NSGraphicsContext.currentContext.CGContext);
-    } finally { $.NSGraphicsContext.restoreGraphicsState; }
+    } finally { $.NSGraphicsContext.currentContext.flushGraphics; $.NSGraphicsContext.setCurrentContext(was); }
 }
 function supportOpened() {
     if (!takes()) return;
@@ -21394,6 +21403,43 @@ function momentumMore(event) {
     if (y == at.y) return;
     clip.scrollToPoint($.NSMakePoint(at.x, y)); scroll.reflectScrolledClipView(clip);
 }
+// Ticket 1590, CSS Scroll Snap 1: the browser writes the page's snap areas as S lines (alignment 0 start, 1 center,
+// 2 end; mandatory 1 or proximity 0; top and height, page px). When a scroll of the page ends (a fling's momentum
+// ends, or the fingers lift and no fling follows, or a wheel's clicks stop), the page glides to the snap position
+// nearest where it stopped: always when mandatory, within a third of the view when proximity (§6, as the engine's
+// motion/scroll.rs choose_snap). An area taller than the view holds every place inside it. A new scroll stops a glide.
+var SNAP_QUIET = 0.12, SNAP_MS = 220;    // DECLARED(120 ms: past the gap between fingers lifting and a fling's first momentum move, and between a wheel's clicks; 220 ms: a glide short enough to read as the scroll settling)
+var snapTimer = null, snapGlide = null;
+function snapScrolled(event) {
+    if (!sheet || !sheet.snaps || !sheet.snaps.length || !scroll.documentView.isEqual(canvas)) return;
+    if (snapGlide) { snapGlide.timer.invalidate; snapGlide = null; }
+    if (snapTimer) { snapTimer.invalidate; snapTimer = null; }
+    var ended = 8, momentum = event.momentumPhase, phase = event.phase;    // NSEventPhaseEnded
+    if (momentum && momentum != ended) return;    // a fling still moving
+    if (!momentum && phase && phase != ended) return;    // the fingers still on
+    snapTimer = $.NSTimer.scheduledTimerWithTimeIntervalTargetSelectorUserInfoRepeats(momentum == ended ? 0.01 : SNAP_QUIET, hand, 'snapRest:', $(), false);
+}
+function snapRested() {
+    snapTimer = null;
+    if (!sheet || !sheet.snaps || !sheet.snaps.length || !scroll.documentView.isEqual(canvas)) return;
+    var clip = scroll.contentView, at = clip.bounds.origin, scale = canvas.frame.size.height / Math.max(1, sheet.high);
+    var view = clip.bounds.size.height / scale, most = Math.max(0, sheet.high - view), from = at.y / scale, best = null, mandatory = false;
+    sheet.snaps.forEach(function (s) {
+        var p = s[0] == 1 ? s[2] + s[3] / 2 - view / 2 : s[0] == 2 ? s[2] + s[3] - view : s[2];
+        if (s[3] > view && from >= s[2] && from + view <= s[2] + s[3]) p = from;
+        p = Math.max(0, Math.min(most, p)); mandatory = mandatory || s[1] == 1;
+        if (best === null || Math.abs(p - from) < Math.abs(best - from)) best = p;
+    });
+    if (best === null || Math.abs(best - from) < 0.5 || (!mandatory && Math.abs(best - from) > view / 3)) return;
+    snapGlide = { from: at.y, to: best * scale, began: Date.now(), timer: $.NSTimer.scheduledTimerWithTimeIntervalTargetSelectorUserInfoRepeats(1 / 60, hand, 'snapGlided:', $(), true) };
+}
+function snapGlided() {
+    var g = snapGlide, clip = scroll.contentView;
+    if (!g) return;
+    var t = Math.min(1, (Date.now() - g.began) / SNAP_MS), eased = 1 - Math.pow(1 - t, 3);
+    clip.scrollToPoint($.NSMakePoint(clip.bounds.origin.x, g.from + (g.to - g.from) * eased)); scroll.reflectScrolledClipView(clip);
+    if (t >= 1) { g.timer.invalidate; snapGlide = null; }
+}
 busyClass({ name: 'LzrprfLaid', superclass: 'NSView', methods: pointerMethods(trmnlMethods({    // and a terminal's wheel, drag, copy and paste [C29], and the pointer's moves, release and cursor (28-window-pointer.pl)
     // A laid page is measured from its top, as the application laid it out. It has no menu of its own.
     'isFlipped': { implementation: function () { return true; } },
@@ -21603,6 +21649,8 @@ busyClass({ name: 'LzrprfHand', superclass: 'NSObject', methods: {
     'log:': { types: ['void', ['id']], implementation: function (sender) { logPressed(); } },
     'techs:': { types: ['void', ['id']], implementation: function (sender) { flyNext = { icon: secureTech, at: Date.now(), box: boxOf(secureTech.convertRectToView(secureTech.bounds, root)) }; techToggled(); } },
     'flown:': { types: ['void', ['id']], implementation: function (timer) { try { flew(Date.now()); } catch (fault) { flightEnded(); } } },
+    'snapRest:': { types: ['void', ['id']], implementation: function (timer) { snapRested(); } },
+    'snapGlided:': { types: ['void', ['id']], implementation: function (timer) { try { snapGlided(); } catch (fault) { timer.invalidate; snapGlide = null; } } },
     'tor:': { types: ['void', ['id']], implementation: function (sender) { torPressed(); } },
     'tool:': { types: ['void', ['id']], implementation: function (sender) { toolPressed(); } },
     'toolCopy:': { types: ['void', ['id']], implementation: function (sender) { toolCopied(); } },

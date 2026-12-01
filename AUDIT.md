@@ -213,13 +213,13 @@ that moves lines of a part is followed by `perl tools/sub-map --write AUDIT.md`.
 02-limits-and-state.pl	18	remove_tree	-
 02-limits-and-state.pl	19	unblocked	C20 C16 C17
 02-limits-and-state.pl	32	kept_in	-
-02-limits-and-state.pl	36	shared	C16 C19 C18 C12 C22 C21 C24 C30 C23 C11 C29 C32 C26
-02-limits-and-state.pl	214	sandbox_says	C26 C27 C4
-02-limits-and-state.pl	266	permit_class	C26
-02-limits-and-state.pl	267	permit_kinds	C26
-02-limits-and-state.pl	297	fresh_tab	C19
-02-limits-and-state.pl	313	now	C19 C6 C8 C14 C30
-02-limits-and-state.pl	332	timed	C28
+02-limits-and-state.pl	36	shared	C16 C19 C18 C12 C22 C21 C24 C30 C13 C23 C11 C29 C32 C26
+02-limits-and-state.pl	216	sandbox_says	C26 C27 C4
+02-limits-and-state.pl	268	permit_class	C26
+02-limits-and-state.pl	269	permit_kinds	C26
+02-limits-and-state.pl	299	fresh_tab	C19
+02-limits-and-state.pl	315	now	C19 C6 C8 C14 C30
+02-limits-and-state.pl	334	timed	C28
 03-containers.pl	1	-	C1 C28 C21 C3 C24 C12
 03-containers.pl	185	shell_held	-
 03-containers.pl	190	shell_measured	-
@@ -313,26 +313,26 @@ that moves lines of a part is followed by `perl tools/sub-map --write AUDIT.md`.
 07-visit.pl	4	visit	C19 C29 C32 C17 C23 C26 C5 C28 C8 C7 C4 C14 C30
 07-visit.pl	255	laid_out	C28 C9
 07-visit.pl	271	outrun	-
-07-visit.pl	286	faces	C13
-07-visit.pl	322	contained	C28 C20 C13 C14 C26 C7 C3
-07-visit.pl	380	page_started	C1 C3
-07-visit.pl	403	spare_for	-
-07-visit.pl	411	spare_taken	-
-07-visit.pl	423	spare_dropped	-
-07-visit.pl	431	spare_work	-
-07-visit.pl	438	idle_taken	C1
-07-visit.pl	450	run_seal	-
-07-visit.pl	476	keeper	C9
-07-visit.pl	564	unhung	-
-07-visit.pl	572	parted	-
-07-visit.pl	581	checked	C30 C9 C22 C14
-07-visit.pl	684	laid	-
-07-visit.pl	697	laid_run	C4
-07-visit.pl	747	redirect_noted	C4
-07-visit.pl	760	redirect_answered	-
-07-visit.pl	767	redirects_listed	C4
-07-visit.pl	780	redirects_told	C4 C23
-07-visit.pl	782	redirects_decide	C4
+07-visit.pl	288	faces	C13
+07-visit.pl	325	contained	C28 C20 C13 C14 C26 C7 C3
+07-visit.pl	383	page_started	C1 C3
+07-visit.pl	406	spare_for	-
+07-visit.pl	414	spare_taken	-
+07-visit.pl	426	spare_dropped	-
+07-visit.pl	434	spare_work	-
+07-visit.pl	441	idle_taken	C1
+07-visit.pl	453	run_seal	-
+07-visit.pl	479	keeper	C9
+07-visit.pl	567	unhung	-
+07-visit.pl	575	parted	-
+07-visit.pl	584	checked	C30 C9 C22 C14
+07-visit.pl	687	laid	-
+07-visit.pl	700	laid_run	C4
+07-visit.pl	751	redirect_noted	C4
+07-visit.pl	764	redirect_answered	-
+07-visit.pl	771	redirects_listed	C4
+07-visit.pl	784	redirects_told	C4 C23
+07-visit.pl	786	redirects_decide	C4
 08-pictures.pl	1	-	C7 C5 C17 C8 C22
 08-pictures.pl	46	pictures_state	C28
 08-pictures.pl	57	pictures_begun	C23 C28 C27 C4 C5 C8 C6 C7 C1 C3 C21
@@ -781,8 +781,8 @@ that moves lines of a part is followed by `perl tools/sub-map --write AUDIT.md`.
 21-link.pl	261	link_checked	C31
 21-link.pl	280	link_lines_kept	-
 21-link.pl	296	link_command	C31
-21-link.pl	382	link_drew	C31
-21-link.pl	388	link_shot	C31
+21-link.pl	383	link_drew	C31
+21-link.pl	389	link_shot	C31
 21-live.pl	1	-	-
 21-live.pl	8	live_of	-
 21-live.pl	10	live_kept	C18
@@ -939,16 +939,16 @@ that moves lines of a part is followed by `perl tools/sub-map --write AUDIT.md`.
 24-live-input.pl	129	live_home_left	-
 24-live-input.pl	135	live_home_told	-
 24-live-input.pl	142	live_scroll_left	C18
-24-live-input.pl	197	live_unknown	-
-24-live-input.pl	209	live_answered	C18 C19 C12 C7 C9 C26 C29 C4
-24-live-input.pl	341	live_layer	C18
-24-live-input.pl	378	live_layer_gone	C18
-24-live-input.pl	390	live_layers_paid	C18
-24-live-input.pl	415	live_sound	C12
-24-live-input.pl	463	live_sounded	C12
-24-live-input.pl	478	live_layers_again	C18 C9
-24-live-input.pl	498	live_patched	-
-24-live-input.pl	548	live_window_patch	-
+24-live-input.pl	199	live_unknown	-
+24-live-input.pl	211	live_answered	C18 C19 C12 C7 C9 C26 C29 C4
+24-live-input.pl	344	live_layer	C18
+24-live-input.pl	381	live_layer_gone	C18
+24-live-input.pl	393	live_layers_paid	C18
+24-live-input.pl	418	live_sound	C12
+24-live-input.pl	466	live_sounded	C12
+24-live-input.pl	481	live_layers_again	C18 C9
+24-live-input.pl	501	live_patched	-
+24-live-input.pl	551	live_window_patch	-
 24-parts.pl	1	-	-
 24-parts.pl	24	parts_read	-
 24-parts.pl	35	part_on	-

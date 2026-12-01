@@ -278,7 +278,9 @@ sub outrun {
 }
 
 # The fonts a page is drawn with, as one frame in front of its answer:
-# "=fonts", the length of each of the eight, a line end, then their bytes.
+# "=fonts", the length of each of the eight and of the two system faces (SF
+# Pro upright and italic, each at most $SYSTEM_FACE_BYTES), a line end, then
+# their bytes.
 # The application opens no file of its own, so lzrprf reads them here, once
 # in a window. A face that is a link, a pipe or anything but a plain file,
 # is larger than $FACE_BYTES or does not begin as a font goes as length 0.
@@ -286,11 +288,12 @@ my $FRAME;
 sub faces {                               # [C13]
     return $FRAME //= do {
         my @got = map {
+            my ($path, $most) = @$_;
             my ($in, $font) = (undef, '');
-            sysopen($in, $_, O_RDONLY | O_NOFOLLOW | O_NONBLOCK) && -f $in && binmode($in)
-                && read($in, $font, $FACE_BYTES + 1) && length($font) <= $FACE_BYTES
+            sysopen($in, $path, O_RDONLY | O_NOFOLLOW | O_NONBLOCK) && -f $in && binmode($in)
+                && read($in, $font, $most + 1) && length($font) <= $most
                 && $font =~ /\A\x00\x01\x00\x00/ ? $font : '';
-        } @FACES;
+        } (map({ [$_, $FACE_BYTES] } @FACES), map({ [$_, $SYSTEM_FACE_BYTES] } @SYSTEM_FACES));
         join(' ', '=fonts', map { length } @got) . "\n" . join('', @got);
     };
 }
@@ -713,12 +716,13 @@ sub laid_run {                            # the lines $first to $last of a laid 
             $rows--;
             next;
         }
-        my ($kind) = /^([RXGMIKJVQ])/ or return;
+        my ($kind) = /^([RXGMIKJVQS])/ or return;
         return if $rounded && $kind ne 'I'; $rounded = 0;    # a rounded edge Q is said of the fetched picture on the next line, and of nothing else
         return unless ++$count{$kind} <= $LAID{$kind};
         if ($kind eq 'R') { return unless /^R$N,$N,$N,$N,[0-9a-f]{8}$/ && $inside->($1, $2, $3, $4) }
         elsif ($kind eq 'Q') { return unless /^Q$N,$N,$N,$N((?:,[0-9]{1,5}){8})$/ && $3 >= 1 && $4 >= 1 && $1 + $3 <= 200000 && $2 + $4 <= 200000 && !grep { $_ > 20000 } split /,/, substr($5, 1); $rounded = 1 }    # its rounded edge: a box and the eight radii of its corners, px
         elsif ($kind eq 'G') { return unless /^G$N,$N,$N,$N$/ && $inside->($1, $2, $3, $4) }
+        elsif ($kind eq 'S') { return unless /^S([0-2]),([01]),$N,$N$/ && $4 >= 1 && $3 + $4 <= $high }    # a scroll snap area: its alignment (start, center, end), whether snapping is mandatory, its top and height (the browser's laid_snap.rs)
         elsif ($kind eq 'V') { return unless /^V$N,$N,$N,$N,$N$/ && $inside->($1, $2, $3, $4) && $5 < @$videos }
         elsif ($kind eq 'I') { return unless /^I$N,$N,$N,$N,$N(?:,([1-4]),$N,$N,$N,$N)?$/ && $inside->($1, $2, $3, $4) && $5 < @$paths && (!defined $6 || 4 == grep { $_ >= 1 && $_ <= 199999 } $7, $8, $9, $10) }    # a fit and a position (sub fit_crop)
         elsif ($kind eq 'M') {
