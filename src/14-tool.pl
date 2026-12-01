@@ -81,7 +81,7 @@ sub tool_file {                           # a launchd property list: its label, 
     my $key = "$is[9] $is[7]";
     return @{$TOOL_FILE{$file}[1]} if $TOOL_FILE{$file} && $TOOL_FILE{$file}[0] eq $key;
     my ($text, $ok) = said(5, '/usr/bin/plutil', '-convert', 'json', '-o', '-', '--', $file);
-    my $list = $ok ? import_json($text) : undef;
+    my $list = $ok ? eval { require JSON::PP; JSON::PP->new->utf8->max_depth(64)->decode($text) } : undef;    # plutil's own JSON of a launchd list, read by the JSON code that comes with the system's perl
     my @got;
     if (ref $list eq 'HASH') {
         my @args = ref $list->{ProgramArguments} eq 'ARRAY' ? grep { defined && !ref } @{$list->{ProgramArguments}} : ();
