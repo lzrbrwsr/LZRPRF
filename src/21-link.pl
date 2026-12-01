@@ -369,7 +369,7 @@ sub link_command {                        # [C31] one command: checked, written 
         my ($sx, $sy) = split / /, ($live && $live->{scrolled} // '0 0');
         my ($nx, $ny) = (($sx // 0) + $dx, ($sy // 0) + $dy);
         $nx = 0 if $nx < 0; $ny = 0 if $ny < 0;
-        live_input("move $x $y"); live_input("scroll $TAB $nx $ny");
+        live_input("move $x $y"); live_input("scroll $TAB $nx $ny"); window("scroll $TAB $nx $ny");    # the window moved too, as a wheel moves it: told only the page, it stayed at the top, said 0 0 back and the shots showed the top (ticket 1600)
         noted("the live debug link scrolled the page shown by $dx,$dy to $nx,$ny");
         return link_line('INFO', 'scroll', "the page was shown from $nx,$ny (moved by $dx,$dy at $x,$y)", nonce => $nonce, x => $x, y => $y, to => "$nx,$ny", live => ($live ? 1 : 0));
     }

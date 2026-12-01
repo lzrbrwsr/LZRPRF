@@ -1857,16 +1857,16 @@ var shotGeo = '';    // Ticket #1577: how the last picture placed the layers, sa
 function layersDrawnOn(rep, view, r) {    // Ticket #1545: a page kept running is drawn by its layers, which cacheDisplay leaves out (it draws views, not layers); they are laid over the picture of view's rect r as the window shows them
     if (!layerHost || layerHost.hidden || !layerRoot || !canvas || canvas.hidden) { shotGeo = 'none'; return; }
     var v = canvas.visibleRect, d = canvas.convertRectToView(v, view), h = layerHost.convertRectToView(layerHost.bounds, view), up = function (q) { return view.isFlipped ? r.size.height - (q.origin.y - r.origin.y) - q.size.height : q.origin.y - r.origin.y; };    // a rect's bottom in the picture's own y, which grows upwards
-    var w = function (n) { return Math.round(n); }, H = layerRoot.bounds.size.height;
+    var w = function (n) { return Math.round(n); }, H = layerRoot.bounds.size.height, turn = !layerRoot.geometryFlipped;    // on screen AppKit's flipped view turns the tree; drawn alone it would come out upside down, so it is flipped for the draw and set back
     shotGeo = [view.isFlipped ? 'f' : 'u', layerRoot.geometryFlipped ? 'f' : 'u', w(v.origin.y), w(v.size.height), w(h.origin.y), w(h.size.height), w(H), w(canvas.bounds.size.height), w(r.size.height)].join(' ');
     var was = $.NSGraphicsContext.currentContext;
     try {
-        $.NSGraphicsContext.setCurrentContext($.NSGraphicsContext.graphicsContextWithBitmapImageRep(rep));    // ticket 1577: the setter (see windowPicture)
+        $.NSGraphicsContext.setCurrentContext($.NSGraphicsContext.graphicsContextWithBitmapImageRep(rep)); if (turn) layerRoot.geometryFlipped = true;    // ticket 1577: the setter (see windowPicture)
         $.NSBezierPath.clipRect($.NSMakeRect(d.origin.x - r.origin.x, up(d), d.size.width, d.size.height));
         var move = $.NSAffineTransform.transform;    // the layers' bounds laid on where their own view is, not where the page's view is: the two part when the view was not fitted again
         move.translateXByYBy(h.origin.x - r.origin.x, up(h) + h.size.height - H); move.concat;
         layerRoot.renderInContext($.NSGraphicsContext.currentContext.CGContext);
-    } finally { $.NSGraphicsContext.currentContext.flushGraphics; $.NSGraphicsContext.setCurrentContext(was); }
+    } finally { $.NSGraphicsContext.currentContext.flushGraphics; $.NSGraphicsContext.setCurrentContext(was); if (turn) layerRoot.geometryFlipped = false; }
 }
 function supportOpened() {
     if (!takes()) return;
