@@ -1839,7 +1839,7 @@ function windowPicture() {    // the window's own drawing of itself, at one pixe
     if (!big || big.isNil()) return null;
     var localPane = inspectUI && inspectUI.pane, locallyHidden = localPane && localPane.hidden;
     if (localPane) localPane.hidden = true;
-    try { root.cacheDisplayInRectToBitmapImageRep(r, big); layersDrawnOn(big, root, r); }
+    try { root.cacheDisplayInRectToBitmapImageRep(r, big); var c = big.colorAtXY(Math.round(r.size.width / 2), 12), ink = c && !c.isNil() ? [c.redComponent, c.greenComponent, c.blueComponent].map(function (n) { return ('0' + Math.round(n * 255).toString(16)).slice(-2); }).join('') : '-'; layersDrawnOn(big, root, r); shotGeo += ' ' + ink; }    // Ticket #1577: the window's own top, as cacheDisplay drew it, before the layers
     finally { if (localPane) localPane.hidden = locallyHidden; }
     for (var scale = 1; scale >= 0.25; scale /= 2) {
         var w = Math.max(1, Math.round(r.size.width * scale)), h = Math.max(1, Math.round(r.size.height * scale));
@@ -1854,16 +1854,18 @@ function windowPicture() {    // the window's own drawing of itself, at one pixe
     }
     return null;
 }
+var shotGeo = '';    // Ticket #1577: how the last picture placed the layers, said with it while the link is on, so a wrong placing is read, not guessed
 function layersDrawnOn(rep, view, r) {    // Ticket #1545: a page kept running is drawn by its layers, which cacheDisplay leaves out (it draws views, not layers); they are laid over the picture of view's rect r as the window shows them
-    if (!layerHost || layerHost.hidden || !layerRoot || !canvas || canvas.hidden) return;
-    var v = canvas.visibleRect, d = canvas.convertRectToView(v, view), x = d.origin.x - r.origin.x;
-    var y = view.isFlipped ? r.size.height - (d.origin.y - r.origin.y) - d.size.height : d.origin.y - r.origin.y;    // in the picture's own y, which grows upwards
+    if (!layerHost || layerHost.hidden || !layerRoot || !canvas || canvas.hidden) { shotGeo = 'none'; return; }
+    var v = canvas.visibleRect, d = canvas.convertRectToView(v, view), h = layerHost.convertRectToView(layerHost.bounds, view), up = function (q) { return view.isFlipped ? r.size.height - (q.origin.y - r.origin.y) - q.size.height : q.origin.y - r.origin.y; };    // a rect's bottom in the picture's own y, which grows upwards
+    var w = function (n) { return Math.round(n); }, H = layerRoot.bounds.size.height;
+    shotGeo = [view.isFlipped ? 'f' : 'u', layerRoot.geometryFlipped ? 'f' : 'u', w(v.origin.y), w(v.size.height), w(h.origin.y), w(h.size.height), w(H), w(canvas.bounds.size.height), w(r.size.height)].join(' ');
     $.NSGraphicsContext.saveGraphicsState;
     try {
         $.NSGraphicsContext.currentContext = $.NSGraphicsContext.graphicsContextWithBitmapImageRep(rep);
-        $.NSBezierPath.clipRect($.NSMakeRect(x, y, d.size.width, d.size.height));
-        var move = $.NSAffineTransform.transform;    // AppKit gave the layers a flipped geometry, so Core Animation draws them upright here: only moved to the part shown
-        move.translateXByYBy(x - v.origin.x, y + d.size.height - layerRoot.bounds.size.height + v.origin.y); move.concat;
+        $.NSBezierPath.clipRect($.NSMakeRect(d.origin.x - r.origin.x, up(d), d.size.width, d.size.height));
+        var move = $.NSAffineTransform.transform;    // the layers' bounds laid on where their own view is, not where the page's view is: the two part when the view was not fitted again
+        move.translateXByYBy(h.origin.x - r.origin.x, up(h) + h.size.height - H); move.concat;
         layerRoot.renderInContext($.NSGraphicsContext.currentContext.CGContext);
     } finally { $.NSGraphicsContext.restoreGraphicsState; }
 }

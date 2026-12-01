@@ -295,11 +295,11 @@ that moves lines of a part is followed by `perl tools/sub-map --write AUDIT.md`.
 06-behind.pl	4	started	-
 06-behind.pl	9	named	-
 06-behind.pl	17	behind	C16 C17 C10 C2 C23 C11 C12 C21 C4 C5 C31 C20 C7 C26 C27 C22 C29 C18 C15
-06-behind.pl	181	unheard	-
-06-behind.pl	225	paired	-
-06-behind.pl	240	unnamed	-
-06-behind.pl	247	leave	C17 C7 C29 C32 C12 C16
-06-behind.pl	265	closed	-
+06-behind.pl	182	unheard	-
+06-behind.pl	226	paired	-
+06-behind.pl	241	unnamed	-
+06-behind.pl	248	leave	C17 C7 C29 C32 C12 C16
+06-behind.pl	266	closed	-
 07-visit-beside.pl	1	-	C14 C17
 07-visit-beside.pl	23	beside_wanted	-
 07-visit-beside.pl	25	beside_fds	-
@@ -779,9 +779,10 @@ that moves lines of a part is followed by `perl tools/sub-map --write AUDIT.md`.
 21-link.pl	235	link_local	C31
 21-link.pl	248	link_reaped	C31
 21-link.pl	261	link_checked	C31
-21-link.pl	280	link_command	C31
-21-link.pl	365	link_drew	C31
-21-link.pl	371	link_shot	C31
+21-link.pl	280	link_lines_kept	-
+21-link.pl	296	link_command	C31
+21-link.pl	382	link_drew	C31
+21-link.pl	388	link_shot	C31
 21-live.pl	1	-	-
 21-live.pl	8	live_of	-
 21-live.pl	10	live_kept	C18

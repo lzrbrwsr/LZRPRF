@@ -62,6 +62,7 @@ function linkShot(nonce, which) {    // the window's own drawing of itself, or o
         if (png && (png.isNil() || png.length > SUPPORT_PICTURE_MOST)) png = null;
     }
     if (!png) png = windowPicture();
+    if (shotGeo) say('link shotgeo ' + shotGeo);    // Ticket #1577: the placing of the layers in this picture
     if (png) say('link shot ' + nonce + ' ' + png.base64EncodedStringWithOptions(0).js);
 }
 END
