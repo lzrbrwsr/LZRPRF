@@ -268,13 +268,13 @@ and `blocklist` the release installs. The installer compares the file byte for b
 written in the installer, and `release.txt` holds its SHA-256. The release file of the release on
 record:
 
-    release 216
-    new Text now sits where Chrome puts it on a Mac, a quarter of a pixel higher than before, so pages of text look as they do in Chrome.
-    new A box fixed on screen inside a moved or turned box is now placed against that box, as Chrome places it, instead of against the window.
+    release 217
     new Every file of the browser now says whether it is open source or ours, and a change that leaves one unmarked, or puts ours in the public LZRPRF, is refused.
     new A terminal's panes, tabs and menus are now laid out by LZRTRMNL's own closed process, which cannot type into a shell, make up a click or see a folder name.
     new A Safari bookmarks file made to repeat one long name many times is now stopped early, and a suggested fix in the release tools pastes safely whatever the commit says.
     new The debug link now says how many lines it had to drop while its queue was full, instead of leaving the number out.
+    new A paste of exactly 65,536 bytes into a terminal is now taken, where it was refused before.
+    new A terminal pane that is given its size before it is first placed in the window no longer fails.
     home local
     newest https://lzrbrwsr.com/latest
     installer https://lzrbrwsr.com/install.sh
@@ -286,7 +286,7 @@ record:
     file core-lzrbrwsr-trmnl 97f6d94a572e6ea435dda13944d36ab4b610b7314ea7319b9e9b2b5e5554474c
     file core-lzrbrwsr-cht 1e23d3c53295548213a626be84215c10e294cfd130c43d816b7c4ceae348de0e
     file lzrbrwsr-window 6ca18b7da2343ecf8ed4a7cce13c00bc81ef8cf74572940fd0c8d97657257e3a
-    lzrprf 379a1216c038138cb0e437f68d9d8a6b4b4e932d5748ca38f49b50bae34f00f8
+    lzrprf b2a515d108ff53827494cb1b79b1b9560080a6d4391ce8f87fd2b84c53fde12f
     blocklist 9a2c542c7b59fd9ba88d84a21f363f18599561e7010e319e45bc9a383fc8a092
 
 docs/updates.md says what each line does.

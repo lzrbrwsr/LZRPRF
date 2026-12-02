@@ -161,7 +161,7 @@ sub import_reader {                       # what the reader said of each request
     return $none->('start') unless $text =~ /\Greader\n/gc;    # the reader did not start: no answer of it stands
     my @said;
     for (@asked) {
-        if ($text =~ /\Gok (\d{1,9})\n/gc && pos($text) + $1 <= length $text) { push @said, [substr($text, pos($text), $1)]; pos($text) += $1 }
+        if ($text =~ /\Gok (\d{1,9})\n/gc) { last if pos($text) + $1 > length $text; push @said, [substr($text, pos($text), $1)]; pos($text) += $1 }    # cut short: the file's own first bytes are never read as an answer
         elsif ($text =~ /\Gno (refused|denied|missing|link|other|large|unreadable)\n/gc) { push @said, [undef, $1] }
         else { last }
     }

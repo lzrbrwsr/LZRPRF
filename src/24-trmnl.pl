@@ -126,7 +126,7 @@ sub trmnl_started {                       # a pane's container, started and said
         return (undef, 'the system did not say that its container holds');
     }
     fcntl($_, POSIX::F_SETFL(), O_NONBLOCK) for $to, $from;
-    my $t = { box => $box, to => $to, from => $from, feed => "=seal $seal\n", heard => '', keys => '', size => [0, 0], laid => undef, head => [], rows => [], tally => [], asked => {}, tail => "", ckm => 0, cwd => $cwd, mtail => '', mouse => 0, sgr => 0, pressed => 0 };    # its size is told once the workspace lays it out (sub trmnl_ws_line)
+    my $t = { box => $box, to => $to, from => $from, feed => "=seal $seal\n", heard => '', keys => '', size => [0, 0], laid => undef, head => [], rows => [], tally => [], moved => [], asked => {}, tail => "", ckm => 0, cwd => $cwd, mtail => '', mouse => 0, sgr => 0, pressed => 0 };    # its size is told once the workspace lays it out (sub trmnl_ws_line)
     return $t;
 }
 
@@ -236,7 +236,7 @@ sub trmnl_viewed {                        # [C29] looking back, copying, pasting
 
 sub trmnl_pasted {                        # [C29] what you pasted, which the window read from the clipboard on your paste alone: text for the shell, with no control character but tabs and line ends, so nothing pasted can move the cursor, end a bracketed paste or act as a key of its own
     my ($t, $said) = @_;
-    return unless $t->{master} && length $said <= 3 * $TRMNL_PASTE && $said =~ /\A(?:[A-Za-z0-9_.!~*'()-]|%[0-9A-F]{2})+\z/;    # as the window's encodeURIComponent writes it
+    return unless $t->{master} && length $said <= 3 * $TRMNL_PASTE && $said =~ /\A[A-Za-z0-9_.!~*'()%-]+\z/ && $said !~ /%(?![0-9A-F]{2})/;    # as the window's encodeURIComponent writes it; a class, not a repeated group, which perl gives up on after 65,535 repeats
     (my $text = $said) =~ s/%([0-9A-F]{2})/chr hex $1/ge;
     return unless length $text <= $TRMNL_PASTE && utf8::decode($text);
     $text =~ s/\r\n?/\n/g;
