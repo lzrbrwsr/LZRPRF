@@ -10659,7 +10659,7 @@ sub link_watch {                          # [C31] from sub behind's quiet moment
     rename "$dir/spool", "$dir/spool.$$." . time if -s "$dir/spool";
     my ($body, @taken) = ('');
     for my $part (sort glob("$dir/spool.*")) { last if length($body) > $LINK_BATCH_BYTES; open my $in, '<', $part or next; local $/; $body .= <$in> // ''; close $in; push @taken, $part }
-    $body .= link_stamp() . " WARN [load-timeline] event=dropped session=link-$LINK{id} pid=$$ lines=$LINK{dropped} | the spool was full while nothing was sent\n" if delete $LINK{dropped};
+    if (my $dropped = delete $LINK{dropped}) { $body .= link_stamp() . " WARN [load-timeline] event=dropped session=link-$LINK{id} pid=$$ lines=$dropped | the spool was full while nothing was sent\n" }    # the count taken before it is said
     my @shots = sort glob("$dir/shot.*");
     my ($id, $key) = @LINK{qw(id key)};
     my $child = fork;
