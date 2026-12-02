@@ -166,12 +166,12 @@ BASE="${LZRBRWSR_BASE:-https://lzrbrwsr.com}"
 # that differ. lzrprf itself still comes from its public repository at one fixed commit (LZRPRF_BASE), which no cache delays.
 SECOND="${LZRBRWSR_SECOND:-${LZRBRWSR_BASE:-https://lzrbrwsr.vercel.app}}"
 FILE="lzrbrwsr-macos-arm64.tar.gz"
-SHA256="b3dd88ffd57fbad02fc76b049dfc0c6ea54b2d8a605a8877eb21f344a466abac"
-RELEASE="210"
-LZRPRF_COMMIT="2cf5d871f8493d0ea623ceadab9e43e48ca4df1f"
+SHA256="3eb11fbe28b6f3363e43b6c308feec28fdff4be3d0d9917e1ea40db392ed08e5"
+RELEASE="215"
+LZRPRF_COMMIT="5de10611bb3ac1c080f280970e7dc23ee7e0e856"
 LZRPRF_BASE="${LZRPRF_BASE:-https://raw.githubusercontent.com/lzrbrwsr/lzrprf/$LZRPRF_COMMIT}"
-LZRPRF_SHA256="40c67608cdfda99a3587767b640adeb853fcb983847c332737148a2905249278"
-SELFTEST_SHA256="c3a04fe081d44d54224ed437dad77a23bbbfc33fffaa5f22303a02a043078d52"
+LZRPRF_SHA256="09e9d64f3a8872c11b574bba718bd85d40ab60f609fbac70c249859bd5b1642b"
+SELFTEST_SHA256="a329b073fead6ead085f7e5cfc9e48c82dfe510e138ddd710c14f53c5f78da22"
 # BLOCKLIST_SHA256: the list of addresses lzrprf never opens, digests only, read by lzrprf from beside itself
 BLOCKLIST_SHA256="9a2c542c7b59fd9ba88d84a21f363f18599561e7010e319e45bc9a383fc8a092"
 # RELEASE_KEY: the public half of the release key; a release is installed only when its manifest is signed with it
@@ -787,25 +787,25 @@ cmp -s "$tmp/plist" "$tmp/unpacked/LZRBRWSR.app/Contents/Info.plist" || stop "th
 # installer is fetched from, by Terminal, after you chose to install it. "report" is where a report
 # goes, and only when you pressed Send.
 cat >"$tmp/release" <<'RELEASEFILE'
-release 210
+release 215
+new List bullets, circles, squares and numbers are now drawn at their own size and place beside each item, inside or outside it, as Chrome draws them.
+new Text now sits where Chrome puts it on a Mac, a quarter of a pixel higher than before, so pages of text look as they do in Chrome.
+new A box fixed on screen inside a moved or turned box is now placed against that box, as Chrome places it, instead of against the window.
+new Every file of the browser now says whether it is open source or ours, and a change that leaves one unmarked, or puts ours in the public LZRPRF, is refused.
 new A terminal's panes, tabs and menus are now laid out by LZRTRMNL's own closed process, which cannot type into a shell, make up a click or see a folder name.
 new A Safari bookmarks file made to repeat one long name many times is now stopped early, and a suggested fix in the release tools pastes safely whatever the commit says.
-new Importing bookmarks from Chrome, Edge, Brave, Vivaldi, Firefox, Safari or an exported file is now read by LZRBRWSR itself, in its own closed container, and lzrprf only checks what comes back.
-new A report from the browser keeps its newest lines when it fills up, instead of stopping, and no longer fills with a line for every frame drawn.
-new yle.fi and other large news sites now load all of their news and pictures to the end of the page, instead of grey boxes below the first screens.
-new Pictures of the window now show a page's moving and drawn parts the right way up, as they are on screen.
 home local
 newest https://lzrbrwsr.com/latest
 installer https://lzrbrwsr.com/install.sh
 same https://lzrbrwsr.vercel.app/install.sh
 report https://origin.lzrbrwsr.com/report
 file lzrbrwsr 604a5cf1225c06b9beb01f80bd01d81645855dd3d63fc16a78b5e91198966eb1
-file lzrbrwsr-bin 5e637341838a246688cf92dcc189149763d4d9bcc29a471fe27f19a6286cba16
+file lzrbrwsr-bin 6eb3ff23310a5fcac0421e534bb717d6f0501df0289a0ab5ef9f673e54610c00
 file arti b27695a75064d3a768485b17071e7c58c2281cb93694a554fd379b15a134e444
-file core-lzrbrwsr-trmnl 75aab39fc8b06444b7f726084ce113a6a60e963752bb5cf413d3d3f0ed624f9b
-file core-lzrbrwsr-cht 48969072fdac4102cf335460762167ac948ae8732d69555208e5b557b9d50b00
+file core-lzrbrwsr-trmnl 97f6d94a572e6ea435dda13944d36ab4b610b7314ea7319b9e9b2b5e5554474c
+file core-lzrbrwsr-cht 1e23d3c53295548213a626be84215c10e294cfd130c43d816b7c4ceae348de0e
 file lzrbrwsr-window 6ca18b7da2343ecf8ed4a7cce13c00bc81ef8cf74572940fd0c8d97657257e3a
-lzrprf 40c67608cdfda99a3587767b640adeb853fcb983847c332737148a2905249278
+lzrprf 09e9d64f3a8872c11b574bba718bd85d40ab60f609fbac70c249859bd5b1642b
 blocklist 9a2c542c7b59fd9ba88d84a21f363f18599561e7010e319e45bc9a383fc8a092
 RELEASEFILE
 cmp -s "$tmp/release" "$tmp/unpacked/LZRBRWSR.app/Contents/Resources/release" || stop "the app's release file is not the one written out in the installer."
