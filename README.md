@@ -268,20 +268,20 @@ and `blocklist` the release installs. The installer compares the file byte for b
 written in the installer, and `release.txt` holds its SHA-256. The release file of the release on
 record:
 
-    release 211
+    release 214
+    new Text now sits where Chrome puts it on a Mac, a quarter of a pixel higher than before, so pages of text look as they do in Chrome.
+    new A box fixed on screen inside a moved or turned box is now placed against that box, as Chrome places it, instead of against the window.
     new Every file of the browser now says whether it is open source or ours, and a change that leaves one unmarked, or puts ours in the public LZRPRF, is refused.
     new A terminal's panes, tabs and menus are now laid out by LZRTRMNL's own closed process, which cannot type into a shell, make up a click or see a folder name.
     new A Safari bookmarks file made to repeat one long name many times is now stopped early, and a suggested fix in the release tools pastes safely whatever the commit says.
     new Importing bookmarks from Chrome, Edge, Brave, Vivaldi, Firefox, Safari or an exported file is now read by LZRBRWSR itself, in its own closed container, and lzrprf only checks what comes back.
-    new A report from the browser keeps its newest lines when it fills up, instead of stopping, and no longer fills with a line for every frame drawn.
-    new yle.fi and other large news sites now load all of their news and pictures to the end of the page, instead of grey boxes below the first screens.
     home local
     newest https://lzrbrwsr.com/latest
     installer https://lzrbrwsr.com/install.sh
     same https://lzrbrwsr.vercel.app/install.sh
     report https://origin.lzrbrwsr.com/report
     file lzrbrwsr 604a5cf1225c06b9beb01f80bd01d81645855dd3d63fc16a78b5e91198966eb1
-    file lzrbrwsr-bin 9bb8413fc6366435e19b18ce3324fcf32f2eef7c620308f2e4e5aa39e3f5337d
+    file lzrbrwsr-bin 72dedcb52b4b63d518dc750cd1e50989817a1778dfd2a0b829f9564e625fd87f
     file arti b27695a75064d3a768485b17071e7c58c2281cb93694a554fd379b15a134e444
     file core-lzrbrwsr-trmnl 97f6d94a572e6ea435dda13944d36ab4b610b7314ea7319b9e9b2b5e5554474c
     file core-lzrbrwsr-cht 1e23d3c53295548213a626be84215c10e294cfd130c43d816b7c4ceae348de0e
