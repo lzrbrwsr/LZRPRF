@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The window's side. The window is lzrprf's: the text at the end of this file,
 # run by the system's own osascript in the window container. It is told what
 # to show in lines, and says what you did in lines. Ten kinds of line can come

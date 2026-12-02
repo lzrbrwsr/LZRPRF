@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # Website decisions and their opt-in essentials.
 # SYNC: managed-projects/lzrbrwsr/architecture/lzrdfndr.md
 my @WEB_CHOICES = ('Always allow', 'Allow once', 'Always Deny', 'Deny once', 'Forget');

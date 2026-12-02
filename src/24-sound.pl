@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The sound process [C12]. The sound of a page kept running plays here, in
 # the sound container ($SOUND_CONTAINER), never in the window, whose container
 # lets no sound play. It is started on the first sound of a window, after the

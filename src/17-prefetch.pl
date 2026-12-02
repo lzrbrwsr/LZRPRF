@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 
 # The scripts a page names, fetched ahead and side by side [C19]. While the
 # application reads a page it asks for each external script it meets with a

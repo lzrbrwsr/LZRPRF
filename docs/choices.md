@@ -1,3 +1,4 @@
+<!-- VISIBILITY: LZRPRF-OPEN-SOURCE -->
 # Which choices cost you, and where they are made
 
 This text was the README section "Which choices cost you, and where they are made" until release 76. It moved here unchanged except

@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # A video of the page shown, when you click its place V [C22]: the kth MP4
 # file or HLS stream of the page's =videos line, which the application named
 # as it names pictures. Nothing of it is fetched before you click. Then it is fetched

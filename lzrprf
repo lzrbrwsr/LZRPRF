@@ -1,4 +1,5 @@
 #!/usr/bin/perl
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # lzrprf: owns the one window of an application, runs the application inside a
 # container that this file defines, and does for it the one thing it may have
 # done: fetch the https address that you typed into the bar of that window.
@@ -76,6 +77,7 @@
 # This file is the whole program. Its parts, in order: the containers, the
 # proof that they hold, one visit, the fetch, the window's side, the log, the
 # window itself.
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 use strict;
 use warnings;
 use Cwd 'abs_path';
@@ -419,6 +421,7 @@ my ($BESIDE, $BESIDE_WANTED, $BESIDE_FIRST, $BESIDE_FONTS, @AHEAD_SHEETS);    # 
 my $SHIELD_AHEAD;                         # a judging run begun beside the page's second run (sub shield_ahead), until its verdicts are taken (sub shield_heard)
 my $SHIELD_CHILD = 0;                     # a copy of lzrprf made to fetch one picture: it asks the application nothing, and what the window did not judge before it is not fetched
 my $FLAGGED;                              # [C28] what LZRDFNDR said of the page it blocked last, checked (sub flagged_by): {category, list, confidence, context}, in memory only
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # What the operating system allows inside the page container and the fetch
 # container. Every line is an allowance; what is not listed is refused: every
 # network use, writing any file, reading any file outside the system's own
@@ -1119,6 +1122,7 @@ sub named_asked {                         # [C21] what the system says of the pr
     return split(/ /, $answer) == @names ? $answer : '';
 }
 
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The start. The process that was started becomes the window, so that the
 # system shows it under the application's name. Its child is a fresh copy of
 # this file, outside every container, and the two talk over two pipes.
@@ -1350,6 +1354,7 @@ sub opened_with {
     return (length $url ? (address($url))[0] : undef, $frame, @rest);
 }
 
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # Profiles. A profile is a browser of its own inside this one, for one person or one part of a
 # life: its own bookmarks and their bar, home page, search address, log and what is kept of it,
 # and Tor's folder, on the disk; its own history, closed tabs and zoom, in the memory of its
@@ -1763,6 +1768,7 @@ sub sso_remove {                          # "sso remove KEY": asked once, then t
     sso_told();
     return idle(-e sso_file($key) || -l sso_file($key) ? "$name could not be removed: its file could not be deleted." : "$name was removed from this profile: its sign-in is deleted, and you are signed out of its sites here.");
 }
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The first line behind hears is lzrprf's own, written before the window was made (sub run):
 # "start ADDRESS" in the window of a pulled tab, else "start -". Then the window's first words,
 # "ready". Returns that address, '' for none, or nothing when the run did not begin so.
@@ -2035,6 +2041,7 @@ sub closed {                              # nothing more is done in this run: th
     leave();
 }
 
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # A page run read, and a page's second run started beside its first.
 #
 # A page that names style sheets on its own host is laid out twice [C14]: a
@@ -2182,6 +2189,7 @@ sub run_read {                            # ($run, $keep, $sheets, $tool): the s
     return (undef, 'large') if length $wrote > $PAGE_BYTES;
     return ($wrote);
 }
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # One visit: what happens after Return was pressed in the bar, as a chain of
 # conditions. Each "return" below is a place where the chain ends and nothing
 # is fetched. There is no other way to the fetch.
@@ -2986,6 +2994,7 @@ sub redirects_decide {                    # [C4] a decision changed in LZRDFNDR'
     redirects_told();
     return idle(unlisted($words));
 }
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The pictures of a laid page. A page may name up to $PICTURES of them, each
 # a path on its own host or a full address https://HOST/PATH on another host
 # by its name. A name under the page's host (sub under) is the site you visit;
@@ -3566,6 +3575,7 @@ sub decoders_removed {
     closedir $list;
 }
 
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # A video of the page shown, when you click its place V [C22]: the kth MP4
 # file or HLS stream of the page's =videos line, which the application named
 # as it names pictures. Nothing of it is fetched before you click. Then it is fetched
@@ -3998,6 +4008,7 @@ sub under {
     return $own =~ /\./ && length $there > length($own) + 1 && substr($there, -length($own) - 1) eq ".$own";
 }
 
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # A size of the window's page: "view", its width and its height in points,
 # each a number in its one form. The page is never laid at the window's own
 # size, which differs from one computer to the next and would tell a site who
@@ -4505,6 +4516,7 @@ sub home_arrived {                        # the first list of a home being made 
         return;
     }
 }
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # Bookmarks. They are files of yours in $DIR/bookmarks: one plain file a
 # bookmark, NAME.mark, of two lines, the name it is shown by and its address;
 # a folder of bookmarks is a real folder. A file or folder name is plain
@@ -4796,6 +4808,7 @@ sub mark_file {                           # the file a bookmark of this name get
     return $file;
 }
 
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # Importing bookmarks from another browser. "Import bookmarks..." in the cogwheel's menu opens the
 # window's wizard: you choose a browser, then one of its profiles, and that profile is imported at
 # once. Another browser's files are read by the reader alone: a fresh system perl running the few
@@ -5284,6 +5297,7 @@ sub import_go {                           # a profile or a file chosen: read, an
     return idle("Imported $written " . ($written == 1 ? 'bookmark' : 'bookmarks') . " from $source" . (defined $also ? "; $also" : '') . (length $stopped ? ", then stopped: $stopped" : '') . '.');
 }
 
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The style sheets a page names. Its first run may write a line
 # "=sheets /path ..." of up to eight paths on its own host, and each is
 # fetched the way a picture is: its line in the log first, then "fetch" to the
@@ -5592,6 +5606,7 @@ sub reach {
     return;
 }
 
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The application's tool, opened by its icon at the right end of the strip.
 # lzrprf looks at this computer with the system's own programs: its processes
 # (ps), the launchd jobs of your account and of the system (launchctl, and
@@ -6078,6 +6093,7 @@ sub tool_watch {
     return;
 }
 
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 
 # lzr, the terminal's own command [C20]. LZRTRMNL puts its folder first on
 # the shell's PATH (sub lzr_bin), and "lzr ..." is "lzrprf lzr ...": the same
@@ -6379,6 +6395,7 @@ sub lzr_bin {
     put("$bin/lzr.new", O_EXCL, '#!/bin/sh', '# lzr, the command of LZRTRMNL: written by lzrprf when a terminal opens (lzrprf help: lzr help)', "exec /usr/bin/perl '$SELF' lzr \"\$\@\"") && chmod(0700, "$bin/lzr.new") && rename("$bin/lzr.new", "$bin/lzr") or return;
     return $bin;
 }
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 
 # lzr processes [C20]: LZRDFNDR from the terminal. The look is the tool's own
 # (ps, as sub tool_look reads it, into %TOOL), and every change goes through
@@ -6875,6 +6892,7 @@ sub lzr_release {                         # [C20] lzr processes release: the con
     print "Released: $id ($box->{program}).\n";
     return 0;
 }
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 
 # lzr processes analyze [C20]: one process watched until you close the view.
 # Every --interval seconds (1 when left out) ps says how much processor time
@@ -7053,6 +7071,7 @@ sub lzr_graph {                           # the last $wide values as $high rows 
     push @rows, '  ' . "\x{2594}" x $wide;
     return @rows;
 }
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # Tor, on one click. The client is Arti, the Tor Project's own, built from
 # source and put beside the program by the installer, named in the release file like every file
 # there (sub paired) and compared again before it starts. It runs only between "tor on" and
@@ -7324,6 +7343,7 @@ sub tor_session_end {                     # [C17] the end of a Tor window, step 
     return;
 }
 
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The list. lzrprf never opens an address on the list of child sexual abuse
 # material and other illegal content, and nothing it runs can get past it:
 # every request of every page goes through lzrprf, which alone looks a name
@@ -7680,6 +7700,7 @@ sub flag_report {                         # [C28] the report previewed whole, an
     my ($status) = @{ live_parts($got, 'POST') // [] };
     return idle(($status // '') eq '204' ? 'The report was sent, with nothing that names you.' : 'The report address did not take it' . (($status // '') eq '429' ? ': too many reports reached it just now.' : '.'));
 }
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # LZRTNNL: Tor, and under it a VPN of your own (Henry, 2026-11-24, HC-0858). The decision and its
 # sources: ../lzrbrwsr/architecture/lzrtnnl.md. The order is you, then the VPN, then Tor ("Tor over a
 # VPN"): your provider sees that you use Tor and never where you go, Tor's guard sees the VPN's address
@@ -7993,6 +8014,7 @@ sub tnnl_tried {
     return "$line\n";
 }
 sub tnnl_dialed { my $s; socket($s, AF_INET, SOCK_STREAM, 0) && connect($s, pack_sockaddr_in($_[0], inet_aton('127.0.0.1'))) or return; return $s }    # the test's own connection to the relay, on the loopback
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # What a site is sent, inside the encryption, for an address: these bytes,
 # made from the address and from nothing else but one fixed browser name,
 # LZRBRWSR: no version, no other word, the same from every computer and every
@@ -8363,6 +8385,7 @@ sub fixed {
     return $why ? undef : $got;
 }
 
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 
 # The cookie jar [C7] [C12] [C16] [C17]. The owner's decision of 2026-11-24: "Yes - same domain
 # should keep its cookies across pages." A site's cookies go with it from page to page, and in a
@@ -8645,6 +8668,7 @@ sub jar_forget {                          # the cookies of one site, under every
     jar_save(1);
     return $gone;
 }
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 
 # The scripts a page names, fetched ahead and side by side [C19]. While the
 # application reads a page it asks for each external script it meets with a
@@ -9164,6 +9188,7 @@ sub ahead_fonts {                         # ($host, $where, $kept, [$sheet, $ans
     timed("ahead-fonts $$ " . scalar @jobs) if $TIMED;
     return ahead_begin('web font', "https://$host/", $kept, @jobs);
 }
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The support member licence. "Enter licence code" in the cogwheel's menu
 # opens a field for the code you got when you bought the application. A code
 # is 120 letters and digits: 75 bytes written in Crockford's base32, read here
@@ -9443,6 +9468,7 @@ sub support_forgot {
     return idle($had ? 'The support request is forgotten here: its reference and key were removed. Its answer can no longer be read on this Mac.' : 'No support request was kept.');
 }
 
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # What the application's maker put beside the program, in a file "release":
 # the number of this release, and up to four addresses. Where the newest
 # release number is published, where the installer is, where reports go, and
@@ -10036,6 +10062,7 @@ sub body_of {                             # the body of an answer 200, as curl g
     return;
 }
 
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The window's side. The window is lzrprf's: the text at the end of this file,
 # run by the system's own osascript in the window container. It is told what
 # to show in lines, and says what you did in lines. Ten kinds of line can come
@@ -10191,6 +10218,7 @@ sub window_changed {                      # the window holds the list $old of th
     return window("patch $TAB $first " . (@$old - $first - $last), @$new[$first .. $#$new - $last], '.') if $saved > 512;
     window("relaid $TAB", @$new, '.');
 }
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # [C32] Kept apps have a broker-issued record. An address typed in an ordinary tab never gets one.
 # SYNC: managed-projects/lzrbrwsr/architecture/lzrcht-discord-web.md
 my @KEPT_APPS = ({
@@ -10391,6 +10419,7 @@ sub kept_app_visit {
     live_told();
     return;
 }
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The live debug link [C31]. Off until you switch it on in the cogwheel's menu
 # ("Live debug link"), in a window that is neither incognito nor Tor; on, it
 # holds for $LINK_SECONDS and then ends by itself, and the same row turns it
@@ -10819,6 +10848,7 @@ sub link_shot {                           # [C31] "link shot NONCE PNG-IN-BASE64
     window($here ? 'link said screenshot kept here' : 'link said screenshot sent');
     $LINK{next} = 0;
 }
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # Pages kept running with their tabs (sub contained). Each is bound to the tab
 # it was shown in; at most $LIVE_MOST run at once, and the oldest is ended
 # when one more is kept. A page is ended, with "=end" and then for certain,
@@ -11250,6 +11280,7 @@ sub live_sent {                           # [C19] a reply written to a page kept
     return;
 }
 
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # Kept Discord localStorage. The renderer is handed only its own origin's
 # snapshot and tells lzrprf bounded mutations. Nothing here is sent to the log.
 # SYNC: managed-projects/lzrbrwsr/src/page/web_storage.rs
@@ -11391,6 +11422,7 @@ sub kept_storage_forget_site {
     for my $live (grep { $_->{kept_app} } @LIVE) { live_end($live, 'its Discord storage was cleared', 1) }
     return 1;
 }
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The renderer's bounded WebSocket protocol. Permission to open a transport requires
 # trusted kept-app provenance. Ordinary pages receive a failed socket rather than losing the page.
 # SYNC: managed-projects/lzrbrwsr/architecture/lzrcht-discord-web.md
@@ -11688,6 +11720,7 @@ sub ws_end {
     kept_app_jar($app, sub { jar_end(); return });
     return;
 }
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # LZRDFNDR's switches (Ticket #1546): each protection on or off from the top of its tab in LZRDFNDR's panel.
 # SYNC: managed-projects/lzrbrwsr/architecture/lzrdfndr.md
 # One plain file of yours, defender, holds a line for each protection switched off ("scripts off"); no file,
@@ -11734,6 +11767,7 @@ sub defender_set {                        # "defender KIND on" or "off", from th
     noted("you switched LZRDFNDR's $name{$kind} " . ($on ? 'on' : 'off'));
     return idle("LZRDFNDR's $name{$kind} is " . ($on ? 'on.' : 'off: it asks nothing and shows no message.'));
 }
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # Website decisions and their opt-in essentials.
 # SYNC: managed-projects/lzrbrwsr/architecture/lzrdfndr.md
 my @WEB_CHOICES = ('Always allow', 'Allow once', 'Always Deny', 'Deny once', 'Forget');
@@ -11932,6 +11966,7 @@ print join(',', map { gmail_signin_once(@$_) } (
 )), "\n";
 END
 }
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # LZRDFNDR scripts (until release 77 named Script permissions) [C26]. LZRBRWSR runs no script you have not allowed
 # (managed-projects/lzrbrwsr/architecture/script-permissions.md, docs/script-permissions.md, RULES.md). Two layers
 # decide and either one alone refuses: lzrprf, which holds the only policy and
@@ -12716,6 +12751,7 @@ sub scripts_told {                        # [C26] the list page: "scripts begin"
         (map { 'scripts seen ' . join("\t", @$_) } @PERMIT_SEEN), 'scripts end' . ($unread ? ' unread' : ''));
 }
 
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # Cross-host sends are keyed by the originating site and the exact destination.
 # SYNC: managed-projects/lzrbrwsr/architecture/lzrdfndr.md
 my (%SEND_NOTED, @SEND_WEB_KEYS);
@@ -12770,6 +12806,7 @@ sub send_question {
 
 sub sends_count { scalar keys %SEND_NOTED }
 sub sends_clear { %SEND_NOTED = (); @SEND_WEB_KEYS = (); $SEND_SEEN = 0 }
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # LZRDFNDR website edits and the pending script question.
 # SYNC: managed-projects/lzrbrwsr/architecture/lzrdfndr.md
 sub sites_decide {                        # [C26] [C4] a decision changed in LZRDFNDR's On Websites, for the script numbered $n as sites_told last numbered it: "always" or "deny" keeps a rule of yours for it, "forget" takes away every decision of yours for it; then the list is told again
@@ -12828,6 +12865,7 @@ sub permit_essentials_saved {
     return ($allow ? $pending->{url} : '', 1);
 }
 
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The filter lists [C27] (docs/filters.md). uBlock Origin's
 # uAssets lists, kept byte for byte in lzrprf's repository in filters/ubo/
 # under their own licence (GPL-3.0), and lzrprf's own reviewed exceptions,
@@ -13178,6 +13216,7 @@ sub filters_dir {                         # [C27] "lzrprf filters DIR PAGE TYPE 
     return;
 }
 
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The page's native Inspect pane: what only the window may ask from the live page [C18].
 # SYNC: managed-projects/lzrbrwsr/ARCHITECTURE.md §7.4 ; src/28-window-inspect.pl
 # TRIAD(tests: managed-projects/lzrbrwsr/src/page/scripted_inspect.rs, docs: managed-projects/lzrbrwsr/ARCHITECTURE.md)
@@ -13208,6 +13247,7 @@ sub inspect_answer {
     }
     window("inspect $TAB $live->{inspect_panel} $request $result $log");
 }
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # A line of the window for the page kept running with the selected tab, in a
 # form sub behind checked: "click X Y" in CSS pixels of the laid page, where
 # the window found the pointer after its own scrolling, at most 200000 each
@@ -13759,6 +13799,7 @@ sub live_patched {
 }
 
 sub live_window_patch { window_changed(@_) }    # the list the window holds and the one to stand there (20-window-side.pl)
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The parts of LZRBRWSR (Henry, 2026-11-24, HC-0858). The installer asks for each part whether to
 # include it, and "Add or remove LZR modules" in the cogwheel's menu changes the same choice later.
 # Both write one record, $ROOT/parts (~/.lzrprf/parts): its first line "lzrbrwsr parts 1", then one
@@ -13856,6 +13897,7 @@ sub parts_fetched {
     $INSTALL_PARTS = undef;
     return;
 }
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The sound process [C12]. The sound of a page kept running plays here, in
 # the sound container ($SOUND_CONTAINER), never in the window, whose container
 # lets no sound play. It is started on the first sound of a window, after the
@@ -14126,6 +14168,7 @@ sub sound_ended {                         # [C12] the sound process is ended: it
     delete $_->{sound_held} for @LIVE;
     record("the sound process ended: $why; a sound it was playing stopped") if defined $why;
 }
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # LZRTRMNL's panes, its tabs and its bar [C29]: lzrprf's side of them. The
 # design of the window chrome (the tree of splits and how it is laid out, the
 # bar, the strip, the menus, the keys, the dividers, focus, Equalise and the
@@ -14558,6 +14601,7 @@ sub trmnl_tree_read {                     # one tree of the saved lines, taken f
     $folders->[-1] = $cwd;
     return { cwd => $cwd };
 }
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 
 # LZRTRMNL in the window [C29]: the part of the window's text that a
 # terminal's tab alone uses, joined after the rest of it by sub run.
@@ -14712,6 +14756,7 @@ function trmnlPaste() {
 }
 END
 }
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 
 # LZRTRMNL, a terminal in a tab [C29]. It starts on a press of the terminal
 # icon of the local home and on nothing else, and never in an incognito or a
@@ -15215,6 +15260,7 @@ sub trmnl_heard {                         # what the wait of sub hear found read
 }
 
 sub trmnl_fds { return map { grep { defined } @$_{qw(to from master)} } trmnl_all(), map { $_->{trmnl}{ws} } grep { $_->{trmnl} } @TABS }    # for a copy of lzrprf that goes on as perl: it lets go of every terminal, so their ends are lzrprf's alone
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # A question, in lzrprf's strip of the window, with two buttons, or with one
 # where there is nothing to choose. The first
 # button is always the one that fetches, sends, replaces and keeps nothing, or
@@ -15287,6 +15333,7 @@ sub own_network {
     return $yes ? undef : 'you said no to a host inside your own network';
 }
 
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 
 # LZRCHT, one place for your Telegram and Discord messages, in a tab
 # [C32]. It starts on a press of its icon on the local home and on nothing
@@ -15706,6 +15753,7 @@ sub cht_heard {                           # what the wait of sub hear found read
 }
 
 sub cht_fds { return map { my $c = $_->{cht}; $c ? map({ grep { defined } @$_{qw(to from sock)} } cht_boxes($c)) : () } @TABS }    # for a copy of lzrprf that goes on as perl: it lets go of every role and connection
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The log in the window: this window's lines where a page stands, and under
 # them the log on this computer when there is one; one sentence on what is
 # kept; the button that clears the log whenever there is one; and, while a
@@ -16023,6 +16071,7 @@ sub show {
     if (open my $in, '<', "$DIR/log") { print <$in> } else { print "(nothing on this computer)\n" }
 }
 
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The proof for this computer. "selftest" probes this file on this Mac and,
 # when every probe was held, writes down the mark of what it tested: the
 # build of macOS, the SHA-256 of this file and the SHA-256 of the selftest
@@ -16191,6 +16240,7 @@ sub lookup {                              # every address a name leads to, as nu
     print map { (getnameinfo($_->{addr}, NI_NUMERICHOST | NI_NUMERICSERV))[1] . "\n" } $failed ? () : @all;
 }
 
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # LZRDFNDR's switches in its panel (Ticket #1546): at the top of each tab, a switch for each protection of the tab.
 # SYNC: managed-projects/lzrbrwsr/architecture/lzrdfndr.md ; src/22-defender.pl
 sub window_defender_text {
@@ -16215,6 +16265,7 @@ function defendClicked(at, items) {    // a press on a switch's row: lzrprf is t
 }
 END
 }
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The window's native Inspect pane. It uses the live page relay and never evaluates JavaScript here.
 # SYNC: managed-projects/lzrbrwsr/ARCHITECTURE.md §7.4 ; src/24-inspect.pl
 # TRIAD(tests: managed-projects/lzrbrwsr/src/page/scripted_inspect.rs, docs: managed-projects/lzrbrwsr/ARCHITECTURE.md)
@@ -16458,6 +16509,7 @@ function inspectWindowTried() {
 }
 END
 }
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The live debug link in the window [C31]: the part of the window's text the
 # link uses, joined after the rest of it by sub run (04-start.pl).
 #   - a row in the cogwheel's menu, "Live debug link", on and off by the same
@@ -16527,6 +16579,7 @@ function linkShot(nonce, which) {    // the window's own drawing of itself, or o
 }
 END
 }
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 
 # The menu bar of the window (Henry, 2026-11-26): the part of the window's text
 # that names the application in the Mac's menu bar and adds its File and Help
@@ -16601,6 +16654,7 @@ function aboutOpened() {
 }
 END
 }
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The pointer over a page kept running, in the window: the part of the window's
 # text that moves, presses and the cursor use, joined after the rest of it by
 # sub run (04-start.pl). The view of a laid page (LzrprfLaid) is given its
@@ -16798,6 +16852,7 @@ function runsOf(old, lines, k) {
 }
 END
 }
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The sound of a video in the window [C22]. The window's player stays muted:
 # its container lets no sound play (the register of sound components is not
 # among its 42 names). A click on "Sound off" turns a video's sound on, and
@@ -16848,6 +16903,7 @@ function videoGone(k, one) {    // lzrprf lets go of its MP4, and the sound proc
 END
 }
 
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # Website decisions in the LZRDFNDR window.
 # SYNC: managed-projects/lzrbrwsr/architecture/lzrdfndr.md
 sub window_website_text {
@@ -17067,6 +17123,7 @@ function webReviewEnded(resolved) {
 }
 END
 }
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The window. This text is run by the system's own osascript, in the window
 # container. It makes one window with the application's name: the bar on top,
 # lzrprf's strip under it, the page below, and under the page a pane that
@@ -21524,6 +21581,7 @@ function icon(S) {
     return img;
 }
 
+// VISIBILITY: LZRPRF-OPEN-SOURCE
 // The window, continued from 28-window.pl (taken out of it at 800+ lines, HC-0856): a tab pressed,
 // dragged along the strip and pulled out of the window. Dragging a tab only ever moves the tab: the
 // strip says no to macOS moving the window from a press on it (mouseDownCanMoveWindow, at LzrprfTabs),
@@ -21727,6 +21785,7 @@ function permitReopened() {    // true when the LZRDFNDR icon brought a minimize
     firstFlown();
     return true;
 }
+// VISIBILITY: LZRPRF-OPEN-SOURCE
 // The window, continued from 28-window.pl (split there at 800+ lines, HC-0843): LZRDFNDR's Show all
 // processes, then the window's start (function run).
 //
@@ -22329,6 +22388,7 @@ function updateOfferTold(rest) {
 }
 END
 }
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 my $command = shift // '';
 if ($command =~ /^(?:run|incognito|tor|keep|log)\z/ && ($ARGV[0] // '') eq '--profile') { (undef, $PROFILE) = splice @ARGV, 0, 2; die "lzrprf: --profile takes the id of a profile, 12 hex digits as lzrprf made it. Nothing was started or changed. \"lzrprf profiles\" lists each id with its name.\n" unless ($PROFILE // '') =~ /\A[0-9a-f]{12}\z/ }    # a profile's window: its id alone is an argument, never its name (sub profile_command)
 if ($command =~ /^(?:run|incognito)\z/ && ($ARGV[0] // '') eq '--open') { ($OPEN, $OPEN_FRAME, @ARGV) = opened_with(\*STDIN, @ARGV); open STDIN, '<', '/dev/null' }

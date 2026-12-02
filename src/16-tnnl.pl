@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # LZRTNNL: Tor, and under it a VPN of your own (Henry, 2026-11-24, HC-0858). The decision and its
 # sources: ../lzrbrwsr/architecture/lzrtnnl.md. The order is you, then the VPN, then Tor ("Tor over a
 # VPN"): your provider sees that you use Tor and never where you go, Tor's guard sees the VPN's address

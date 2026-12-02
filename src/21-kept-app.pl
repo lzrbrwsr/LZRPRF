@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # [C32] Kept apps have a broker-issued record. An address typed in an ordinary tab never gets one.
 # SYNC: managed-projects/lzrbrwsr/architecture/lzrcht-discord-web.md
 my @KEPT_APPS = ({

@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 
 # The cookie jar [C7] [C12] [C16] [C17]. The owner's decision of 2026-11-24: "Yes - same domain
 # should keep its cookies across pages." A site's cookies go with it from page to page, and in a

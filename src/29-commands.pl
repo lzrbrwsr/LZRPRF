@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 my $command = shift // '';
 if ($command =~ /^(?:run|incognito|tor|keep|log)\z/ && ($ARGV[0] // '') eq '--profile') { (undef, $PROFILE) = splice @ARGV, 0, 2; die "lzrprf: --profile takes the id of a profile, 12 hex digits as lzrprf made it. Nothing was started or changed. \"lzrprf profiles\" lists each id with its name.\n" unless ($PROFILE // '') =~ /\A[0-9a-f]{12}\z/ }    # a profile's window: its id alone is an argument, never its name (sub profile_command)
 if ($command =~ /^(?:run|incognito)\z/ && ($ARGV[0] // '') eq '--open') { ($OPEN, $OPEN_FRAME, @ARGV) = opened_with(\*STDIN, @ARGV); open STDIN, '<', '/dev/null' }

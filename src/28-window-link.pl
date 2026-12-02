@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The live debug link in the window [C31]: the part of the window's text the
 # link uses, joined after the rest of it by sub run (04-start.pl).
 #   - a row in the cogwheel's menu, "Live debug link", on and off by the same

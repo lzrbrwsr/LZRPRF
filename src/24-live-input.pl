@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # A line of the window for the page kept running with the selected tab, in a
 # form sub behind checked: "click X Y" in CSS pixels of the laid page, where
 # the window found the pointer after its own scrolling, at most 200000 each

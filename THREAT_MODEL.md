@@ -1,3 +1,4 @@
+<!-- VISIBILITY: LZRPRF-OPEN-SOURCE -->
 # Threat model
 
 This file says what lzrprf and the LZRBRWSR release process protect, from whom, what they trust, and

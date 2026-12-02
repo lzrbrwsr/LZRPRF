@@ -1,3 +1,4 @@
+<!-- VISIBILITY: LZRPRF-OPEN-SOURCE -->
 # What it does not prove
 
 This text was the README section "What it does not prove" until release 76. It moved here unchanged except

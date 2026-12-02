@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # Pages kept running with their tabs (sub contained). Each is bound to the tab
 # it was shown in; at most $LIVE_MOST run at once, and the oldest is ended
 # when one more is kept. A page is ended, with "=end" and then for certain,

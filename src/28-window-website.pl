@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # Website decisions in the LZRDFNDR window.
 # SYNC: managed-projects/lzrbrwsr/architecture/lzrdfndr.md
 sub window_website_text {

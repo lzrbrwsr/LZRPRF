@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The pointer over a page kept running, in the window: the part of the window's
 # text that moves, presses and the cursor use, joined after the rest of it by
 # sub run (04-start.pl). The view of a laid page (LzrprfLaid) is given its

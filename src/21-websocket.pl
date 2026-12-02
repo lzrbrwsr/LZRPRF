@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The renderer's bounded WebSocket protocol. Permission to open a transport requires
 # trusted kept-app provenance. Ordinary pages receive a failed socket rather than losing the page.
 # SYNC: managed-projects/lzrbrwsr/architecture/lzrcht-discord-web.md

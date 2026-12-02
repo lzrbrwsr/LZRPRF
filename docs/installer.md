@@ -1,3 +1,4 @@
+<!-- VISIBILITY: LZRPRF-OPEN-SOURCE -->
 # The installer
 
 This text was the README section "The installer" until release 76. It moved here unchanged except

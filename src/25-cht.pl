@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 
 # LZRCHT, one place for your Telegram and Discord messages, in a tab
 # [C32]. It starts on a press of its icon on the local home and on nothing

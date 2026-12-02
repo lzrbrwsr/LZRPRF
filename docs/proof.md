@@ -1,3 +1,4 @@
+<!-- VISIBILITY: LZRPRF-OPEN-SOURCE -->
 # What "proof" means here
 
 This text was the README section "What "proof" means here" until release 76. It moved here unchanged except

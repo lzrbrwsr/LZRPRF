@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # Cross-host sends are keyed by the originating site and the exact destination.
 # SYNC: managed-projects/lzrbrwsr/architecture/lzrdfndr.md
 my (%SEND_NOTED, @SEND_WEB_KEYS);

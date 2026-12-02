@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 
 # LZRTRMNL in the window [C29]: the part of the window's text that a
 # terminal's tab alone uses, joined after the rest of it by sub run.

@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # LZRDFNDR's switches (Ticket #1546): each protection on or off from the top of its tab in LZRDFNDR's panel.
 # SYNC: managed-projects/lzrbrwsr/architecture/lzrdfndr.md
 # One plain file of yours, defender, holds a line for each protection switched off ("scripts off"); no file,

@@ -1,4 +1,5 @@
 #!/usr/bin/perl
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # selftest: probes lzrprf with a hostile application, in each of lzrprf's
 # three containers, and says what the application managed to do. Run it from
 # the folder that holds lzrprf:

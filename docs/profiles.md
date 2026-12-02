@@ -1,3 +1,4 @@
+<!-- VISIBILITY: LZRPRF-OPEN-SOURCE -->
 # Profiles
 
 This text was the README section "Profiles" until release 76. It moved here unchanged except

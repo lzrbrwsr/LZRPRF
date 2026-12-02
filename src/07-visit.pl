@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # One visit: what happens after Return was pressed in the bar, as a chain of
 # conditions. Each "return" below is a place where the chain ends and nothing
 # is fetched. There is no other way to the fetch.

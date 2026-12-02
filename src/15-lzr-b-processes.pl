@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 
 # lzr processes [C20]: LZRDFNDR from the terminal. The look is the tool's own
 # (ps, as sub tool_look reads it, into %TOOL), and every change goes through

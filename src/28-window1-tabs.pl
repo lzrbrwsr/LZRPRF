@@ -1,3 +1,4 @@
+// VISIBILITY: LZRPRF-OPEN-SOURCE
 // The window, continued from 28-window.pl (taken out of it at 800+ lines, HC-0856): a tab pressed,
 // dragged along the strip and pulled out of the window. Dragging a tab only ever moves the tab: the
 // strip says no to macOS moving the window from a press on it (mouseDownCanMoveWindow, at LzrprfTabs),

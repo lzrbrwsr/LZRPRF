@@ -1,3 +1,4 @@
+<!-- VISIBILITY: LZRPRF-OPEN-SOURCE -->
 # What is kept
 
 This text was the README section "What is kept" until release 76. It moved here unchanged except

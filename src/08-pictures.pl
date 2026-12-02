@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The pictures of a laid page. A page may name up to $PICTURES of them, each
 # a path on its own host or a full address https://HOST/PATH on another host
 # by its name. A name under the page's host (sub under) is the site you visit;

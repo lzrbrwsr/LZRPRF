@@ -1,3 +1,4 @@
+<!-- VISIBILITY: LZRPRF-OPEN-SOURCE -->
 # Filter lists
 
 How lzrprf holds the requests of a page to the filter lists of uBlock Origin's uAssets, from release

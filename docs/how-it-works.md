@@ -1,3 +1,4 @@
+<!-- VISIBILITY: LZRPRF-OPEN-SOURCE -->
 # How it works
 
 This text was the README section "How it works" until release 76. It moved here unchanged except

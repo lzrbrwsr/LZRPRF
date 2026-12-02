@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The list. lzrprf never opens an address on the list of child sexual abuse
 # material and other illegal content, and nothing it runs can get past it:
 # every request of every page goes through lzrprf, which alone looks a name

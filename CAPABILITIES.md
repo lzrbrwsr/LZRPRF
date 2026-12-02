@@ -1,3 +1,4 @@
+<!-- VISIBILITY: LZRPRF-OPEN-SOURCE -->
 # Capabilities of lzrprf
 
 This file lists what lzrprf can do on a Mac beyond fetching a page and showing it. For each power it

@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The live debug link [C31]. Off until you switch it on in the cogwheel's menu
 # ("Live debug link"), in a window that is neither incognito nor Tor; on, it
 # holds for $LINK_SECONDS and then ends by itself, and the same row turns it

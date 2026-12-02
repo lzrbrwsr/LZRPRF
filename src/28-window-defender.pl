@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # LZRDFNDR's switches in its panel (Ticket #1546): at the top of each tab, a switch for each protection of the tab.
 # SYNC: managed-projects/lzrbrwsr/architecture/lzrdfndr.md ; src/22-defender.pl
 sub window_defender_text {

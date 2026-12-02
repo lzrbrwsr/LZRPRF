@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # A size of the window's page: "view", its width and its height in points,
 # each a number in its one form. The page is never laid at the window's own
 # size, which differs from one computer to the next and would tell a site who

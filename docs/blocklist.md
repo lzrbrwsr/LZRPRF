@@ -1,3 +1,4 @@
+<!-- VISIBILITY: LZRPRF-OPEN-SOURCE -->
 # The list of addresses lzrprf never opens
 
 This text was the README section "The list of addresses lzrprf never opens" until release 76. It moved here unchanged except

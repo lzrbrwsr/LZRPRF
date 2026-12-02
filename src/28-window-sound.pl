@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The sound of a video in the window [C22]. The window's player stays muted:
 # its container lets no sound play (the register of sound components is not
 # among its 42 names). A click on "Sound off" turns a video's sound on, and

@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The style sheets a page names. Its first run may write a line
 # "=sheets /path ..." of up to eight paths on its own host, and each is
 # fetched the way a picture is: its line in the log first, then "fetch" to the

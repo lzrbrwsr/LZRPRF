@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # LZRDFNDR scripts (until release 77 named Script permissions) [C26]. LZRBRWSR runs no script you have not allowed
 # (managed-projects/lzrbrwsr/architecture/script-permissions.md, docs/script-permissions.md, RULES.md). Two layers
 # decide and either one alone refuses: lzrprf, which holds the only policy and

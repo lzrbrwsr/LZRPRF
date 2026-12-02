@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The start. The process that was started becomes the window, so that the
 # system shows it under the application's name. Its child is a fresh copy of
 # this file, outside every container, and the two talk over two pipes.

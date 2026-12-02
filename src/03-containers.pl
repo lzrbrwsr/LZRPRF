@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # What the operating system allows inside the page container and the fetch
 # container. Every line is an allowance; what is not listed is refused: every
 # network use, writing any file, reading any file outside the system's own

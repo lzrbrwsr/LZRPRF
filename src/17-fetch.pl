@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # What a site is sent, inside the encryption, for an address: these bytes,
 # made from the address and from nothing else but one fixed browser name,
 # LZRBRWSR: no version, no other word, the same from every computer and every

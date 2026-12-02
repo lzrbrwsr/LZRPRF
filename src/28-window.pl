@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The window. This text is run by the system's own osascript, in the window
 # container. It makes one window with the application's name: the bar on top,
 # lzrprf's strip under it, the page below, and under the page a pane that

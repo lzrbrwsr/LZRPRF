@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # Importing bookmarks from another browser. "Import bookmarks..." in the cogwheel's menu opens the
 # window's wizard: you choose a browser, then one of its profiles, and that profile is imported at
 # once. Another browser's files are read by the reader alone: a fresh system perl running the few

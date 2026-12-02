@@ -1,4 +1,5 @@
 #!/usr/bin/perl
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # lzrprf: owns the one window of an application, runs the application inside a
 # container that this file defines, and does for it the one thing it may have
 # done: fetch the https address that you typed into the bar of that window.

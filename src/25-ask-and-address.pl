@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # A question, in lzrprf's strip of the window, with two buttons, or with one
 # where there is nothing to choose. The first
 # button is always the one that fetches, sends, replaces and keeps nothing, or

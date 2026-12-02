@@ -1,3 +1,4 @@
+<!-- VISIBILITY: LZRPRF-OPEN-SOURCE -->
 # A newer release
 
 This text was the README section "A newer release" until release 76. It moved here unchanged except

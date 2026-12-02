@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 
 # lzr, the terminal's own command [C20]. LZRTRMNL puts its folder first on
 # the shell's PATH (sub lzr_bin), and "lzr ..." is "lzrprf lzr ...": the same

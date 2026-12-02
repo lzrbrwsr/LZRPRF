@@ -1,3 +1,4 @@
+// VISIBILITY: LZRPRF-OPEN-SOURCE
 // The window, continued from 28-window.pl (split there at 800+ lines, HC-0843): LZRDFNDR's Show all
 // processes, then the window's start (function run).
 //

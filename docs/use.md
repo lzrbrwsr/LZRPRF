@@ -1,3 +1,4 @@
+<!-- VISIBILITY: LZRPRF-OPEN-SOURCE -->
 # Use
 
 This text was the README section "Use" until release 76. It moved here unchanged except

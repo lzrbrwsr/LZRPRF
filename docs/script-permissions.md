@@ -1,3 +1,4 @@
+<!-- VISIBILITY: LZRPRF-OPEN-SOURCE -->
 # LZRDFNDR scripts
 
 This text was the README section "Script permissions" until release 76. It moved here unchanged except

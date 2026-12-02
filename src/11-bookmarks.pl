@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # Bookmarks. They are files of yours in $DIR/bookmarks: one plain file a
 # bookmark, NAME.mark, of two lines, the name it is shown by and its address;
 # a folder of bookmarks is a real folder. A file or folder name is plain

@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 
 # lzr processes analyze [C20]: one process watched until you close the view.
 # Every --interval seconds (1 when left out) ps says how much processor time

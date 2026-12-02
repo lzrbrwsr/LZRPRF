@@ -1,3 +1,4 @@
+<!-- VISIBILITY: LZRPRF-OPEN-SOURCE -->
 # Tabs, the home page, bookmarks, search, the lock, redirects
 
 This text was the README section "Tabs, the home page, bookmarks, search, the lock, redirects" until release 76. It moved here unchanged except

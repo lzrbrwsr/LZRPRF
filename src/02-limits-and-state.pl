@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 use strict;
 use warnings;
 use Cwd 'abs_path';

@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The page's native Inspect pane: what only the window may ask from the live page [C18].
 # SYNC: managed-projects/lzrbrwsr/ARCHITECTURE.md §7.4 ; src/28-window-inspect.pl
 # TRIAD(tests: managed-projects/lzrbrwsr/src/page/scripted_inspect.rs, docs: managed-projects/lzrbrwsr/ARCHITECTURE.md)

@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # Profiles. A profile is a browser of its own inside this one, for one person or one part of a
 # life: its own bookmarks and their bar, home page, search address, log and what is kept of it,
 # and Tor's folder, on the disk; its own history, closed tabs and zoom, in the memory of its

@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 
 # The menu bar of the window (Henry, 2026-11-26): the part of the window's text
 # that names the application in the Mac's menu bar and adds its File and Help

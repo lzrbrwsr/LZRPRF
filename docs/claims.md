@@ -1,3 +1,4 @@
+<!-- VISIBILITY: LZRPRF-OPEN-SOURCE -->
 # The claims, one by one
 
 This text was the README section "The claims, one by one" until release 76. It moved here unchanged except

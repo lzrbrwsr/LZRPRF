@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The filter lists [C27] (docs/filters.md). uBlock Origin's
 # uAssets lists, kept byte for byte in lzrprf's repository in filters/ubo/
 # under their own licence (GPL-3.0), and lzrprf's own reviewed exceptions,

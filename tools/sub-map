@@ -1,4 +1,5 @@
 #!/usr/bin/perl
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # Prints the map of subs of lzrprf, by part: lzrprf is joined from the parts in src/ (tools/join), and
 # each part is one row of its own, then one row for each top-level "sub NAME" in it. A row gives the
 # part, the line in the part, the name, and the condition marks ([C1] to [C27]) written from there to

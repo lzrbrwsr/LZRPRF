@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # Kept Discord localStorage. The renderer is handed only its own origin's
 # snapshot and tells lzrprf bounded mutations. Nothing here is sent to the log.
 # SYNC: managed-projects/lzrbrwsr/src/page/web_storage.rs

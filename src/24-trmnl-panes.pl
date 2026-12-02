@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # LZRTRMNL's panes, its tabs and its bar [C29]: lzrprf's side of them. The
 # design of the window chrome (the tree of splits and how it is laid out, the
 # bar, the strip, the menus, the keys, the dividers, focus, Equalise and the

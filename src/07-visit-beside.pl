@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # A page run read, and a page's second run started beside its first.
 #
 # A page that names style sheets on its own host is laid out twice [C14]: a

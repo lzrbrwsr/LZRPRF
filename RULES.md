@@ -1,3 +1,4 @@
+<!-- VISIBILITY: LZRPRF-OPEN-SOURCE -->
 # lzrprf script permissions: the sandbox and the curated rules
 
 SYNC: lzrprf (sub curated, curated_read, curated_rule, permit_site, permit_decided, @PERMIT_SANDBOX) ·

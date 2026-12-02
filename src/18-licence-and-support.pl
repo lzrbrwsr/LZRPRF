@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The support member licence. "Enter licence code" in the cogwheel's menu
 # opens a field for the code you got when you bought the application. A code
 # is 120 letters and digits: 75 bytes written in Crockford's base32, read here

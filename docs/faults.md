@@ -1,3 +1,4 @@
+<!-- VISIBILITY: LZRPRF-OPEN-SOURCE -->
 # When a page cannot be shown
 
 This text was the README section "When a page cannot be shown" until release 76. It moved here unchanged except

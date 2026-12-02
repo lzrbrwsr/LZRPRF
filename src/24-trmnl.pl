@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 
 # LZRTRMNL, a terminal in a tab [C29]. It starts on a press of the terminal
 # icon of the local home and on nothing else, and never in an incognito or a

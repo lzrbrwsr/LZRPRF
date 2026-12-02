@@ -1,3 +1,4 @@
+<!-- VISIBILITY: LZRPRF-OPEN-SOURCE -->
 # An incognito window
 
 This text was the README section "An incognito window" until release 76. It moved here unchanged except

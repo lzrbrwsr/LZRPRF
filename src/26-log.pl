@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The log in the window: this window's lines where a page stands, and under
 # them the log on this computer when there is one; one sentence on what is
 # kept; the button that clears the log whenever there is one; and, while a

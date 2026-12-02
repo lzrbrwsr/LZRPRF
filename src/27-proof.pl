@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The proof for this computer. "selftest" probes this file on this Mac and,
 # when every probe was held, writes down the mark of what it tested: the
 # build of macOS, the SHA-256 of this file and the SHA-256 of the selftest

@@ -1,3 +1,4 @@
+<!-- VISIBILITY: LZRPRF-OPEN-SOURCE -->
 # Verify a release by hand
 
 This file shows how to check a LZRBRWSR release with the stock `ssh-keygen`, `shasum`, `curl` and

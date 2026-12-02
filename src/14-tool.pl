@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The application's tool, opened by its icon at the right end of the strip.
 # lzrprf looks at this computer with the system's own programs: its processes
 # (ps), the launchd jobs of your account and of the system (launchctl, and

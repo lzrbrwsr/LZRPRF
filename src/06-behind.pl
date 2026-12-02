@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The first line behind hears is lzrprf's own, written before the window was made (sub run):
 # "start ADDRESS" in the window of a pulled tab, else "start -". Then the window's first words,
 # "ready". Returns that address, '' for none, or nothing when the run did not begin so.

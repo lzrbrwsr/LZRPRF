@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # What the application's maker put beside the program, in a file "release":
 # the number of this release, and up to four addresses. Where the newest
 # release number is published, where the installer is, where reports go, and

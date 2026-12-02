@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # The parts of LZRBRWSR (Henry, 2026-11-24, HC-0858). The installer asks for each part whether to
 # include it, and "Add or remove LZR modules" in the cogwheel's menu changes the same choice later.
 # Both write one record, $ROOT/parts (~/.lzrprf/parts): its first line "lzrbrwsr parts 1", then one

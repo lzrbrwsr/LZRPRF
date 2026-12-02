@@ -1,3 +1,4 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
 # Tor, on one click. The client is Arti, the Tor Project's own, built from
 # source and put beside the program by the installer, named in the release file like every file
 # there (sub paired) and compared again before it starts. It runs only between "tor on" and
