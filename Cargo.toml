@@ -1,0 +1,31 @@
+# VISIBILITY: LZRPRF-OPEN-SOURCE
+# The layer: the small program that alone starts processes, connects and holds the login shell.
+# SYNC: README.md
+# It depends on nothing, and on no file outside this folder: the browser takes files from here, never the other way.
+[package]
+name = "lzrbrwsr-layer"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# For tests alone; the layer that ships is built with none of them (the browser's test of a whole page reads its bytes for that).
+[features]
+# The look at the contained brain's sockets (src/looked.rs), for the browser's test of a whole page, which turns it on.
+looked = []
+# The plant of that test's red: the layer hands the brain the site's socket, as it did before it kept them.
+socket-handed = []
+# The test runner's slot standing in for the home (src/run.rs stand_in): the same test turns it on with "looked".
+slot-home = []
+
+[dependencies]
+
+[[bin]]
+name = "lzrbrwsr-layer"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,43 @@
+LZRPRF Review Licence
+
+Version 2026-12-12.
+Copyright (c) 2026 create.repeat Oy, Helsinki, Finland. All rights reserved.
+
+This repository holds the source of lzrprf, the layer that contains the LZRBRWSR browser. It is
+published so that anyone can check what the layer does. It is not open source. Publishing it
+gives no right to it beyond the rights written here.
+
+1. What you may do
+
+   - Read the source, alone or with others, and say publicly what you found in it.
+   - Build it on your own computer, run its tests there, and compare what you build with the
+     lzrprf an LZRBRWSR release installs.
+   - Quote short parts of it in a report of what you found, a security review, or an article,
+     naming this repository as the source.
+   - Tell us about a fault, privately or in public (SECURITY.md says how).
+
+2. What you may not do
+
+   - Use the source, or anything built from it, in another program or service, for money or for
+     nothing.
+   - Pass on copies of the source or of anything built from it, other than the short quotes
+     allowed above. A fork that GitHub's terms let you make gives you no further right.
+   - Change it and run the changed copy for any purpose other than checking it as in section 1.
+   - Remove or change this licence or the copyright line in a copy you keep.
+
+3. What is not covered
+
+   Every file published with this licence is under it; the source takes no dependency, so no other
+   licence applies to any part of it. The installed LZRBRWSR application is under its own terms:
+   https://lzrbrwsr.com/terms.html.
+
+4. No warranty
+
+   The source is given as it is, without any warranty, as far as the law allows. create.repeat Oy
+   is not liable for anything that comes of reading, building or running it under section 1,
+   except where the law does not allow that to be excluded.
+
+5. Law
+
+   The law of Finland governs this licence. Where the law gives you a right whatever a licence
+   says (for example to study how a program works), that right stands.
