@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! WINDOW and AGAIN: the words that come out, what is refused, and a start whose input is the descriptor that was handed.
 //! SYNC: src/windows.rs
 use crate::roles::{Refused, Run};

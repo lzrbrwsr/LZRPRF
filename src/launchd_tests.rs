@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! The person's launchd jobs through lzrprf: a stand-in launchctl (this program, started by that name) that writes down
 //! its words and answers `print` as launchd does.
 use crate::layer_tests::{folder, run};

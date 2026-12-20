@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 // OBSERVABILITY-EXEMPT(NONE_IS_THE_ANSWER: inside_started returns nothing when the system did not say the program is in its container; every caller reports that refusal in its own line)
 //! The decoder's, the converter's and the window's containers, a program run and read within some seconds, how a
 //! process is waited for and ended, and the tries of every start, which prove that the containers refuse. The reasons

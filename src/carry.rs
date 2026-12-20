@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! The bytes of a site's connection, carried between the site's socket and one end of a pair of sockets whose other end
 //! the fetcher holds, and counted against an allowance each way. The layer keeps the site's socket: the brain is handed neither it nor these
 //! bytes' road.

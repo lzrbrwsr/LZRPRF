@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! The layer's side of the link: HELLO to the brain, then every ask of it, until either ends. What it started is ended
 //! with it.
 //!

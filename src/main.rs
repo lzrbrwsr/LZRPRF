@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 // LOG-FORMAT-EXEMPT(lines of a test run read by the self-test or its unit tests from stderr, and a refusal to the terminal of whoever started it; lzrprf's own log lines are stamped through stamp::utc_now)
 //! The layer. It starts the brain and every other program in a container and answers the brain's asks over one pair of
 //! sockets. What each message means and why each part stands here: README.md.
@@ -301,7 +301,7 @@ mod tests {
         for entry in std::fs::read_dir(concat!(env!("CARGO_MANIFEST_DIR"), "/src")).unwrap() {
             let file = entry.unwrap().path();
             let text = std::fs::read_to_string(&file).unwrap();
-            assert!(text.lines().next().unwrap().contains("VISIBILITY: LZRPRF-OPEN-SOURCE"), "{} carries no mark", file.display());
+            assert!(text.lines().next().unwrap().contains("VISIBILITY: LZRPRF-PUBLIC"), "{} carries no mark", file.display());
             assert!(!text.contains(concat!("#[", "path")), "{} takes a file from elsewhere", file.display());
         }
     }

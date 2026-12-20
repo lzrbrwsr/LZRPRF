@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! The roles: what the brain may have started, by name. What a role's program is and what its container allows stand here
 //! and nowhere else; the brain gives a name, and values that are checked one by one. No text of a container's rules and no
 //! path comes from the brain.

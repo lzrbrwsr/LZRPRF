@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! PLACE: a newer release, installed from the window. The closed program fetches it and hands over the manifest, its two
 //! signatures and the installer; nothing of that is believed. Here the manifest is held to its form, both signatures to the
 //! keys the layer carries, its number to the release that runs, and the installer to the sum the manifest names. The user is

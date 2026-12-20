@@ -1,5 +1,5 @@
-// CONFORMS(d4c1b9562cf2)
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// CONFORMS(99218d41ec94)
+// VISIBILITY: LZRPRF-PUBLIC
 // lzrprf's terminal window. It draws the lines lzrprf hands it, each already checked by lzrprf (src/lines.rs): a
 // rectangle and a run of text, nothing else. Every key, paste and press you make goes to lzrprf alone, which turns it
 // into the bytes your shell receives (src/keys.rs). Nothing in this window can type: it only tells lzrprf what you did.

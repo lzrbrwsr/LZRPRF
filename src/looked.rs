@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! The look a test takes at the contained brain: how many internet sockets it holds. The
 //! layer keeps every site's socket (carry.rs); the brain holds one end of a pair of sockets on this Mac for each, and
 //! nothing that reaches the network. This reads that from outside the brain, from the system's table of processes, so

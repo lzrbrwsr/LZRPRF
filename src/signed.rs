@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! What makes a release one that is installed: the manifest in its one form, the two signatures over it and the keys
 //! they must hold for, its dates and its number. Here no file is fetched and no one asked; the layer judges by this what it
 //! starts (place.rs), and the browser judges by the same code what it offers.

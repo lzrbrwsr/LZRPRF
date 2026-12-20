@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! The browser's look at your Mac (role "look"): what the tool reads of your Mac, with every word lzrprf's. `ps` in its fixed forms,
 //! arguments of your own processes alone (all of them, or one lzrprf may signal); `plutil` on a property list lzrprf opened itself, a plain file in a launchd
 //! folder reached through no link, handed as its input, so plutil is given no path; `codesign` of an application or of

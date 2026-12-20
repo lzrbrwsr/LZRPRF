@@ -1,4 +1,4 @@
-<!-- VISIBILITY: LZRPRF-OPEN-SOURCE -->
+<!-- VISIBILITY: LZRPRF-PUBLIC -->
 # lzrprf
 
 lzrprf lets you use the LZRBRWSR browser with zero trust. That includes the features built into the browser, such
@@ -6,7 +6,7 @@ as the LZRGNT agent.
 
 LZRBRWSR is closed source. Zero trust means that you do not have to believe it behaves well. The browser runs in a
 sandbox, where it has no network, cannot open your files and cannot start programs. Whenever it needs something
-from outside, it has to ask lzrprf. lzrprf is small and open source, so you can read exactly what it allows.
+from outside, it has to ask lzrprf. lzrprf is small and its source is public for review (not open source: see LICENSE), so you can read exactly what it allows.
 
     websites  <-->  lzrprf  <-->  the browser, in a sandbox
                       |
@@ -16,13 +16,13 @@ lzrprf is about 4,300 lines of Rust, not counting comments and tests. It has no 
 
 ## Status
 
-This is how LZRBRWSR is being rebuilt. It is not in a released version yet.
+The released LZRBRWSR is protected by lzrprf, but not yet by this standalone program on its own.
 
-In the released app, one closed program still does both jobs: the browser's own work and the work described here.
+In the released app, one closed program does both jobs: the browser's own work and the work described here.
 It is built from many of the files in `src/`. It already runs the page renderer, the HTTPS client and the window in
-sandboxes, but the program itself runs outside one. We are moving the browser's work into the sandbox step by step.
-The code here covers web pages, the terminal and LZRGNT's model so far. The browser's other features follow. This page will name
-the first release that starts through lzrprf.
+sandboxes, but the program itself runs outside one. This repository is the standalone layer the browser is moving
+into, step by step. The code here covers web pages, the terminal and LZRGNT's model so far. The browser's other
+features follow. This page will name the first release that starts through this program alone.
 
 ## What lzrprf does
 

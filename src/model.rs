@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! LZRGNT's model, started by lzrprf (role "model"). The browser names the release's size word and the file's bytes and
 //! nothing else. lzrprf reads the release itself, checks the runtime snapshot file by file against its manifest and the
 //! manifest against the release, copies what it checked once into a folder of its own and runs that copy, and serves the model

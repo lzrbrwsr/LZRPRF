@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! The browser's look at your Mac through lzrprf (role "look"): plutil, codesign and ps with every word lzrprf's.
 use crate::layer_tests::{folder, run};
 use crate::roles::{self, Refused};

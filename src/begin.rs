@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! What a window's start looks at and makes: what runs that have ended left, an incognito window's folder, the window's
 //! own program and container, the state folder. run.rs is the start itself.
 //! SYNC: src/run.rs ; src/profiles.rs (WINDOW_CONTAINER) ; src/begin_tests.rs

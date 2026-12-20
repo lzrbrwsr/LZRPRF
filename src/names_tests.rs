@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! names.rs: a names file is taken whole or not at all, and the window is not started without it.
 //! SYNC: src/names.rs ; src/main.rs (the start)
 use crate::names::{file_of, of_text, read, Names};

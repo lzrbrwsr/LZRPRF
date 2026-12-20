@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! SYNC: src/run.rs
 use crate::run::*;
 use std::path::Path;

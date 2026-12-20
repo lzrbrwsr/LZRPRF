@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! The one connection to the site, made by lzrprf: to an address that was just checked and written
 //! down (lookup.rs), never to the name again: each address in
 //! the order the lookup gave, each tried for what is left of the request's time and never more than ten

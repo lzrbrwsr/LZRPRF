@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! What the terminal window may be told to draw: each form held, and every other refused.
 //! SYNC: src/lines.rs
 use crate::lines::{checked, Screen};

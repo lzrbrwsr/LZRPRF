@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! The log lines. The standard library's eprintln! panics when its line cannot be written, and a panic ends
 //! the program: a closed terminal, or a reader of the log that ended, would end the layer. This one drops the line.
 

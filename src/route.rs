@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! How this computer would send to an address: by the way it uses for the internet at large ("internet"),
 //! by a route of its own ("own": a network it is in, another network behind a VPN, this computer itself),
 //! or not at all. The kernel is asked over its routing socket (PF_ROUTE, RTM_GET), in this process, which is

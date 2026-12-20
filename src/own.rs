@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 // LOG-FORMAT-EXEMPT(lines of a test run read by the self-test or its unit tests from stderr, and a refusal to the terminal of whoever started it; lzrprf's own log lines are stamped through stamp::utc_now)
 //! The program's own file, the words that start it again in one of its steps, and the step that sets the memory limit
 //! before a container's command (macOS refuses that limit between fork and exec: contain.rs).

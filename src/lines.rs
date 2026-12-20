@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! The lines lzrprf's terminal window draws, checked by lzrprf before it draws any. The terminal's drawing is closed
 //! code, so its lines are held to two forms and no other: a rectangle, and a run of text. A line of any other form, or
 //! outside the window, or past a limit, is refused; a character that is never shown becomes U+FFFD.

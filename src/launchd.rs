@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! The browser's tool for the person's launchd jobs (role "launchd"). The browser names a verb and a job's label, nothing else; lzrprf chooses
 //! launchctl's every word. `off` reads the job's property list and program from launchd itself, asks the person in
 //! lzrprf's own dialog, and records the list and its SHA-256 in lzrprf's folder before launchctl runs; `in` loads again

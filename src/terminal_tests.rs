@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! What stands between the shells, the terminal window and the program that draws: its frames refused or drawn with
 //! lzrprf's outline last, your press alone choosing the shell your keys go to, and the modes read from the shell's output.
 //! SYNC: src/terminal.rs

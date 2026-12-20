@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! SYNC: src/begin.rs
 use crate::begin::*;
 use std::fs;

@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! A terminal of the system and the login shell on it: its master and the name of its other end, what the new process
 //! does between fork and exec to make that terminal its own, its size, and the account's name, home and login shell.
 //! lzrprf starts every shell, so only lzrprf holds a shell's master; the browser's program takes this file by path.

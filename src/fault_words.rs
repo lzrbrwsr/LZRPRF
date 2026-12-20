@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! What is said of an error of our own, a panic: its kind and its place, and never its words. The language puts into them what
 //! it was cutting ("byte index 5 is not a char boundary ... of `...`", up to 256 bytes) or the value an Err held, and that can
 //! be a page's text, a form's or an address, also of an incognito window. The log, the strip, the window and the error output

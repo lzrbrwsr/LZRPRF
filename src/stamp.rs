@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! The UTC stamp every log line begins with: ISO-8601 to the millisecond, `2026-12-02T01:51:27.482Z`. UTC, so that the
 //! order of the text is the order of time; read from the system clock and turned into a date here, so
 //! no process and no library is needed for it.

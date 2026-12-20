@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! What stands between your shells, lzrprf's terminal window and the program that draws your terminal. That program
 //! lays the panes out and draws what the shells print; lzrprf checks every line of it before the window draws it, and
 //! keeps your keys to itself: a key goes to one shell only, the one whose pane you pressed in last, and never to the

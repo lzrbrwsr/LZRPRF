@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! The calls of the system that more than one part of the layer makes, declared once. Rust warns when two
 //! parts declare the same C function with different types (clashing_extern_declarations), and a wrong
 //! type there is a wrong call, so every part takes these from here. What std already does (File,

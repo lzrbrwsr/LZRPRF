@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! The frame between the layer and the brain: one message, whole and checked, with up to three descriptors.
 //!
 //!     length u32 (of what follows) | kind u8 | number u32 | fields, each: length u16, bytes     (little end first)

@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! lzrprf's terminal window, run in its check mode: no window, no screen. It draws into an image in memory and says
 //! what was asked: a point's colour, the line a key is said as, and every line it refused.
 //! SYNC: window/terminal.js ; src/lines.rs ; src/keys.rs

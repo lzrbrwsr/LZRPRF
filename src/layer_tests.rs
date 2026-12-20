@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 // LOG-FORMAT-EXEMPT(lines of a test run read by the self-test or its unit tests from stderr, and a refusal to the terminal of whoever started it; lzrprf's own log lines are stamped through stamp::utc_now)
 //! The layer with a brain of the test's own: this test program, started by the layer in the brain's container.
 //! SYNC: src/layer.rs ; src/roles.rs ; src/main.rs (run_brain)

@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! The address verdict: whether a number is on the public internet, or this computer or a network of
 //! your own. lzrprf connects only to public numbers, unless you told it a host of your own; the verdict is
 //! a few comparisons of the number, made in this process, with nothing asked of the system and nothing

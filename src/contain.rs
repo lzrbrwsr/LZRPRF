@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! The containers: how lzrprf starts a program so that the system holds it, and how it asks
 //! the system whether it does: the page container and the fetch container, on macOS and on Linux; the decoder's,
 //! the converter's and the window's texts, and the tries of every start, are started.rs; the sound's command is

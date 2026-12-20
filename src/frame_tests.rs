@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! The frame: what is sent arrives whole with its descriptors, and nothing that is not a frame is taken for one.
 //! SYNC: src/frame.rs
 use crate::frame::{receive, send, FIELDS, HANDED, MOST};

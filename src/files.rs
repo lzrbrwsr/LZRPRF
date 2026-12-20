@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! The account's home, and what is asked of a file before it counts: whether it runs, its SHA-256, the one a release names.
 //! SYNC: src/begin.rs
 use crate::sys;

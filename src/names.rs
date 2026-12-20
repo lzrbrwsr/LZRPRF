@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! The names the layer enforces that belong to the browser and not to the layer: which files of the state folder a brain
 //! may write or read, which modules an install may choose. The application carries them beside its program, in
 //! Contents/Resources/layer-names, where no brain can write; the layer reads them once at the start of a window and holds

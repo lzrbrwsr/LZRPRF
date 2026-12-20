@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 // LOG-FORMAT-EXEMPT(lines of a test run read by the self-test or its unit tests from stderr, and a refusal to the terminal of whoever started it; lzrprf's own log lines are stamped through stamp::utc_now)
 //! A window's start: "icon", "run", "incognito", "tor" and for tests "try". What ended runs
 //! left is removed, the folders are checked and made, "hold" is started behind the window, and this process becomes the

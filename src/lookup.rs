@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! Where a host is. The name is looked up by getaddrinfo in this process, on a thread so that a lookup has a
 //! time limit and can be begun ahead, and the way to every address is asked of the kernel over one routing
 //! socket (route.rs). No process is started for either.

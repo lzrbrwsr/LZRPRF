@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! What reaches a shell from you: a key, typed text, a paste and a press, each turned into the bytes a terminal sends.
 //! Only these forms are written to a shell, so nothing else can type into it. lzrprf owns them; the browser's program
 //! takes this file by path until lzrprf's own terminal window reads your keys.

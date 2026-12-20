@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! FIND and CONNECT: the layer finds a name itself, judges every address itself, and connects to public ones alone. No
 //! container rule can say "public addresses only", so this is where that promise is kept.
 //!

@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! PLACE with keys made here: what is refused, what is asked, what is started, and that it runs on when the brain is gone.
 //! SYNC: src/place.rs ; src/signed.rs ; src/layer_tests.rs (as_the_brain, "place")
 #![cfg(target_os = "macos")]

@@ -1,4 +1,4 @@
-<!-- VISIBILITY: LZRPRF-OPEN-SOURCE -->
+<!-- VISIBILITY: LZRPRF-PUBLIC -->
 # Reporting a security problem
 
 If you find a way for the browser, a website or a web page to get past lzrprf, we want to know. Examples: a network

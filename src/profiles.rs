@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! What the operating system allows inside a container on macOS, as sandbox-exec takes it.
 //! The reasons for every text stand above it. What the window's container does not refuse is said plainly there.
 

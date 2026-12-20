@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! PROFILE: the brain may not write another profile's folder, so a profile is made, renamed or removed by a role of the closed
 //! program in a container that holds the profiles' folder alone, with no network, and only after the user's yes to a question
 //! of the layer's own. The layer reads the name the question shows itself. What the role says goes back to the brain unread.

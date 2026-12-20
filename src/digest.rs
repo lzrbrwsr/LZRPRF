@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! SHA-256 (FIPS 180-4) with no dependency: the digest the layer checks programs and releases with.
 
 /// SHA-256 of `data`, the 32 bytes.

@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! A question to the user in the layer's own words, before something no container can keep in: a yes drawn by the closed
 //! program's window proves nothing. The dialog is the system's, shown by osascript in the window's container. What is not
 //! the one button's own answer is a no: a dialog that could not be shown, was closed, or waited five minutes.

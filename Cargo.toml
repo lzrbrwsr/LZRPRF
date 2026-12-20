@@ -1,4 +1,4 @@
-# VISIBILITY: LZRPRF-OPEN-SOURCE
+# VISIBILITY: LZRPRF-PUBLIC
 # The layer: the small program that alone starts processes, connects and holds the login shell.
 # SYNC: README.md
 # It depends on nothing, and on no file outside this folder: the browser takes files from here, never the other way.

@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! What reaches a shell from you, byte for byte: each key form, a paste that tries to act as a key, and a press.
 //! SYNC: src/keys.rs
 use crate::keys::{key_bytes, pasted, reported};

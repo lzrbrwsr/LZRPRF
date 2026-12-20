@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! The model role: lzrprf finds LZRGNT's runtime and model itself, checks them against the release, and contains them.
 use crate::layer_tests::{folder, run};
 use crate::roles::{self, Refused};

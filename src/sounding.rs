@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! The sound process's command: osascript with the sound text, in the sound container, under the page container's
 //! limits but for processor time. One command for both who start it: the browser's program without a layer, and the
 //! layer's role "sound" (roles.rs) for a contained brain. The sound text is the browser's, not the layer's: the browser

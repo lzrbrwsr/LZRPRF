@@ -1,4 +1,4 @@
-// VISIBILITY: LZRPRF-OPEN-SOURCE
+// VISIBILITY: LZRPRF-PUBLIC
 //! WINDOW and AGAIN: a new run of the program of its own, which goes through every check of a start itself. They stand here
 //! because a child of a contained process is contained. The brain says the kind, a profile's id and a frame, each held to
 //! its form; a pulled tab's address comes by a descriptor, never in the words (every user can read those), and goes only to a
